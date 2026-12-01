@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Δοκιμή pyrunner</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 16px; max-width: 760px; }
+    pre { background: #f4f5f7; padding: 8px; border-radius: 8px; white-space: pre-wrap; overflow-x: auto; }
+    .case { border: 1px solid #ddd; border-radius: 10px; padding: 12px; margin: 12px 0; }
+    .status { color: #5f6368; font-style: italic; min-height: 1.5em; }
+    .err { background: #fde8e8; }
+    .pass { color: #137333; font-weight: 700; } .fail { color: #c5221f; font-weight: 700; }
+    button { min-height: 44px; padding: 0 16px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Δοκιμή pyrunner</h1>
+  <p>Τρέχει αυτόματα τα 3 παραδείγματα (τα δύο πρώτα ταυτόχρονα, για να φανεί η μία κοινή φόρτωση).
+     Το 4ο (άπειρος βρόχος) τρέχει μόνο με το κουμπί.</p>
+  <p>isPyodideLoaded πριν: <b id="loadedBefore"></b> · μετά: <b id="loadedAfter">…</b> · Σύνοψη: <b id="summary">…</b></p>
+  <div id="cases"></div>
+  <button id="loopBtn">Τρέξε 4ο: άπειρος βρόχος (όριο 3 δευτ.)</button>
+  <div class="case" id="loopCase"><div class="status"></div><pre class="out"></pre><pre class="error err"></pre></div>
+
+  <script type="module">
+    import { runPython, isPyodideLoaded } from '../assets/js/pyrunner.js';
+
+    const cases = [
+      { name: '1. print', code: 'x = 2\nprint("Γεια!", x + 3)\nprint("Τέλος")',
+        check: r => r.stdout === 'Γεια! 5\nΤέλος\n' && r.error === null },
+      { name: '2. λάθος με traceback', code: 'prices = {"a": 10}\nprint("πριν")\nprint(prices["b"])',
+        check: r => r.stdout === 'πριν\n' && /KeyError: 'b'/.test(r.error || '') && /line 3/.test(r.error || '') },
+      { name: '3. input()', code: 'name = input("Όνομα; ")\nprint(name)',
+        check: r => /input\(\) δεν δουλεύει/.test(r.error || '') },
+      { name: '4. καθαρό namespace (το x του 1 δεν υπάρχει)', code: 'print(x)',
+        check: r => /NameError/.test(r.error || '') },
+    ];
+
+    document.getElementById('loadedBefore').textContent = String(isPyodideLoaded());
+    const box = document.getElementById('cases');
+
+    function render(c) {
+      const el = document.createElement('div');
+      el.className = 'case';
+      el.innerHTML = '<h3></h3><pre class="code"></pre><div class="status"></div>' +
+        '<div class="verdict"></div><pre class="out"></pre><pre class="error err"></pre>';
+      el.querySelector('h3').textContent = c.name;
+      el.querySelector('.code').textContent = c.code;
+      box.appendChild(el);
+      return el;
+    }
+
+    async function runCase(c) {
+      const el = render(c);
+      const status = el.querySelector('.status');
+      const r = await runPython(c.code, { onStatus: m => { status.textContent = m; } });
+      el.querySelector('.out').textContent = 'stdout:\n' + r.stdout + (r.stderr ? '\nstderr:\n' + r.stderr : '');
+      el.querySelector('.error').textContent = 'error:\n' + (r.error ?? 'null');
+      const ok = c.check(r);
+      el.querySelector('.verdict').innerHTML = ok ? '<span class="pass">PASS</span>' : '<span class="fail">FAIL</span>';
+      console.log('[pyrunner-test]', c.name, ok ? 'PASS' : 'FAIL', r);
+      return ok;
+    }
+
+    const results = await Promise.all([runCase(cases[0]), runCase(cases[1])]);
+    results.push(await runCase(cases[2]));
+    results.push(await runCase(cases[3]));
+    document.getElementById('loadedAfter').textContent = String(isPyodideLoaded());
+    const passed = results.filter(Boolean).length;
+    document.getElementById('summary').textContent = `${passed}/${results.length} PASS`;
+
+    document.getElementById('loopBtn').addEventListener('click', async () => {
+      const el = document.getElementById('loopCase');
+      const status = el.querySelector('.status');
+      const t0 = performance.now();
+      const r = await runPython('print("ξεκινάω")\nwhile True:\n    pass', {
+        timeoutMs: 3000, onStatus: m => { status.textContent = m; } });
+      el.querySelector('.out').textContent = 'stdout:\n' + r.stdout;
+      el.querySelector('.error').textContent = 'error:\n' + r.error +
+        `\n(${Math.round(performance.now() - t0)} ms, isPyodideLoaded=${isPyodideLoaded()})`;
+      // Μετά το timeout, ένα νέο run πρέπει να δουλεύει ξανά.
+      const again = await runPython('print("ξανά εντάξει")', { onStatus: m => { status.textContent = m; } });
+      el.querySelector('.out').textContent += '\nμετά το timeout: ' + again.stdout + (again.error || '');
+      console.log('[pyrunner-test] loop', r, again);
+    });
+  </script>
+</body>
+</html>

@@ -54,7 +54,7 @@ Web εφαρμογή εκπαίδευσης για ανθρώπους που φ�
 | Τοπικός έλεγχος | `python3 -m http.server` (το `fetch` JSON και τα ES modules δεν δουλεύουν από `file://`) | |
 
 Εκδόσεις Pyodide και supabase-js: **επαληθεύονται** στο βήμα που τις υλοποιεί και γράφονται εδώ.
-- Pyodide: _(συμπληρώνεται στο βήμα 1.6)_
+- Pyodide: **314.0.8** (latest stable στο GitHub releases `pyodide/pyodide`, ελέγχθηκε 2026-12-01), CDN `https://cdn.jsdelivr.net/pyodide/v314.0.8/full/` (`pyodide.mjs`, φορτώνεται σε module Web Worker· ~13 MB την πρώτη φορά)
 - supabase-js: _(συμπληρώνεται στο βήμα 4.3)_
 
 Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github.io/vibe-coding-zero-to-hero/`

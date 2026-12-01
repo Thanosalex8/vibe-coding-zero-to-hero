@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Πολιτική απορρήτου — Vibe Coding: From Zero to Hero</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f6368; --accent: #1a73e8; --card: #f4f5f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #a0a4a8; --accent: #8ab4f8; --card: #1e1f22; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg);
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 16px; }
+    h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+    p, li { color: var(--fg); }
+    .note { background: var(--card); border-radius: 12px; padding: 12px 16px; color: var(--muted); }
+    a.back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+      color: var(--accent); font-weight: 600; text-decoration: none; }
+    a.back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./#/">← Πίσω στην εφαρμογή</a>
+    <h1>Πολιτική απορρήτου</h1>
+    <p class="note">Η σελίδα αυτή είναι προσωρινή και θα συμπληρωθεί σύντομα με την πλήρη πολιτική απορρήτου.</p>
+
+    <h2>Τι αποθηκεύεται, με λίγα λόγια</h2>
+    <ul>
+      <li><strong>Χωρίς λογαριασμό:</strong> η πρόοδός σου (πόντοι, επίπεδα, απαντήσεις σε quiz) αποθηκεύεται μόνο στη συσκευή σου, στο <code>localStorage</code> του browser. Δεν φεύγει από τη συσκευή.</li>
+      <li><strong>Αν συνδεθείς με Google:</strong> η ίδια πρόοδος αποθηκεύεται και στη βάση δεδομένων της εφαρμογής (Supabase), ώστε να τη βλέπεις σε όλες τις συσκευές σου. Μόνο εσύ έχεις πρόσβαση στα δικά σου δεδομένα.</li>
+      <li>Ό,τι γράφεις στα πεδία των ασκήσεων <strong>δεν</strong> αποθηκεύεται πουθενά.</li>
+    </ul>
+
+    <h2>Εκτέλεση κώδικα</h2>
+    <p>Όταν πατάς «Τρέξε» σε ένα παράδειγμα, η Python (Pyodide) κατεβαίνει από δημόσιο CDN (jsdelivr) και ο κώδικας τρέχει μέσα στον browser σου. Δεν στέλνεται σε κανέναν server.</p>
+
+    <p><a class="back" href="./#/">← Πίσω στην εφαρμογή</a></p>
+  </main>
+</body>
+</html>
