@@ -290,6 +290,10 @@ RLS: σε κάθε πίνακα 4 policies (select/insert/update/delete) για 
 - Χ | ruff | Ruff
 - Π | mypy | mypy
 - Α | ai-coding-assistants | AI Coding Assistants (Claude Code)
+- Α | writing-a-good-brief | Πώς δίνω καλό brief στον agent
+- Α | claude-md-and-context | CLAUDE.md και context
+- Α | breaking-work-into-steps | Σπάω τη δουλειά σε βήματα
+- Α | debugging-with-the-agent | Debug μαζί με τον agent
 - Π | blocking-calls-in-async | Blocking Calls in Async Code
 - Χ | linux-and-terminal | Linux and the Terminal
 
@@ -551,7 +555,7 @@ RLS: σε κάθε πίνακα 4 policies (select/insert/update/delete) για 
 | Ενότητα | Α | Χ | Π | Θέματα | + Εισαγωγικό = Μαθήματα |
 |---|---|---|---|---|---|
 | 00-reading-code | 12 | 1 | 0 | 13 | 14 |
-| 01-python | 5 | 8 | 2 | 15 | 16 |
+| 01-python | 9 | 8 | 2 | 19 | 20 |
 | 02-llms | 8 | 10 | 8 | 26 | 27 |
 | 03-rag | 7 | 8 | 6 | 21 | 22 |
 | 04-system-design | 7 | 11 | 9 | 27 | 28 |
@@ -560,7 +564,7 @@ RLS: σε κάθε πίνακα 4 policies (select/insert/update/delete) για 
 | 07-evals | 6 | 16 | 11 | 33 | 34 |
 | 08-security | 11 | 10 | 3 | 24 | 25 |
 | 09-deployment | 4 | 11 | 12 | 27 | 28 |
-| **Σύνολο** | **82** | **110** | **66** | **258** | **268** |
+| **Σύνολο** | **86** | **110** | **66** | **262** | **272** |
 
-Έλεγχος: 82+110+66 = 258 θέματα· 258 + 10 εισαγωγικά = 268 μαθήματα.
+Έλεγχος: 86+110+66 = 262 θέματα· 262 + 10 εισαγωγικά = 272 μαθήματα.
 

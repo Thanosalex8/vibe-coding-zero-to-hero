@@ -8,7 +8,7 @@
 - [x] **0.1** CLAUDE.md (σκοπός, κανόνες, τεχνικές επιλογές, schema, κατάλογος με ετικέτες και σύνολα)
 - [x] **0.2** PLAN.md
 - [x] **0.3** Δημόσιο GitHub repo `vibe-coding-zero-to-hero`, πρώτο commit και push
-- [ ] **0.4** Έγκριση πλάνου από τον χρήστη (και απόφαση για τα 2–3 επιπλέον θέματα) ⏸ ΣΤΑΣΗ
+- [ ] **0.4** Έγκριση πλάνου από τον χρήστη ⏸ ΣΤΑΣΗ — αποφασίστηκαν: +4 θέματα στην 01 (brief, CLAUDE.md/context, βήματα, debug), Pages νωρίς (1.7). Εκκρεμούν αλλαγές που θα πει ο χρήστης.
 
 ## Φάση 1 — Σκελετός εφαρμογής
 - [ ] **1.1** `content/catalog.json` από τον κατάλογο του CLAUDE.md §9 (όλα τα μαθήματα `status: "empty"`) + `tools/validate_content.py` (μόνο stdlib: έλεγχος schema §7, υποχρεωτικών πληθών ανά επίπεδο §6.3, συμφωνία catalog ↔ αρχεία, μοναδικά IDs, σωστό `correct` στα quiz). Ο validator τυπώνει σύνολα και επιστρέφει exit code ≠ 0 σε λάθος.
@@ -17,6 +17,7 @@
 - [ ] **1.4** Τοπική πρόοδος (`progress.js`): ✓, `maxLevel`, καλύτερο σκορ quiz, outbox για μελλοντικό συγχρονισμό. Μάθημα της ημέρας, φίλτρο «Μόνο τα Απαραίτητα», αναζήτηση στο catalog (χωρίς τόνους, ς→σ, ελληνικά και αγγλικά).
 - [ ] **1.5** Pyodide runner: επαλήθευση τρέχουσας έκδοσης και URL CDN (γράφεται στο CLAUDE.md §4), φόρτωμα μόνο στο πάτημα «Τρέξε», ένδειξη φόρτωσης, έξοδος/σφάλματα κάτω από τον κώδικα. `privacy.html` placeholder.
 - [ ] **1.6** Έλεγχος σε mobile viewport (360px) και desktop στον browser, φωτεινό/σκοτεινό, διορθώσεις. Commit, push.
+- [ ] **1.7** Ενεργοποίηση GitHub Pages (branch `main`, root) μέσω `gh api`, έλεγχος ότι φορτώνουν `catalog.json` και ένα `_intro.json` στο live URL, link στον χρήστη. (Μεταφέρθηκε νωρίτερα με απόφαση του χρήστη, ώστε να βλέπει την πρόοδο από το κινητό.)
 
 ## Φάση 2 — Περιεχόμενο ενότητας 00 (Διαβάζω κώδικα)
 - [ ] **2.1** `_intro` + `what-is-a-program`, `variables`, `data-types`, `lists`, `dictionaries`, `conditions` (7)
@@ -28,10 +29,11 @@
 Μία ενότητα τη φορά, πρώτα το εισαγωγικό και τα Απαραίτητα. Ένας subagent ανά γραμμή (≤ 8 μαθήματα). Μετά από κάθε ενότητα: σύντομο μήνυμα προόδου.
 
 ### Ενότητα 01-python — Python
-- [ ] **3.01.1** Απαραίτητα (6): `_intro`, `error-handling`, `logging`, `unit-testing-pytest`, `git-and-github`, `ai-coding-assistants`
-- [ ] **3.01.2** Χρήσιμα (8): `async-programming`, `oop`, `clean-code`, `type-hints`, `integration-testing`, `uv`, `ruff`, `linux-and-terminal`
-- [ ] **3.01.3** Για προχωρημένους (2): `mypy`, `blocking-calls-in-async`
-- [ ] **3.01.4** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
+- [ ] **3.01.1** Απαραίτητα (5): `_intro`, `error-handling`, `logging`, `unit-testing-pytest`, `git-and-github`
+- [ ] **3.01.2** Απαραίτητα (5): `ai-coding-assistants`, `writing-a-good-brief`, `claude-md-and-context`, `breaking-work-into-steps`, `debugging-with-the-agent`
+- [ ] **3.01.3** Χρήσιμα (8): `async-programming`, `oop`, `clean-code`, `type-hints`, `integration-testing`, `uv`, `ruff`, `linux-and-terminal`
+- [ ] **3.01.4** Για προχωρημένους (2): `mypy`, `blocking-calls-in-async`
+- [ ] **3.01.5** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
 
 ### Ενότητα 02-llms — LLMs
 - [ ] **3.02.1** Απαραίτητα (5): `_intro`, `tokenization`, `context-windows`, `prompt-engineering`, `system-prompts`
@@ -98,16 +100,14 @@
 - [ ] **3.09.5** Για προχωρημένους (6): `autoscaling`, `gpu-instances`, `model-registry`, `mlflow`, `airflow`, `container-image-scanning`
 - [ ] **3.09.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
 
-
 ## Φάση 4 — Supabase (λογαριασμοί και συγχρονισμός)
 - [ ] **4.1** Οδηγίες βήμα-βήμα στον χρήστη (επαληθευμένες στην τρέχουσα τεκμηρίωση Supabase/Google): νέο Supabase project, Google OAuth client στο Google Cloud Console, ενεργοποίηση Google provider, Site URL και Redirect URLs (`https://thanosalex8.github.io/vibe-coding-zero-to-hero/` και `http://localhost:8000/`). Ο χρήστης δίνει: Project URL και anon/publishable key. ⏸ ΣΤΑΣΗ μέχρι να δοθούν.
 - [ ] **4.2** `supabase/schema.sql` (πίνακες + RLS του CLAUDE.md §8). Ο χρήστης το επικολλά στο SQL Editor με οδηγίες. Επαλήθευση ότι το RLS είναι ενεργό σε κάθε πίνακα.
 - [ ] **4.3** `sync.js` + `config.js`: σύνδεση/αποσύνδεση με Google, merge προς τα πάνω, outbox, ήσυχη αποτυχία όταν η βάση είναι σε παύση. Επαλήθευση έκδοσης supabase-js.
 - [ ] **4.4** Έλεγχος: σύνδεση, πρόοδος σε δύο συσκευές/browsers, ανώνυμο αίτημα με anon key δεν επιστρέφει γραμμές, η εφαρμογή δουλεύει με τη βάση εκτός. Commit, push.
 
-## Φάση 5 — GitHub Pages
-- [ ] **5.1** Ενεργοποίηση Pages (branch `main`, root) μέσω `gh api`, αναμονή build, έλεγχος ότι φορτώνουν `catalog.json` και ένα `_intro.json`, link στον χρήστη.
-- [ ] **5.2** Τελικός έλεγχος σε Android viewport στο live URL, README με το link.
+## Φάση 5 — Τελικός έλεγχος στο live site
+- [ ] **5.1** Πλήρης έλεγχος σε Android viewport στο live URL (όλες οι ενότητες, σύνδεση, συγχρονισμός), README με το link.
 
 ## Σημειώσεις υλοποίησης (αποφάσεις του orchestrator όπου το αίτημα άφηνε περιθώριο)
 1. «Ολοκληρωμένο» = ο χρήστης πάτησε «✓ Το ολοκλήρωσα»· «επίπεδο που έφτασε» = το βαθύτερο που άνοιξε (CLAUDE.md §6.5).
