@@ -612,7 +612,7 @@ function lessonPage({ catalog, section, entry, lesson }) {
         lesson.lastReviewed ? h('span', { class: 'muted lesson-head__date' }, `Έλεγχος: ${lesson.lastReviewed}`) : null),
       lesson.summary ? h('p', { class: 'page-sub' }, inline(lesson.summary)) : null,
       stageBox),
-    buildWhatsNew(),
+    ...[buildWhatsNew()].filter(Boolean), // το native append(null) γράφει το κείμενο «null»
     mainArea,
     toastEl);
 

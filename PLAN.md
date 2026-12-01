@@ -24,7 +24,7 @@
 Κάθε μάθημα γράφεται με `version: 1`, `lastReviewed` = ημερομηνία γραφής, 4 ερωτήσεις `placement` και κενό `updates[]` (ισχύει και για τη Φάση 3).
 - [x] **2.1** `_intro` + `what-is-a-program`, `variables`, `data-types`, `lists`, `dictionaries`, `conditions` (7)
 - [x] **2.2** `loops`, `functions`, `modules-and-imports`, `files-and-json`, `what-is-an-api`, `reading-error-messages`, `reading-a-diff` (7)
-- [ ] **2.3** Έλεγχος (validator, όλα τα runnable παραδείγματα τρέχουν στο Pyodide, ανάγνωση 2 μαθημάτων στο κινητό viewport), catalog → `ready`, commit, push
+- [x] **2.3** Έλεγχος (validator, όλα τα runnable παραδείγματα τρέχουν στο Pyodide, ανάγνωση 2 μαθημάτων στο κινητό viewport), catalog → `ready`, commit, push
 - [ ] **2.4** ⏸ ΣΤΑΣΗ: ερώτηση στον χρήστη αν του αρέσουν το ύφος και η δομή. Οι διορθώσεις του γράφονται στο CLAUDE.md ως οδηγίες ύφους πριν συνεχίσει οτιδήποτε.
 
 ## Φάση 3 — Περιεχόμενο ενοτήτων 01–09

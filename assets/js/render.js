@@ -157,6 +157,7 @@ function renderTable(b) {
 }
 
 function renderCode(b) {
+  if (b.lang === 'diff' && !b.lineNotes) return renderDiff(b); // code-block με lang diff → χρωματισμένο diff
   const lines = String(b.code ?? '').replace(/\n$/, '').split('\n');
   const notes = new Map();
   for (const n of Array.isArray(b.lineNotes) ? b.lineNotes : []) {
