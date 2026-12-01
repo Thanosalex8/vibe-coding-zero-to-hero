@@ -31,11 +31,11 @@
 Μία ενότητα τη φορά, πρώτα το εισαγωγικό και τα Απαραίτητα. Ένας subagent ανά γραμμή (≤ 8 μαθήματα). Μετά από κάθε ενότητα: σύντομο μήνυμα προόδου.
 
 ### Ενότητα 01-python — Python
-- [ ] **3.01.1** Απαραίτητα (5): `_intro`, `error-handling`, `logging`, `unit-testing-pytest`, `git-and-github`
-- [ ] **3.01.2** Απαραίτητα (5): `ai-coding-assistants`, `writing-a-good-brief`, `claude-md-and-context`, `breaking-work-into-steps`, `debugging-with-the-agent`
-- [ ] **3.01.3** Χρήσιμα (8): `async-programming`, `oop`, `clean-code`, `type-hints`, `integration-testing`, `uv`, `ruff`, `linux-and-terminal`
-- [ ] **3.01.4** Για προχωρημένους (2): `mypy`, `blocking-calls-in-async`
-- [ ] **3.01.5** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
+- [x] **3.01.1** Απαραίτητα (5): `_intro`, `error-handling`, `logging`, `unit-testing-pytest`, `git-and-github`
+- [x] **3.01.2** Απαραίτητα (5): `ai-coding-assistants`, `writing-a-good-brief`, `claude-md-and-context`, `breaking-work-into-steps`, `debugging-with-the-agent`
+- [x] **3.01.3** Χρήσιμα (8): `async-programming`, `oop`, `clean-code`, `type-hints`, `integration-testing`, `uv`, `ruff`, `linux-and-terminal`
+- [x] **3.01.4** Για προχωρημένους (2): `mypy`, `blocking-calls-in-async`
+- [x] **3.01.5** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
 
 ### Ενότητα 02-llms — LLMs
 - [ ] **3.02.1** Απαραίτητα (5): `_intro`, `tokenization`, `context-windows`, `prompt-engineering`, `system-prompts`

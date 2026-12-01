@@ -1,0 +1,28 @@
+
+## Πηγές που χρησιμοποιήθηκαν στην επαλήθευση (έλεγχος 2026-12-02)
+
+Μαθήματα 01-python: `ai-coding-assistants`, `claude-md-and-context`, `breaking-work-into-steps`, `git-and-github` (τα `writing-a-good-brief` και `debugging-with-the-agent` δεν περιέχουν ισχυρισμούς για εργαλεία).
+
+| Τίτλος | URL | Έλεγχος | Μαθήματα |
+|---|---|---|---|
+| Claude Code: How Claude remembers your project (CLAUDE.md, auto memory) | https://code.claude.com/docs/en/memory | 2026-12-02 | claude-md-and-context, ai-coding-assistants |
+| Claude Code: Permission modes (default, acceptEdits, plan, auto, Shift+Tab) | https://code.claude.com/docs/en/permission-modes | 2026-12-02 | ai-coding-assistants |
+| Claude Code: Overview | https://code.claude.com/docs/en/overview | 2026-12-02 | ai-coding-assistants |
+| Claude Code: Best practices (/clear, /compact, auto-compaction, /rewind) | https://code.claude.com/docs/en/best-practices | 2026-12-02 | claude-md-and-context |
+| Claude Code: Checkpointing (/rewind, όρια, όχι υποκατάστατο του Git) | https://code.claude.com/docs/en/checkpointing | 2026-12-02 | breaking-work-into-steps |
+| GitHub Docs: About protected branches | https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches | 2026-12-02 | git-and-github |
+| GitHub Docs: About push protection | https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection | 2026-12-02 | git-and-github |
+| GitHub Docs: Understanding GitHub Actions | https://docs.github.com/en/actions/about-github-actions/understanding-github-actions | 2026-12-02 | git-and-github |
+
+### Έλεγχος 2026-12-02: uv, ruff, mypy, type-hints, integration-testing, async-programming, blocking-calls-in-async, unit-testing-pytest, logging, linux-and-terminal
+
+| Τίτλος | URL | Έλεγχος | Μαθήματα |
+|---|---|---|---|
+| Claude Code: Automate actions with hooks (PostToolUse, matcher Edit\|Write) | https://code.claude.com/docs/en/hooks-guide | 2026-12-02 | ruff |
+| uv: Locking and syncing (uv run/sync/lock, --locked) | https://docs.astral.sh/uv/concepts/projects/sync/ | 2026-12-02 | uv |
+| uv: Project layout (uv.lock στο version control, .venv εκτός) | https://docs.astral.sh/uv/concepts/projects/layout/ | 2026-12-02 | uv |
+| Ruff: Configuring Ruff ([tool.ruff], check, format, --check, --fix) | https://docs.astral.sh/ruff/configuration/ | 2026-12-02 | ruff |
+| mypy: The mypy configuration file ([tool.mypy], strict, overrides) | https://mypy.readthedocs.io/en/stable/config_file.html | 2026-12-02 | mypy |
+| pytest: How to use fixtures | https://docs.pytest.org/en/stable/how-to/fixtures.html | 2026-12-02 | unit-testing-pytest, integration-testing |
+| Python docs: Developing with asyncio (debug mode, blocking code) | https://docs.python.org/3/library/asyncio-dev.html | 2026-12-02 | async-programming, blocking-calls-in-async |
+| Python docs: logging | https://docs.python.org/3/library/logging.html | 2026-12-02 | logging |

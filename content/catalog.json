@@ -338,10 +338,21 @@
       "intro": {
         "id": "01-python/_intro",
         "title": "Τι πρέπει να ξέρεις για την Python ως αρχιτέκτονας",
-        "status": "empty",
+        "status": "ready",
         "version": 1,
-        "lastReviewed": null,
-        "updates": []
+        "lastReviewed": "2026-12-02",
+        "updates": [],
+        "summary": "Οι πρακτικές γύρω από την Python (λάθη, logs, tests, Git, εργαλεία) που σε κάνουν να ελέγχεις τον agent, με χάρτη όλης της ενότητας.",
+        "keywords": [
+          "Python",
+          "πρακτικές",
+          "ποιότητα κώδικα",
+          "αρχιτέκτονας",
+          "agent",
+          "best practices",
+          "code quality",
+          "overview"
+        ]
       },
       "topics": [
         {
@@ -349,11 +360,20 @@
           "title": "Async Programming",
           "importance": "useful",
           "order": 1,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το async επιτρέπει σε ένα πρόγραμμα να περιμένει πολλές αργές δουλειές (API, βάση) ταυτόχρονα αντί για τη μία μετά την άλλη, και εσύ ελέγχεις αν χρειάζεται και αν χρησιμοποιείται σωστά.",
+          "keywords": [
+            "async",
+            "asyncio",
+            "await",
+            "ασύγχρονος",
+            "ταυτόχρονες κλήσεις",
+            "event loop",
+            "concurrency",
+            "ταχύτητα API"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -361,11 +381,21 @@
           "title": "OOP",
           "importance": "useful",
           "order": 2,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το OOP οργανώνει τον κώδικα σε «αντικείμενα» που κρατούν δεδομένα και ενέργειες μαζί (π.χ. Invoice, Customer), και εσύ ελέγχεις αν η δομή βοηθά ή περιπλέκει.",
+          "keywords": [
+            "OOP",
+            "class",
+            "αντικείμενο",
+            "κληρονομιά",
+            "inheritance",
+            "composition",
+            "σύνθεση",
+            "dataclass",
+            "αντικειμενοστραφής"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -373,11 +403,21 @@
           "title": "Error Handling",
           "importance": "essential",
           "order": 3,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς αποφασίζεις τι κάνει το πρόγραμμα όταν κάτι πάει στραβά, και πώς ελέγχεις ότι ο agent δεν κρύβει τα λάθη.",
+          "keywords": [
+            "σφάλματα",
+            "εξαιρέσεις",
+            "try except",
+            "exceptions",
+            "error handling",
+            "retry",
+            "timeout",
+            "raise",
+            "λάθη"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -385,11 +425,20 @@
           "title": "Clean Code",
           "importance": "useful",
           "order": 4,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Καθαρός κώδικας σημαίνει κώδικας που διαβάζεται εύκολα και αλλάζει χωρίς φόβο, και εσύ ελέγχεις ονόματα, μέγεθος functions, επαναλήψεις και σχόλια.",
+          "keywords": [
+            "clean code",
+            "καθαρός κώδικας",
+            "refactoring",
+            "DRY",
+            "ονόματα",
+            "magic number",
+            "τεχνικό χρέος",
+            "technical debt"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -397,11 +446,21 @@
           "title": "Type Hints",
           "importance": "useful",
           "order": 5,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Τα type hints γράφουν δίπλα στον κώδικα τι είδους τιμές περιμένει και επιστρέφει κάθε function, ώστε εσύ και τα εργαλεία να πιάνετε λάθη νωρίς.",
+          "keywords": [
+            "type hints",
+            "τύποι",
+            "typing",
+            "Optional",
+            "None",
+            "mypy",
+            "Pydantic",
+            "TypedDict",
+            "Any"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -409,11 +468,20 @@
           "title": "Logging",
           "importance": "essential",
           "order": 6,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς ζητάς από τον agent ημερολόγιο λειτουργίας, ώστε να καταλαβαίνεις τι έγινε όταν κάτι αποτύχει, χωρίς να γράφονται μυστικά.",
+          "keywords": [
+            "καταγραφή",
+            "logs",
+            "ημερολόγιο",
+            "logging",
+            "επίπεδα",
+            "traceback",
+            "monitoring",
+            "debug"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -421,11 +489,21 @@
           "title": "Unit Testing with pytest",
           "importance": "essential",
           "order": 7,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς ζητάς tests που αποδεικνύουν ότι ο κώδικας κάνει σωστούς υπολογισμούς, και πώς πιάνεις tests που δεν ελέγχουν τίποτα.",
+          "keywords": [
+            "tests",
+            "έλεγχοι",
+            "pytest",
+            "unit test",
+            "assert",
+            "mock",
+            "regression",
+            "parametrize",
+            "δοκιμές"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -433,11 +511,21 @@
           "title": "Integration Testing",
           "importance": "useful",
           "order": 8,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Τα integration tests ελέγχουν ότι τα κομμάτια του συστήματος (κώδικας, βάση, API) δουλεύουν σωστά μαζί, και εσύ ζητάς και ελέγχεις τις σωστές δοκιμές από τον agent.",
+          "keywords": [
+            "integration test",
+            "ολοκλήρωση",
+            "tests",
+            "mock",
+            "fixture",
+            "βάση δοκιμών",
+            "flaky",
+            "pytest",
+            "δοκιμές"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -445,11 +533,21 @@
           "title": "Git and GitHub",
           "importance": "essential",
           "order": 9,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς κρατάς ιστορικό και δίχτυ ασφαλείας για τη δουλειά του agent, και πώς αποφεύγεις να ανεβαίνουν μυστικά και δεδομένα πελατών.",
+          "keywords": [
+            "git",
+            "github",
+            "commit",
+            "branch",
+            "pull request",
+            "ιστορικό",
+            "version control",
+            "gitignore",
+            "revert"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -457,11 +555,21 @@
           "title": "uv",
           "importance": "useful",
           "order": 10,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το uv είναι εργαλείο που διαχειρίζεται τις βιβλιοθήκες και το περιβάλλον Python ενός project, ώστε να τρέχει ίδια σε κάθε μηχάνημα, και εσύ ελέγχεις ότι ο agent το χρησιμοποιεί σωστά.",
+          "keywords": [
+            "uv",
+            "dependencies",
+            "βιβλιοθήκες",
+            "lock file",
+            "pyproject",
+            "virtual environment",
+            "εικονικό περιβάλλον",
+            "typosquatting",
+            "pip"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -469,11 +577,21 @@
           "title": "Ruff",
           "importance": "useful",
           "order": 11,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το Ruff είναι αυτόματος επιθεωρητής κώδικα Python που βρίσκει λάθη και ασυνέπειες στο ύφος, και εσύ ζητάς να τρέχει πάντα πριν δεχτείς δουλειά από τον agent.",
+          "keywords": [
+            "ruff",
+            "linter",
+            "formatter",
+            "lint",
+            "έλεγχος κώδικα",
+            "μορφοποίηση",
+            "noqa",
+            "CI",
+            "pre-commit"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -481,11 +599,21 @@
           "title": "mypy",
           "importance": "advanced",
           "order": 12,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το mypy διαβάζει τον κώδικα χωρίς να τον τρέξει και πιάνει λάθη τύπων πριν φτάσουν σε πελάτη· εσύ ζητάς να τρέχει και ελέγχεις ότι ο agent δεν το κάνει να σωπάσει.",
+          "keywords": [
+            "mypy",
+            "type checker",
+            "έλεγχος τύπων",
+            "type hints",
+            "static typing",
+            "Any",
+            "type: ignore",
+            "Optional",
+            "strict"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -493,11 +621,22 @@
           "title": "AI Coding Assistants (Claude Code)",
           "importance": "essential",
           "order": 13,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Τι κάνει ένας AI coding agent, πόση αυτονομία του δίνεις και πώς ελέγχεις ότι αυτό που έφτιαξε δουλεύει.",
+          "keywords": [
+            "AI coding assistant",
+            "Claude Code",
+            "agent",
+            "πράκτορας",
+            "αυτονομία",
+            "autonomy",
+            "permissions",
+            "άδειες",
+            "plan mode",
+            "σχεδιασμός"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -505,11 +644,21 @@
           "title": "Πώς δίνω καλό brief στον agent",
           "importance": "essential",
           "order": 14,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς γράφεις αίτημα με στόχο, πλαίσιο, όρια και κριτήριο ελέγχου ώστε ο agent να μη μαντεύει.",
+          "keywords": [
+            "brief",
+            "prompt",
+            "οδηγίες",
+            "αίτημα",
+            "όρια",
+            "κριτήριο αποδοχής",
+            "acceptance criteria",
+            "πλαίσιο",
+            "context"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -517,11 +666,21 @@
           "title": "CLAUDE.md και context",
           "importance": "essential",
           "order": 15,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς δίνεις μόνιμο πλαίσιο στον agent με το CLAUDE.md και πώς προσέχεις το περιορισμένο context.",
+          "keywords": [
+            "CLAUDE.md",
+            "context",
+            "πλαίσιο",
+            "μνήμη",
+            "memory",
+            "context window",
+            "συμπίεση",
+            "compaction",
+            "κανόνες"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -529,11 +688,21 @@
           "title": "Σπάω τη δουλειά σε βήματα",
           "importance": "essential",
           "order": 16,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς χωρίζεις μια μεγάλη δουλειά σε μικρά, ελέγξιμα βήματα, με τα ασφαλή πρώτα και τα μη αναστρέψιμα τελευταία.",
+          "keywords": [
+            "βήματα",
+            "steps",
+            "checkpoint",
+            "commit",
+            "σχέδιο",
+            "plan",
+            "PLAN.md",
+            "μικρές αλλαγές",
+            "incremental"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -541,11 +710,22 @@
           "title": "Debug μαζί με τον agent",
           "importance": "essential",
           "order": 17,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς δίνεις στον agent τα στοιχεία ενός προβλήματος και ελέγχεις ότι η διόρθωση λύνει την αιτία και όχι μόνο το σύμπτωμα.",
+          "keywords": [
+            "debugging",
+            "bug",
+            "λάθος",
+            "error message",
+            "αναπαραγωγή",
+            "reproduce",
+            "logs",
+            "αιτία",
+            "root cause",
+            "test"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -553,11 +733,23 @@
           "title": "Blocking Calls in Async Code",
           "importance": "advanced",
           "order": 18,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Σε async κώδικα, μία «μπλοκαριστική» κλήση παγώνει όλη την εφαρμογή· μαθαίνεις να τη βρίσκεις στο diff και να ζητάς τη σωστή διόρθωση.",
+          "keywords": [
+            "blocking",
+            "async",
+            "await",
+            "event loop",
+            "asyncio",
+            "time.sleep",
+            "requests",
+            "thread",
+            "to_thread",
+            "πάγωμα",
+            "μπλοκάρισμα"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -565,11 +757,23 @@
           "title": "Linux and the Terminal",
           "importance": "useful",
           "order": 19,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το terminal είναι ο τρόπος να δίνεις εντολές σε έναν υπολογιστή ή server με κείμενο, και εσύ μαθαίνεις να διαβάζεις τις εντολές του agent και να αναγνωρίζεις τις επικίνδυνες.",
+          "keywords": [
+            "linux",
+            "terminal",
+            "τερματικό",
+            "εντολές",
+            "bash",
+            "ssh",
+            "sudo",
+            "chmod",
+            "rm",
+            "δικαιώματα",
+            "server"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         }
       ]
