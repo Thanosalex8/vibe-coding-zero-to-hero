@@ -178,7 +178,7 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 
 **`assets/js/progress.js`** (localStorage, κλειδί `vczh.progress.v1`):
 `getLessonState(id)` → `{ placementPoints: number|null, placementSkipped: bool, awarded: string[], seenVersion: number, maxLevel: 1|2|3, lastActivityAt: ISO|null }` (προεπιλογές αν δεν υπάρχει) ·
-`recordPlacement(id, points|null)` (null = «Ξεκινάω από το μηδέν») · `award(id, key)` · `setMaxLevel(id, level)` · `markSeen(id, version)` · `recordQuiz(id, level, score, total)` · `getQuizBest(id, level)` · `getAllStates()` · `subscribe(fn)` → unsubscribe · `getOutbox()` / `clearOutbox(upToIndex)` · `exportAll()` / `importMerge(data)` (merge προς τα πάνω, §8).
+`startLesson(id, currentVersion)` (πρώτη είσοδος, ΠΡΙΝ από κάθε άλλη εγγραφή· ορίζει seenVersion ώστε ο νέος χρήστης να μην τιμωρείται για παλιές ενημερώσεις) · `recordPlacement(id, points|null)` (null = «Ξεκινάω από το μηδέν») · `award(id, key)` · `setMaxLevel(id, level)` · `markSeen(id, version)` · `recordQuiz(id, level, score, total)` · `getQuizBest(id, level)` · `getAllStates()` · `subscribe(fn)` → unsubscribe · `getOutbox()` / `clearOutbox(upToIndex)` · `exportAll()` / `importMerge(data)` (merge προς τα πάνω, §8).
 
 **`assets/js/mastery.js`** (καθαρές συναρτήσεις, χωρίς DOM):
 `MASTERY_CONFIG` (όλοι οι αριθμοί του §6.5) · `STAGES` (`[{ key: "zero", label: "Zero", min: 0 }, …]`) ·

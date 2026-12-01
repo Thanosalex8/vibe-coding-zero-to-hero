@@ -36,6 +36,21 @@
   --maxw: 760px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Μάθημα (1.3) */
+  --code-bg: #f3f4f1;
+  --code-fg: #1f2328;
+  --code-ln: #9097a0;
+  --code-hl: #fff3c4;
+  --diff-add-bg: #e3f6e8; --diff-add-fg: #1a6b35;
+  --diff-del-bg: #fde7e7; --diff-del-fg: #a12626;
+  --diff-hunk-fg: #6b4fbf;
+  --tip-bg: #eaf3fe;  --tip-border: #9cc1f5;
+  --flag-bg: #fdeeea; --flag-border: #f0a594;
+  --prompt-bg: #f2effb; --prompt-border: #c2b3ec;
+  --right-bg: #e3f6e8; --right-fg: #1a6b35; --right-border: #6cc08a;
+  --wrong-bg: #fde7e7; --wrong-fg: #a12626; --wrong-border: #e79a9a;
+  --fresh-bg: #fff0d6; --fresh-fg: #8a4b00;
 }
 
 /* ---------- Σκοτεινό: από το σύστημα, εκτός αν ο χρήστης διάλεξε φωτεινό ---------- */
@@ -58,6 +73,20 @@
     --stage-0: #8d929b; --stage-1: #5bb4e0; --stage-2: #5cc98a; --stage-3: #e6ad3e; --stage-4: #ff8a4c;
     --ok: #5cc98a;
     --notice: #ff8a4c;
+
+    --code-bg: #121316;
+    --code-fg: #e4e6ea;
+    --code-ln: #6c727c;
+    --code-hl: #3a3420;
+    --diff-add-bg: #15301f; --diff-add-fg: #8fe0a8;
+    --diff-del-bg: #3a1a1a; --diff-del-fg: #ffaaa5;
+    --diff-hunk-fg: #c3a9ff;
+    --tip-bg: #172638;  --tip-border: #35577f;
+    --flag-bg: #3a1f19; --flag-border: #8a4334;
+    --prompt-bg: #241f38; --prompt-border: #4f4380;
+    --right-bg: #15301f; --right-fg: #8fe0a8; --right-border: #3d8a58;
+    --wrong-bg: #3a1a1a; --wrong-fg: #ffaaa5; --wrong-border: #8f4040;
+    --fresh-bg: #3d2a0c; --fresh-fg: #ffc46b;
   }
 }
 :root[data-theme="dark"] {
@@ -78,6 +107,20 @@
   --stage-0: #8d929b; --stage-1: #5bb4e0; --stage-2: #5cc98a; --stage-3: #e6ad3e; --stage-4: #ff8a4c;
   --ok: #5cc98a;
   --notice: #ff8a4c;
+
+  --code-bg: #121316;
+  --code-fg: #e4e6ea;
+  --code-ln: #6c727c;
+  --code-hl: #3a3420;
+  --diff-add-bg: #15301f; --diff-add-fg: #8fe0a8;
+  --diff-del-bg: #3a1a1a; --diff-del-fg: #ffaaa5;
+  --diff-hunk-fg: #c3a9ff;
+  --tip-bg: #172638;  --tip-border: #35577f;
+  --flag-bg: #3a1f19; --flag-border: #8a4334;
+  --prompt-bg: #241f38; --prompt-border: #4f4380;
+  --right-bg: #15301f; --right-fg: #8fe0a8; --right-border: #3d8a58;
+  --wrong-bg: #3a1a1a; --wrong-fg: #ffaaa5; --wrong-border: #8f4040;
+  --fresh-bg: #3d2a0c; --fresh-fg: #ffc46b;
 }
 
 /* ---------- Βάση ---------- */
@@ -287,4 +330,316 @@ a.card:hover { border-color: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   .progress__fill { transition: width .3s ease; }
+}
+
+/* =====================================================================
+   Σελίδα μαθήματος (βήμα 1.3) — blocks, επίπεδα, ασκήσεις, quiz, τεστ κατάταξης, «Τι νέο»
+   ===================================================================== */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.muted { color: var(--muted); font-size: .92rem; }
+.btn--small { min-height: 44px; padding: 0 14px; font-size: .88rem; }
+.btn--block { display: flex; width: 100%; }
+.btn:disabled { cursor: default; opacity: .75; }
+.btn + .btn { margin-left: 0; }
+.link-btn {
+  border: 0; background: none; padding: 0 2px; min-height: 44px;
+  color: var(--accent); text-decoration: underline; cursor: pointer; font-weight: 600;
+}
+
+/* Κεφαλίδα */
+.lesson-head__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 2px 0 10px; }
+.lesson-head__tags .tag { margin-top: 0; }
+.lesson-head__date { font-size: .82rem; }
+.lesson-stage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 14px; margin-top: 4px;
+}
+.lesson-stage__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
+.lesson-stage__label { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.lesson-stage .stage { font-size: .95rem; }
+.lesson-stage__bar { height: 10px; }
+.lesson-stage__bar .progress__fill { background: var(--stage-color, var(--ok)); }
+.lesson-stage__next { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.lesson-stage__note { font-size: .88rem; margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; line-height: 1.4; }
+.lesson-stage__note--warn { color: var(--notice); }
+
+/* Σήματα */
+.badge-fresh {
+  display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 99px;
+  background: var(--fresh-bg); color: var(--fresh-fg); font-size: .75rem; font-weight: 700; white-space: nowrap;
+}
+.blk-new { position: relative; border-left: 3px solid var(--fresh-fg); padding-left: 10px; margin: 0 0 1em; }
+.blk-new > .badge-fresh { margin-bottom: 6px; }
+.blk-new > :last-child { margin-bottom: 0; }
+
+/* ---------- Blocks ---------- */
+.blk-p { margin: 0 0 1em; }
+.ic {
+  background: var(--code-bg); color: var(--code-fg);
+  border: 1px solid var(--border); border-radius: 5px; padding: 0 4px;
+  overflow-wrap: anywhere;
+}
+.blk-list { margin: 0 0 1em; padding-left: 1.4em; }
+.blk-list li { margin: 0 0 .35em; }
+.blk-term {
+  margin: 0 0 1em; padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.blk-term__name { display: block; font-style: normal; font-weight: 700; font-family: var(--mono); font-size: .95rem; margin-bottom: 2px; }
+.blk-label { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.blk-tip, .blk-redflag {
+  margin: 0 0 1em; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid;
+}
+.blk-tip { background: var(--tip-bg); border-color: var(--tip-border); }
+.blk-redflag { background: var(--flag-bg); border-color: var(--flag-border); }
+.blk-tip p, .blk-redflag p { margin: 0; }
+.blk-prompt {
+  margin: 0 0 1em; border: 1px solid var(--prompt-border); background: var(--prompt-bg);
+  border-radius: var(--radius-sm); overflow: hidden;
+}
+.blk-prompt__head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 4px 4px 4px 12px; border-bottom: 1px solid var(--prompt-border);
+}
+.blk-prompt__head .blk-label { margin: 0; }
+.blk-prompt__text { margin: 0; padding: 10px 12px; font-family: var(--mono); font-size: .9rem; line-height: 1.55; white-space: pre-wrap; }
+.blk-tradeoff { margin: 0 0 1em; }
+.blk-tradeoff__title { font-weight: 700; margin-bottom: 6px; }
+.blk-tradeoff__cols { display: grid; gap: 8px; }
+.blk-tradeoff__col { border-radius: var(--radius-sm); padding: 10px 12px; border: 1px solid; }
+.blk-tradeoff__col ul { margin: 0; padding-left: 1.2em; }
+.blk-tradeoff__col--pro { background: var(--right-bg); border-color: var(--right-border); }
+.blk-tradeoff__col--con { background: var(--wrong-bg); border-color: var(--wrong-border); }
+.blk-tradeoff__head { font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+.blk-tradeoff__col--pro .blk-tradeoff__head { color: var(--right-fg); }
+.blk-tradeoff__col--con .blk-tradeoff__head { color: var(--wrong-fg); }
+@media (min-width: 560px) { .blk-tradeoff__cols { grid-template-columns: 1fr 1fr; } }
+
+.table-wrap { margin: 0 0 1em; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.blk-table { border-collapse: collapse; width: 100%; min-width: max-content; font-size: .92rem; }
+.blk-table th, .blk-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.blk-table th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.blk-table tr:last-child td { border-bottom: 0; }
+.blk-table td { max-width: 28ch; }
+
+/* Κώδικας */
+.blk-code, .blk-diff { margin: 0 0 1em; }
+.blk-code__caption { font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+.code {
+  margin: 0; padding: 10px 0; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: var(--code-bg); color: var(--code-fg);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font: 14px/1.6 var(--mono); tab-size: 4;
+}
+.code code { display: block; min-width: max-content; font-size: inherit; }
+.code__line { display: block; padding: 0 12px 0 0; white-space: pre; }
+.code__ln {
+  display: inline-block; width: 2.6em; padding-right: .9em; margin-right: .6em;
+  text-align: right; color: var(--code-ln); user-select: none; -webkit-user-select: none;
+  border-right: 1px solid var(--border);
+}
+.code__line--note { cursor: pointer; }
+.code__line--note .code__ln { color: var(--accent); font-weight: 700; }
+.code__line--note .code__ln::before { content: "●"; font-size: .6em; vertical-align: middle; margin-right: .3em; }
+.code__line--note:hover, .code__line.is-active { background: var(--code-hl); }
+.line-notes__hint { font-size: .8rem; color: var(--muted); margin: 6px 0 2px; }
+.line-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.line-notes__btn {
+  display: flex; gap: 10px; align-items: flex-start; width: 100%; min-height: 44px;
+  padding: 8px 10px; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: .92rem; line-height: 1.45;
+}
+.line-notes__item.is-active .line-notes__btn { background: var(--code-hl); border-color: var(--accent); }
+.line-notes__ln { flex: 0 0 auto; font: 700 .8rem/1.8 var(--mono); color: var(--accent); }
+.run { margin-top: 8px; }
+.btn--run { background: var(--ok); border-color: var(--ok); color: #fff; }
+:root[data-theme="dark"] .btn--run { color: #0d1320; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn--run { color: #0d1320; } }
+.run__status { font-size: .88rem; color: var(--muted); min-height: 1.2em; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+.run__out { margin-top: 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.run__label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 4px 10px; background: var(--surface-2); }
+.run__out pre { margin: 0; padding: 8px 10px; font: 14px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); }
+.run__out .run__stderr, .run__out .run__error { color: var(--wrong-fg); background: var(--wrong-bg); }
+.run__out .run__error { font-family: var(--font); }
+.run__empty { margin: 0; padding: 8px 10px; color: var(--muted); font-size: .9rem; }
+.spinner {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--border); border-top-color: var(--accent);
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+/* Diff */
+.blk-diff__legend { display: flex; gap: 12px; font-size: .8rem; margin-bottom: 4px; }
+.diff__key--add { color: var(--diff-add-fg); }
+.diff__key--del { color: var(--diff-del-fg); }
+.diff__line { display: block; padding: 0 12px; white-space: pre; }
+.diff__add { background: var(--diff-add-bg); color: var(--diff-add-fg); }
+.diff__del { background: var(--diff-del-bg); color: var(--diff-del-fg); }
+.diff__hunk { color: var(--diff-hunk-fg); }
+.diff__file { color: var(--muted); font-weight: 700; }
+
+/* ---------- Επίπεδα ---------- */
+.level { margin-top: 28px; padding-top: 4px; scroll-margin-top: 72px; }
+.level__head { border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-bottom: 8px; }
+.level__num { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+.level__title { font-size: 1.35rem; }
+.part { margin-top: 22px; }
+.part__title { font-size: 1.1rem; margin: 0 0 8px; }
+.part--analogy { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.part--analogy .part__title::before { content: "◐ "; color: var(--accent); }
+.example { margin: 0 0 14px; }
+.example__title { font-size: 1rem; margin: 0 0 6px; }
+.level__end {
+  display: flex; align-items: center; gap: 10px; margin: 28px 0 12px;
+  font-size: .8rem; color: var(--muted);
+}
+.level__end::before, .level__end::after { content: ""; flex: 1; border-top: 1px dashed var(--border); }
+.level-collapsed {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  margin-top: 12px; padding: 12px 14px;
+  background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+}
+.level-collapsed__title { font-weight: 700; }
+.levels__tail { margin-top: 16px; }
+.btn--deeper { flex-direction: column; gap: 0; min-height: 56px; padding: 8px 16px; background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-size: 1.05rem; }
+.btn__sub { font-size: .8rem; font-weight: 400; opacity: .9; }
+.lesson-end { display: grid; gap: 8px; }
+.lesson-end__title { font-weight: 700; margin: 0; }
+
+/* Χάρτης ενότητας */
+.secmap { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.secmap__item { padding-left: 2px; }
+.secmap__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; margin-right: 8px; }
+.secmap__item .soon { margin-left: 6px; }
+.secmap__role { margin: 0; color: var(--muted); font-size: .92rem; }
+
+/* ---------- Ασκήσεις ---------- */
+.ex { margin: 0 0 12px; }
+.ex__meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 6px; font-size: .8rem; font-weight: 700; }
+.ex__type { color: var(--accent); }
+.ex__diff { color: var(--muted); }
+.ex__diff--3 { color: var(--notice); }
+.ex__q { font-weight: 600; }
+.ex__label { display: block; font-size: .85rem; color: var(--muted); margin: 4px 0 4px; }
+.ex__think {
+  display: block; width: 100%; min-height: 76px; padding: 10px 12px; resize: vertical;
+  background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.ex__hint { margin-top: 10px; padding: 10px 12px; background: var(--tip-bg); border: 1px solid var(--tip-border); border-radius: var(--radius-sm); }
+.ex__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ex__actions .btn { flex: 1 1 140px; }
+.ex__solution { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.ex__sol-title { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ok); margin-bottom: 6px; }
+.self { margin-top: 10px; padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm); }
+.self__q { font-weight: 600; margin-bottom: 8px; }
+.self__btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.self__btn { padding: 0 6px; }
+.self__btn.is-chosen { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); opacity: 1; }
+.self__note { margin: 8px 0 0; font-size: .88rem; color: var(--muted); }
+.self__note:empty { display: none; }
+
+/* ---------- Quiz / ερωτήσεις ---------- */
+.quiz__item { margin: 0 0 14px; }
+.quiz__num { font-size: .78rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.qcard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.qcard__q { font-weight: 600; }
+.qcard__opts { display: grid; gap: 6px; }
+.qcard__opt {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 48px;
+  padding: 10px 12px; text-align: left; cursor: pointer; line-height: 1.45;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.qcard__opt:hover:not(:disabled) { border-color: var(--accent); }
+.qcard__opt:disabled { cursor: default; color: var(--fg); }
+.qcard__letter {
+  flex: 0 0 24px; height: 24px; border-radius: 50%; margin-top: 1px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-2); font-size: .78rem; font-weight: 700;
+}
+.qcard__opt.is-right { background: var(--right-bg); border-color: var(--right-border); }
+.qcard__opt.is-right .qcard__letter { background: var(--right-border); color: #fff; }
+.qcard__opt.is-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); }
+.qcard__opt.is-wrong .qcard__letter { background: var(--wrong-border); color: #fff; }
+.qcard__feedback:empty { display: none; }
+.qcard__feedback { margin-top: 10px; }
+.qcard__verdict { font-weight: 700; margin-bottom: 4px; }
+.qcard__verdict.is-right { color: var(--right-fg); }
+.qcard__verdict.is-wrong { color: var(--wrong-fg); }
+.qcard__expl { margin: 0; }
+.quiz__summary:empty { display: none; }
+.quiz__summary { padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm); }
+.quiz__score { font-weight: 700; margin-bottom: 4px; }
+
+/* Αποστολή */
+.mission { border-left: 4px solid var(--stage-4); }
+.mission__eyebrow { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--stage-4); }
+.mission__title { font-size: 1.1rem; margin: 2px 0 8px; }
+.mission__tasks-title { font-weight: 700; margin: 6px 0 4px; }
+.mission__pts { margin: 12px 0 6px; }
+.btn.is-done { background: var(--ok); border-color: var(--ok); color: #fff; opacity: 1; }
+
+/* ---------- Τεστ κατάταξης ---------- */
+.placement {
+  margin-top: 20px; padding: 16px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.placement__title { font-size: 1.3rem; margin-bottom: 6px; }
+.placement__count { font-size: .82rem; font-weight: 700; color: var(--muted); margin: 8px 0 6px; }
+.placement__lvl { font-weight: 400; }
+.placement__stage > .btn { margin-top: 12px; }
+.placement .qcard { background: var(--bg); }
+.placement__skip { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+.placement__skip .muted { margin-bottom: 6px; }
+.placement__result { display: grid; gap: 4px; }
+.placement__score { font-size: 1.15rem; font-weight: 700; }
+
+/* ---------- «Τι νέο σε αυτό το μάθημα» ---------- */
+.whatsnew {
+  margin-top: 16px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); scroll-margin-top: 72px;
+}
+.whatsnew[open] { border-color: var(--fresh-fg); }
+.whatsnew__summary {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px;
+  cursor: pointer; font-weight: 700; list-style: none;
+}
+.whatsnew__summary::-webkit-details-marker { display: none; }
+.whatsnew__summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
+.whatsnew[open] > .whatsnew__summary::before { transform: rotate(90deg); }
+.whatsnew__title { margin-right: auto; }
+.whatsnew__body { padding: 0 14px 14px; }
+.whatsnew__done { color: var(--ok); font-weight: 600; margin: 10px 0 0; }
+.update { padding: 12px 0; border-top: 1px solid var(--border); }
+.update__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .82rem; color: var(--muted); margin-bottom: 6px; }
+.update__ver { font-weight: 700; color: var(--fg); }
+.imp-pill { padding: 1px 8px; border-radius: 99px; background: var(--surface-2); font-weight: 600; }
+.imp-pill--major { background: var(--imp-essential-bg); color: var(--imp-essential-fg); }
+.update__summary { font-weight: 600; }
+.update h4 { font-size: .9rem; margin: 10px 0 6px; }
+.update__sources ul { margin: 0; padding-left: 1.2em; }
+.update__sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.update__review .qcard { margin-bottom: 10px; background: var(--bg); }
+
+/* Toast πόντων */
+.toast {
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 99px;
+  font-weight: 700; font-size: .92rem; box-shadow: 0 4px 14px rgba(0,0,0,.2);
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: no-preference) { .toast { transition: opacity .2s, transform .2s; } }
+
+@media (min-width: 640px) {
+  .code { font-size: 14.5px; }
+  .level__title { font-size: 1.5rem; }
+  .placement { padding: 20px; }
 }

@@ -30,6 +30,12 @@ const ROUTES = [
   { name: 'news', re: /^\/news\/?$/, view: renderNews },
 ];
 
+// ΠΡΟΣΩΡΙΝΟ (βήμα 1.3): #/fixture δείχνει το tools/fixtures/sample-lesson.json, ΜΟΝΟ σε localhost.
+// Αφαιρείται μαζί με το renderFixture του views/lesson.js όταν δεν χρειάζεται πια.
+if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+  ROUTES.push({ name: 'fixture', re: /^\/fixture\/?$/, view: lessonView.renderFixture });
+}
+
 function parseHash() {
   const raw = location.hash.replace(/^#/, '');
   const qi = raw.indexOf('?');

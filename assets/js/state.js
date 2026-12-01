@@ -135,3 +135,35 @@ export function subscribe(fn) {
 export function engine() {
   return { progress, mastery };
 }
+
+// ---------- Ενέργειες προόδου (βήμα 1.3/1.4, σελίδα μαθήματος) ----------
+// Λεπτά περιτυλίγματα του progress.js / mastery.js. Χωρίς engine → no-op (επιστρέφουν false/null).
+
+function call(mod, name, ...args) {
+  if (!mod || typeof mod[name] !== 'function') return undefined;
+  try { return mod[name](...args); } catch (err) { console.warn(`[state] ${name}:`, err); return undefined; }
+}
+
+/** Πρώτη είσοδος: seenVersion = τρέχουσα έκδοση (ο νέος χρήστης δεν τιμωρείται για παλιές ενημερώσεις). */
+export const startLesson = (id, version) => call(progress, 'startLesson', id, version) === true;
+/** points: number ή null (= «Ξεκινάω από το μηδέν»). */
+export const recordPlacement = (id, points) => call(progress, 'recordPlacement', id, points) === true;
+export const award = (id, key) => call(progress, 'award', id, key) === true;
+export const setMaxLevel = (id, level) => call(progress, 'setMaxLevel', id, level) === true;
+export const markSeen = (id, version) => call(progress, 'markSeen', id, version) === true;
+export const recordQuiz = (id, level, score, total) => call(progress, 'recordQuiz', id, level, score, total) === true;
+export const getQuizBest = (id, level) => call(progress, 'getQuizBest', id, level) || null;
+
+/** Πόντοι τεστ κατάταξης από answers = [{ level, correct }]. */
+export function placementScore(answers) {
+  const r = call(mastery, 'placementScore', answers);
+  return Number.isFinite(r) ? r : 0;
+}
+
+/** Προτεινόμενο επίπεδο για δεδομένους πόντους τεστ (όρια του mastery.js: <20 → 1, 20–59 → 2, ≥60 → 3). */
+export function suggestedLevelFor(placementPoints) {
+  const r = call(mastery, 'computeLesson',
+    { placementPoints: placementPoints ?? null, placementSkipped: false, awarded: [], seenVersion: 0, maxLevel: 1, lastActivityAt: null },
+    null);
+  return r && [1, 2, 3].includes(r.suggestedLevel) ? r.suggestedLevel : 1;
+}
