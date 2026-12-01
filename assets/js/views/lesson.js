@@ -242,11 +242,15 @@ function lessonPage({ catalog, section, entry, lesson }) {
     return { el, reset };
   }
 
-  /** Πόντοι μόνο αν η ΠΡΩΤΗ προσπάθεια (σε αυτή την προβολή) είναι σωστή. */
+  /** Πόντοι μόνο αν η ΠΡΩΤΗ προσπάθεια είναι σωστή. Η αποτυχημένη πρώτη αποθηκεύεται ως `qx:`/`rvx:` (§6.6)
+   *  και μένει «χαμένη» και μετά από reload. */
   function firstTryAward(key, ok) {
     if (firstTry.has(key)) return;
+    const missKey = key.replace(/^q:/, 'qx:').replace(/^rv:/, 'rvx:');
+    if (has(missKey)) { firstTry.set(key, false); return; } // χαμένη πρώτη προσπάθεια από παλιότερη επίσκεψη
     firstTry.set(key, ok);
     if (ok) awardOnce(key);
+    else awardOnce(missKey);
   }
 
   function buildWhatsNew() {

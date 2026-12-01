@@ -175,6 +175,7 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 - `ex:l2-e1=got|partial|no` — αυτοαξιολόγηση άσκησης (μετράει η πρώτη)
 - `mission` — ολοκληρωμένη αποστολή
 - `rv:2-0` — σωστή ερώτηση επανάληψης 0 της ενημέρωσης έκδοσης 2
+- `qx:l2-0` / `rvx:2-0` — **αποτυχημένη πρώτη προσπάθεια** στην αντίστοιχη ερώτηση (ίδιο id με `q:`/`rv:`). Δεν δίνει πόντους (το mastery.js τα αγνοεί)· κρατιέται ώστε μετά από reload μια σωστή δεύτερη προσπάθεια να μην δίνει πόντους. Το τεστ κατάταξης δεν χρειάζεται (γίνεται μία φορά, αποθηκεύεται συνολικά)
 
 **`assets/js/progress.js`** (localStorage, κλειδί `vczh.progress.v1`):
 `getLessonState(id)` → `{ placementPoints: number|null, placementSkipped: bool, awarded: string[], seenVersion: number, maxLevel: 1|2|3, lastActivityAt: ISO|null }` (προεπιλογές αν δεν υπάρχει) ·

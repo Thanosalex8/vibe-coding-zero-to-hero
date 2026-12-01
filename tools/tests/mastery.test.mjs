@@ -186,3 +186,10 @@ test('summarize: μέσος όρος, σκαλί, ολοκληρωμένα', () 
   assert.equal(s.stage.key, 'basics');
   assert.deepEqual(summarize([], () => null), { avgPoints: 0, stage: STAGES[0], completedCount: 0, total: 0 });
 });
+
+test('qx:/rvx: (αποτυχημένη πρώτη προσπάθεια) δεν δίνουν πόντους', () => {
+  assert.equal(awardedPoints(['qx:l2-0', 'rvx:2-0']), 0);
+  assert.equal(awardedPoints(['q:l1-0', 'qx:l1-1', 'rvx:2-0']), 5);
+  const r = computeLesson(state({ placementPoints: 25, awarded: ['qx:l1-0', 'rvx:2-0'] }), entry());
+  assert.equal(r.rawPoints, 25);
+});

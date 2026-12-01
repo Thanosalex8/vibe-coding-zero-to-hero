@@ -270,3 +270,12 @@ test('τα exports του §6.6 δουλεύουν χωρίς browser (μνήμ�
   assert.deepEqual(progress.getLessonState('z/z').awarded, ['read-1']);
   assert.equal(progress.getOutbox().length, 2);
 });
+
+test('award: qx:/rvx: αποθηκεύονται μία φορά και επιβιώνουν', () => {
+  const s = createProgressStore({ storage: fakeStorage(), now: clock() });
+  s.startLesson(ID, 1);
+  assert.equal(s.award(ID, 'qx:l2-0'), true);
+  assert.equal(s.award(ID, 'qx:l2-0'), false);
+  assert.equal(s.award(ID, 'rvx:2-0'), true);
+  assert.deepEqual(s.getLessonState(ID).awarded, ['qx:l2-0', 'rvx:2-0']);
+});
