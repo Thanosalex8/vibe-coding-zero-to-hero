@@ -8,6 +8,14 @@ export function lessonHref(lessonId) {
   return `#/l/${encodeURIComponent(sectionId)}/${encodeURIComponent(slug)}`;
 }
 
+const FILTER_KEY = 'vczh.filter.essentialOnly';
+function loadEssentialOnly() {
+  try { return localStorage.getItem(FILTER_KEY) === '1'; } catch { return false; }
+}
+function saveEssentialOnly(on) {
+  try { localStorage.setItem(FILTER_KEY, on ? '1' : '0'); } catch { /* ιδιωτική περιήγηση */ }
+}
+
 /** @param {{catalog: object, params: {sectionId: string}}} ctx */
 export function render({ catalog, params }) {
   const section = catalog.sections.find((s) => s.id === params.sectionId);
@@ -30,11 +38,27 @@ export function render({ catalog, params }) {
     view.appendChild(introCard(section.intro));
   }
 
-  view.appendChild(h('h2', { class: 'section-heading' }, `Θέματα (${topics.length})`));
-  // Χώρος για το φίλτρο «Μόνο τα Απαραίτητα» (βήμα 1.5).
-  view.appendChild(h('div', { class: 'slot', id: 'filter-slot' }));
-  view.appendChild(h('ol', { class: 'lesson-list', id: 'topic-list' },
-    topics.map((t, i) => topicRow(t, i + 1))));
+  const heading = h('h2', { class: 'section-heading' });
+  const list = h('ol', { class: 'lesson-list', id: 'topic-list' }, topics.map((t, i) => topicRow(t, i + 1)));
+  const essentialCount = topics.filter((t) => t.importance === 'essential').length;
+  const apply = (on) => {
+    list.querySelectorAll('li').forEach((li) => { li.hidden = on && li.dataset.importance !== 'essential'; });
+    heading.textContent = on ? `Θέματα (${essentialCount} Απαραίτητα από ${topics.length})` : `Θέματα (${topics.length})`;
+  };
+  const filterBtn = h('button', { type: 'button', class: 'btn btn--small filter-btn', 'aria-pressed': 'false' }, 'Μόνο τα Απαραίτητα');
+  filterBtn.addEventListener('click', () => {
+    const on = filterBtn.getAttribute('aria-pressed') !== 'true';
+    filterBtn.setAttribute('aria-pressed', String(on));
+    saveEssentialOnly(on);
+    apply(on);
+  });
+  const initial = loadEssentialOnly();
+  filterBtn.setAttribute('aria-pressed', String(initial));
+  apply(initial);
+
+  view.appendChild(heading);
+  view.appendChild(h('div', { class: 'slot', id: 'filter-slot' }, filterBtn));
+  view.appendChild(list);
 
   return view;
 }

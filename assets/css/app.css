@@ -643,3 +643,19 @@ a.card:hover { border-color: var(--accent); }
   .level__title { font-size: 1.5rem; }
   .placement { padding: 20px; }
 }
+
+/* ---------- Βήμα 1.5: αναζήτηση, φίλτρο, Τι νέο, μάθημα της ημέρας ---------- */
+.search-form { display: flex; gap: 8px; margin: 0 0 16px; }
+.search-input {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; font: inherit;
+  color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+}
+.hero-total { margin-bottom: 16px; }
+.daily-card { border-color: var(--accent); }
+.filter-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.lesson-list li[hidden] { display: none; }
+.news-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.news-item { padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.news-item__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); }
+.news-item__title { display: inline-block; min-height: 44px; line-height: 44px; font-weight: 700; color: var(--fg); }
+.news-item__text { margin: 0; color: var(--muted); font-size: .95rem; }

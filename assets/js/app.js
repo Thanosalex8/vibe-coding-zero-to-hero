@@ -5,7 +5,8 @@ import { initState, subscribe } from './state.js';
 import * as homeView from './views/home.js';
 import * as sectionView from './views/section.js';
 import * as lessonView from './views/lesson.js';
-import { renderSearch, renderNews } from './views/placeholder.js';
+import * as searchView from './views/search.js';
+import { renderNews } from './views/news.js';
 
 const CATALOG_URL = 'content/catalog.json'; // σχετικό path (το site ζει σε υποφάκελο στο Pages)
 const THEME_KEY = 'vczh.theme';
@@ -26,7 +27,7 @@ const ROUTES = [
   { name: 'home', re: /^\/?$/, view: homeView.render, live: true },
   { name: 'section', re: /^\/s\/([^/]+)\/?$/, keys: ['sectionId'], view: sectionView.render, live: true },
   { name: 'lesson', re: /^\/l\/([^/]+)\/([^/]+)\/?$/, keys: ['sectionId', 'slug'], view: lessonView.render },
-  { name: 'search', re: /^\/search\/?$/, view: renderSearch },
+  { name: 'search', re: /^\/search\/?$/, view: searchView.render },
   { name: 'news', re: /^\/news\/?$/, view: renderNews },
 ];
 
