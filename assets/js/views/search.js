@@ -37,7 +37,7 @@ export function render({ catalog, query }) {
   }
   const results = search(getIndex(catalog), q);
   view.appendChild(h('p', { class: 'page-sub', role: 'status' },
-    results.length ? `${results.length} αποτελέσματα για «${q}»` : `Κανένα αποτέλεσμα για «${q}».`));
+    results.length ? `${results.length} ${results.length === 1 ? 'αποτέλεσμα' : 'αποτελέσματα'} για «${q}»` : `Κανένα αποτέλεσμα για «${q}».`));
   if (results.length === 0) {
     view.appendChild(h('div', { class: 'coming-soon' },
       h('p', null, 'Δοκίμασε μια πιο σύντομη λέξη ή τον αγγλικό όρο.')));
