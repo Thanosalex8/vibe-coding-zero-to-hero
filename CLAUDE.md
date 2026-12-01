@@ -168,6 +168,24 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 - Ανά ενότητα και συνολικά: μέσος όρος πόντων → «πόσο Hero είσαι», μαζί με μπάρα προόδου (μαθήματα ≥ Ικανός / σύνολο, μαζί με το εισαγωγικό).
 - **Μάθημα της ημέρας**, με σειρά: (1) μάθημα που είχες ξεκινήσει και έχει αδιάβαστη σημαντική ενημέρωση, (2) το πρώτο μη ολοκληρωμένο Απαραίτητο (εισαγωγικά μαζί) κατά σειρά ενότητας/θέματος, (3) Χρήσιμα, (4) Για προχωρημένους.
 
+### 6.6 Συμβόλαιο των JS modules (για να δουλεύουν agents παράλληλα)
+**Κλειδιά στοιχείων που δίνουν πόντους** (`awarded`, ένα string ανά στοιχείο, μία φορά):
+- `read-1`, `read-2`, `read-3` — διάβασε το επίπεδο ως το τέλος
+- `q:l2-0` — σωστή (με την πρώτη) η ερώτηση quiz με δείκτη 0 του επιπέδου 2
+- `ex:l2-e1=got|partial|no` — αυτοαξιολόγηση άσκησης (μετράει η πρώτη)
+- `mission` — ολοκληρωμένη αποστολή
+- `rv:2-0` — σωστή ερώτηση επανάληψης 0 της ενημέρωσης έκδοσης 2
+
+**`assets/js/progress.js`** (localStorage, κλειδί `vczh.progress.v1`):
+`getLessonState(id)` → `{ placementPoints: number|null, placementSkipped: bool, awarded: string[], seenVersion: number, maxLevel: 1|2|3, lastActivityAt: ISO|null }` (προεπιλογές αν δεν υπάρχει) ·
+`recordPlacement(id, points|null)` (null = «Ξεκινάω από το μηδέν») · `award(id, key)` · `setMaxLevel(id, level)` · `markSeen(id, version)` · `recordQuiz(id, level, score, total)` · `getQuizBest(id, level)` · `getAllStates()` · `subscribe(fn)` → unsubscribe · `getOutbox()` / `clearOutbox(upToIndex)` · `exportAll()` / `importMerge(data)` (merge προς τα πάνω, §8).
+
+**`assets/js/mastery.js`** (καθαρές συναρτήσεις, χωρίς DOM):
+`MASTERY_CONFIG` (όλοι οι αριθμοί του §6.5) · `STAGES` (`[{ key: "zero", label: "Zero", min: 0 }, …]`) ·
+`computeLesson(state, catalogEntry)` → `{ points, rawPoints, stage, started, completed, penalty, unseenUpdates: [{version, importance}], heroLocked: bool, suggestedLevel: 1|2|3 }` ·
+`summarize(entries, getState)` → `{ avgPoints, stage, completedCount, total }` (για ενότητα ή όλη την εφαρμογή) ·
+`placementScore(answers)` όπου `answers = [{ level, correct }]` → πόντοι (μέγιστο 60).
+
 ## 7. Schema περιεχομένου
 
 ### 7.1 IDs και αρχεία
