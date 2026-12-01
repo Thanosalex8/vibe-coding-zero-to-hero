@@ -306,7 +306,7 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 { "q": "...", "options": ["...", "...", "..."], "correct": 1, "explanation": "..." }
 ```
 `difficulty`: 1 εύκολη, 2 μέτρια, 3 δύσκολη. 3–4 επιλογές ανά ερώτηση.
-Στις ερωτήσεις `placement` προστίθεται `"level": 1|2|3`. Τα IDs στοιχείων που δίνουν πόντους (π.χ. `l2-q1`, `l2-e1`, `read-2`, `mission`, `u2-r1`) είναι σταθερά μέσα στο μάθημα.
+Στις ερωτήσεις `placement` προστίθεται `"level": 1|2|3`. Τα IDs ασκήσεων (π.χ. `l2-e1`) είναι σταθερά μέσα στο μάθημα· τα κλειδιά πόντων ορίζονται στο §6.6.
 
 ## 8. Βάση (Supabase)
 
@@ -317,7 +317,7 @@ create table public.lesson_progress (
   lesson_id  text not null,
   max_level  smallint not null default 1 check (max_level between 1 and 3),
   placement_points smallint check (placement_points between 0 and 60),  -- null = δεν έκανε τεστ
-  awarded    text[] not null default '{}',   -- στοιχεία που έδωσαν ήδη πόντους, π.χ. {read-1,l1-q2,l2-e1:got}
+  awarded    text[] not null default '{}',   -- στοιχεία που έδωσαν ήδη πόντους, π.χ. {read-1,q:l1-0,ex:l2-e1=got} (§6.6)
   seen_version integer not null default 0,   -- μέχρι ποια έκδοση του μαθήματος έχει δει
   last_activity_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
