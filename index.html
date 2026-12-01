@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Μαθήματα για όσους φτιάχνουν λογισμικό με AI coding agents χωρίς να γράφουν κώδικα.">
+  <title>Vibe Coding: From Zero to Hero</title>
+  <script>
+    // Εφαρμόζει το αποθηκευμένο θέμα ΠΡΙΝ ζωγραφιστεί η σελίδα (χωρίς «αναλαμπή»).
+    (function () {
+      try {
+        var t = localStorage.getItem('vczh.theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+          var c = t === 'dark' ? '#16171a' : '#f7f7f5';
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i++) { metas[i].setAttribute('content', c); }
+        }
+      } catch (e) { /* χωρίς localStorage: ακολουθεί το σύστημα */ }
+    })();
+  </script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <button type="button" class="icon-btn" id="back-btn" aria-label="Πίσω" hidden>
+        <span aria-hidden="true">←</span>
+      </button>
+      <a class="brand" href="#/">
+        <span class="brand__name">Vibe Coding</span>
+        <span class="brand__tag">Zero → Hero</span>
+      </a>
+      <nav class="header-actions" aria-label="Κύρια πλοήγηση">
+        <a class="icon-btn" href="#/search" aria-label="Αναζήτηση" title="Αναζήτηση"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <a class="icon-btn" href="#/news" aria-label="Τι νέο" title="Τι νέο"><span aria-hidden="true">✦</span></a>
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Εναλλαγή θέματος" title="Εναλλαγή θέματος">
+          <span aria-hidden="true" class="theme-icon"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <p class="loading" role="status">Φόρτωση…</p>
+  </main>
+
+  <footer class="app-footer">
+    <p>Vibe Coding: From Zero to Hero · <a href="privacy.html">Πολιτική απορρήτου</a></p>
+  </footer>
+
+  <noscript><p class="noscript">Η εφαρμογή χρειάζεται JavaScript.</p></noscript>
+</body>
+</html>

@@ -51,7 +51,7 @@ Web εφαρμογή εκπαίδευσης για ανθρώπους που φ�
 | Λογαριασμοί/πρόοδος | **Supabase** (Auth με Google, Postgres, RLS) μέσω supabase-js από CDN | Δωρεάν πλάνο, RLS |
 | Τοπική πρόοδος | `localStorage`, πάντα πρώτα. Συγχρονισμός με Supabase όταν υπάρχει σύνδεση | Δουλεύει και χωρίς λογαριασμό ή όταν η βάση είναι σε παύση |
 | Θέμα | Φωτεινό/σκοτεινό, προεπιλογή από το σύστημα, επιλογή αποθηκεύεται | |
-| Τοπικός έλεγχος | `python3 -m http.server` (το `fetch` JSON και τα ES modules δεν δουλεύουν από `file://`) | |
+| Τοπικός έλεγχος | `python3 -m http.server 8010` (η 8000 είναι πιασμένη από άλλη εφαρμογή του Mac· config `static` στο `.claude/launch.json`) (το `fetch` JSON και τα ES modules δεν δουλεύουν από `file://`) | |
 
 Εκδόσεις Pyodide και supabase-js: **επαληθεύονται** στο βήμα που τις υλοποιεί και γράφονται εδώ.
 - Pyodide: **314.0.8** (latest stable στο GitHub releases `pyodide/pyodide`, ελέγχθηκε 2026-12-01), CDN `https://cdn.jsdelivr.net/pyodide/v314.0.8/full/` (`pyodide.mjs`, φορτώνεται σε module Web Worker· ~13 MB την πρώτη φορά)
