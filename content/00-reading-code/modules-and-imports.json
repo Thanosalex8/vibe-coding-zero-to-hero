@@ -1,0 +1,680 @@
+{
+  "id": "00-reading-code/modules-and-imports",
+  "kind": "topic",
+  "title": "Modules and Imports",
+  "importance": "useful",
+  "summary": "Πώς διαβάζεις τα import: standard library, εξωτερικές βιβλιοθήκες, δικά σου αρχεία και ρίσκα εξαρτήσεων.",
+  "version": 1,
+  "lastReviewed": "2026-12-02",
+  "placement": [
+    {
+      "q": "Τι κάνει η γραμμή `import json`;",
+      "options": [
+        "Φέρνει έτοιμο κώδικα (το module `json`) για να τον χρησιμοποιήσεις",
+        "Διαγράφει το αρχείο json",
+        "Δημιουργεί νέο αρχείο"
+      ],
+      "correct": 0,
+      "explanation": "Το `import` φορτώνει ένα module, δηλαδή έτοιμο κώδικα που κάποιος άλλος έγραψε.",
+      "level": 1
+    },
+    {
+      "q": "Τι είναι το `requests` στο `import requests`;",
+      "options": [
+        "Ενσωματωμένο κομμάτι της Python",
+        "Εξωτερική βιβλιοθήκη που εγκαθίσταται ξεχωριστά",
+        "Όνομα function"
+      ],
+      "correct": 1,
+      "explanation": "Το `requests` δεν έρχεται με την Python· εγκαθίσταται με pip ή uv.",
+      "level": 2
+    },
+    {
+      "q": "Τι σημαίνει `from datetime import date`;",
+      "options": [
+        "Φέρνει μόνο το `date` από το module `datetime`",
+        "Φέρνει ολόκληρο το Python",
+        "Διαγράφει το `date`"
+      ],
+      "correct": 0,
+      "explanation": "Το `from X import Y` φέρνει μόνο το συγκεκριμένο κομμάτι, ώστε να γράφεις `date` αντί για `datetime.date`.",
+      "level": 2
+    },
+    {
+      "q": "Ο agent προσθέτει ξαφνικά 12 νέες βιβλιοθήκες για ένα απλό script. Τι ρωτάς;",
+      "options": [
+        "Τίποτα, είναι έτοιμος κώδικας",
+        "Ποια χρειάζονται πραγματικά, ποιος τις συντηρεί και αν τα ίδια γίνονται με την standard library",
+        "Αν μπορεί να τις βάλει σε άλλη σειρά"
+      ],
+      "correct": 1,
+      "explanation": "Κάθε εξάρτηση είναι ρίσκο ασφαλείας και συντήρησης. Θέλεις να ξέρεις γιατί προστέθηκε.",
+      "level": 3
+    }
+  ],
+  "updates": [],
+  "levels": [
+    {
+      "level": 1,
+      "analogy": [
+        {
+          "type": "p",
+          "text": "Ένα module είναι σαν εργαλειοθήκη που δανείζεσαι από γείτονα. Δεν φτιάχνεις το κατσαβίδι, λες «φέρε μου την εργαλειοθήκη» και το χρησιμοποιείς."
+        }
+      ],
+      "whatIs": [
+        {
+          "type": "term",
+          "term": "module",
+          "text": "Ένα αρχείο Python με έτοιμες functions, που το φέρνεις στο πρόγραμμά σου με `import`."
+        },
+        {
+          "type": "p",
+          "text": "Πάνω-πάνω σε κάθε αρχείο θα δεις γραμμές `import ...`. Λένε ποια έτοιμα εργαλεία χρησιμοποιεί ο κώδικας. Είναι σαν τον κατάλογο των υλικών."
+        },
+        {
+          "type": "list",
+          "items": [
+            "`import json` = φέρε το module `json`",
+            "`json.loads(...)` = χρησιμοποίησε μια function του",
+            "Αν το module δεν έρχεται με την Python, πρέπει πρώτα να εγκατασταθεί"
+          ]
+        }
+      ],
+      "whenNeeded": [
+        {
+          "type": "p",
+          "text": "Δεν ξαναγράφεις ό,τι υπάρχει ήδη: ημερομηνίες, JSON, μαθηματικά, αρχεία, δίκτυο. Η Python έχει πολλά έτοιμα (**standard library**) και υπάρχουν χιλιάδες ακόμα από την κοινότητα."
+        },
+        {
+          "type": "tip",
+          "text": "Οι γραμμές `import` στην κορυφή είναι ο πιο γρήγορος τρόπος να καταλάβεις τι κάνει ένα script."
+        }
+      ],
+      "tellCode": [
+        {
+          "type": "prompt",
+          "text": "Πες μου ποιες βιβλιοθήκες import-άρεις, σε μία γραμμή η καθεμία: τι κάνει και αν έρχεται με την Python ή εγκαθίσταται ξεχωριστά.",
+          "label": "Η λίστα των imports"
+        }
+      ],
+      "check": [
+        {
+          "type": "p",
+          "text": "Διάβασε τα imports πρώτα. Αν δεν αναγνωρίζεις ένα όνομα, ρώτα τι είναι."
+        },
+        {
+          "type": "redflag",
+          "text": "Import άγνωστης βιβλιοθήκης για κάτι που κάνει και η standard library."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Τα imports ενός script",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Δύο έτοιμα modules της Python σε δράση."
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import math\nfrom datetime import date\n\nprint(math.ceil(12.1))\nprint(date(2026, 12, 2).strftime(\"%d/%m/%Y\"))",
+              "runnable": true,
+              "lineNotes": [
+                {
+                  "line": 1,
+                  "note": "Φέρνει όλο το module `math`."
+                },
+                {
+                  "line": 2,
+                  "note": "Φέρνει μόνο το `date` από το `datetime`."
+                },
+                {
+                  "line": 4,
+                  "note": "`math.ceil` στρογγυλοποιεί προς τα πάνω: τυπώνει 13."
+                },
+                {
+                  "line": 5,
+                  "note": "Μορφοποιεί την ημερομηνία: `02/12/2026`."
+                }
+              ],
+              "caption": "import"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "l1-e1",
+          "type": "predict",
+          "difficulty": 1,
+          "question": "Τι κάνει αυτός ο κώδικας;",
+          "code": {
+            "type": "code",
+            "lang": "python",
+            "code": "import math\nprint(math.sqrt(16))"
+          },
+          "hint": "Σκέψου τι δίνει η `math.sqrt`.",
+          "solution": [
+            {
+              "type": "p",
+              "text": "Τυπώνει `4.0`: η `math.sqrt` υπολογίζει τετραγωνική ρίζα του 16."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Πού βρίσκονται συνήθως τα `import`;",
+          "options": [
+            "Στο τέλος του αρχείου",
+            "Στην κορυφή του αρχείου",
+            "Σε ξεχωριστό φάκελο"
+          ],
+          "correct": 1,
+          "explanation": "Συνηθίζεται να μπαίνουν όλα στην κορυφή, ώστε να φαίνεται τι χρησιμοποιεί το αρχείο."
+        },
+        {
+          "q": "Τι είναι ένα module;",
+          "options": [
+            "Ένα αρχείο με έτοιμο κώδικα που μπορείς να φέρεις",
+            "Ένα μήνυμα λάθους",
+            "Ένας τύπος δεδομένων"
+          ],
+          "correct": 0,
+          "explanation": "Module = αρχείο με έτοιμες functions και δεδομένα."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "whatIs": [
+        {
+          "type": "p",
+          "text": "Τρεις μορφές import: `import x` (όλο το module, το χρησιμοποιείς ως `x.κάτι`), `from x import y` (μόνο το `y`), και `import x as z` (με άλλο όνομα). Τρεις πηγές κώδικα: **standard library** (έρχεται με την Python), **third-party** (εγκαθίσταται π.χ. `requests`) και **δικά σου αρχεία** του project."
+        },
+        {
+          "type": "term",
+          "term": "pip / uv",
+          "text": "Εργαλεία που εγκαθιστούν third-party βιβλιοθήκες. Η λίστα τους μένει συνήθως στο `requirements.txt` ή στο `pyproject.toml`."
+        },
+        {
+          "type": "term",
+          "term": "virtual environment",
+          "text": "Ένας απομονωμένος φάκελος εγκαταστάσεων ανά project, ώστε οι βιβλιοθήκες διαφορετικών project να μη μπερδεύονται."
+        }
+      ],
+      "whenNeeded": [
+        {
+          "type": "p",
+          "text": "Προτιμάς την **standard library** όποτε γίνεται: έρχεται έτοιμη, είναι σταθερή και δεν προσθέτει εξάρτηση. Παίρνεις third-party όταν λύνει πραγματικό πρόβλημα (π.χ. `requests` για πιο άνετη χρήση δικτύου, `openpyxl` για Excel)."
+        },
+        {
+          "type": "tradeoff",
+          "pros": [
+            "Έτοιμη λύση που δοκιμάστηκε από πολλούς",
+            "Εξοικονομείς χρόνο"
+          ],
+          "cons": [
+            "Εξάρτηση από κάτι που δεν ελέγχεις",
+            "Ρίσκο ασφαλείας ή εγκατάλειψης του πακέτου"
+          ],
+          "title": "Third-party βιβλιοθήκη"
+        }
+      ],
+      "tellCode": [
+        {
+          "type": "prompt",
+          "text": "Πριν προσθέσεις νέα βιβλιοθήκη, δες αν το κάνει η standard library. Αν χρειάζεται εξωτερική, πες μου γιατί, πόσο δημοφιλής είναι και πότε ενημερώθηκε τελευταία.",
+          "label": "Έλεγχος εξάρτησης"
+        },
+        {
+          "type": "prompt",
+          "text": "Ενημέρωσε το `requirements.txt` με τις βιβλιοθήκες που χρησιμοποιεί το project και δείξε μου τι άλλαξε.",
+          "label": "Λίστα εξαρτήσεων"
+        }
+      ],
+      "check": [
+        {
+          "type": "list",
+          "items": [
+            "Κάθε third-party import υπάρχει στο `requirements.txt` ή `pyproject.toml`",
+            "Το όνομα της βιβλιοθήκης είναι το σωστό (όχι παρόμοιο με κάτι δημοφιλές)",
+            "Δεν υπάρχουν imports που δεν χρησιμοποιούνται"
+          ]
+        },
+        {
+          "type": "redflag",
+          "text": "Νέα βιβλιοθήκη με περίεργο όνομα ή λίγους χρήστες: μπορεί να είναι αντιγραφή γνωστού ονόματος με κακόβουλο κώδικα."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Ημερομηνία λήξης τιμολογίου",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Δύο modules της standard library μαζί."
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import json\nfrom datetime import date, timedelta\n\ninvoice = {\"id\": 7, \"issued\": date(2026, 12, 2)}\ndue = invoice[\"issued\"] + timedelta(days=30)\nprint(\"Λήξη:\", due)\nprint(json.dumps({\"id\": invoice[\"id\"], \"due\": str(due)}))",
+              "runnable": true,
+              "lineNotes": [
+                {
+                  "line": 1,
+                  "note": "Module για JSON."
+                },
+                {
+                  "line": 2,
+                  "note": "Φέρνει δύο εργαλεία ημερομηνιών."
+                },
+                {
+                  "line": 5,
+                  "note": "Προσθέτει 30 ημέρες στην ημερομηνία έκδοσης."
+                },
+                {
+                  "line": 6,
+                  "note": "Τυπώνει `Λήξη: 2027-01-01`."
+                }
+              ],
+              "caption": "datetime και json"
+            }
+          ]
+        },
+        {
+          "title": "Άλλο όνομα με as",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Το `Decimal` δίνει ακριβή αριθμητική για χρήματα."
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import math as m\nfrom decimal import Decimal\n\nprice = Decimal(\"19.99\")\nprint(price * 3)\nprint(m.floor(19.99))",
+              "runnable": true,
+              "lineNotes": [
+                {
+                  "line": 1,
+                  "note": "Το `m` είναι το ψευδώνυμο του `math` για συντομία."
+                },
+                {
+                  "line": 2,
+                  "note": "Το `Decimal` αποφεύγει σφάλματα δεκαδικών στα χρήματα."
+                },
+                {
+                  "line": 5,
+                  "note": "Τυπώνει `59.97`."
+                },
+                {
+                  "line": 6,
+                  "note": "Τυπώνει `19`."
+                }
+              ],
+              "caption": "as και Decimal"
+            }
+          ]
+        },
+        {
+          "title": "Έτοιμο εργαλείο με τυχαίους αριθμούς",
+          "blocks": [
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import random\nrandom.seed(1)\nprint(random.randint(1, 3) in (1, 2, 3))",
+              "runnable": true,
+              "lineNotes": [
+                {
+                  "line": 2,
+                  "note": "Το `seed` κάνει το αποτέλεσμα επαναλήψιμο."
+                },
+                {
+                  "line": 3,
+                  "note": "Τυπώνει `True`: το `randint(1, 3)` δίνει πάντα 1, 2 ή 3."
+                }
+              ],
+              "caption": "random"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "l2-e1",
+          "type": "predict",
+          "difficulty": 1,
+          "question": "Τι τυπώνει ο κώδικας;",
+          "code": {
+            "type": "code",
+            "lang": "python",
+            "code": "import json\nfrom datetime import date, timedelta\n\ninvoice = {\"id\": 7, \"issued\": date(2026, 12, 2)}\ndue = invoice[\"issued\"] + timedelta(days=30)\nprint(\"Λήξη:\", due)\nprint(json.dumps({\"id\": invoice[\"id\"], \"due\": str(due)}))"
+          },
+          "hint": "Δες τι κάνει η `timedelta`.",
+          "solution": [
+            {
+              "type": "p",
+              "text": "Τυπώνει `Λήξη: 2027-01-01`: 30 ημέρες μετά τις 2 Δεκεμβρίου 2026."
+            }
+          ]
+        },
+        {
+          "id": "l2-e2",
+          "type": "find-bug",
+          "difficulty": 2,
+          "question": "Ο agent έγραψε `from datetime import date` αλλά παρακάτω κάνει `datetime.now()`. Τι θα συμβεί;",
+          "code": {
+            "type": "code",
+            "lang": "python",
+            "code": "from datetime import date\nprint(datetime.now())"
+          },
+          "hint": "Ποιο όνομα φέρθηκε πραγματικά;",
+          "solution": [
+            {
+              "type": "p",
+              "text": "Θα βγάλει `NameError: name 'datetime' is not defined`. Φέρθηκε μόνο το `date`. Χρειάζεται `from datetime import datetime` ή `import datetime`."
+            }
+          ]
+        },
+        {
+          "id": "l2-e3",
+          "type": "ask-agent",
+          "difficulty": 2,
+          "question": "Ο agent πρότεινε βιβλιοθήκη `pandas` για να διαβάσει ένα μικρό CSV με 50 γραμμές. Τι ρωτάς;",
+          "hint": "Σκέψου αν υπάρχει πιο απλό εργαλείο στην Python.",
+          "solution": [
+            {
+              "type": "list",
+              "items": [
+                "Δεν αρκεί το `csv` module της standard library;",
+                "Πόσο βαραίνει το project με την εξάρτηση;",
+                "Θα χρειαστεί και αλλού ή είναι για ένα μόνο αρχείο;"
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Ποια από τα παρακάτω έρχεται με την Python (standard library);",
+          "options": [
+            "`requests`",
+            "`json`",
+            "`pandas`"
+          ],
+          "correct": 1,
+          "explanation": "Το `json` είναι ενσωματωμένο. Τα άλλα εγκαθίστανται ξεχωριστά."
+        },
+        {
+          "q": "Τι κάνει το `import math as m`;",
+          "options": [
+            "Φέρνει το `math` και το χρησιμοποιείς ως `m`",
+            "Μετονομάζει το αρχείο",
+            "Διαγράφει το `m`"
+          ],
+          "correct": 0,
+          "explanation": "Το `as` δίνει απλώς συντομογραφία στο όνομα."
+        },
+        {
+          "q": "Πού λέγεται ποιες third-party βιβλιοθήκες χρειάζεται το project;",
+          "options": [
+            "Στο `requirements.txt` ή `pyproject.toml`",
+            "Στο όνομα του φακέλου",
+            "Πουθενά"
+          ],
+          "correct": 0,
+          "explanation": "Εκεί γράφονται οι εξαρτήσεις ώστε να μπορεί να εγκατασταθεί το ίδιο περιβάλλον αλλού."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "whatIs": [
+        {
+          "type": "p",
+          "text": "Τα δικά σου αρχεία μπορούν επίσης να είναι modules: αν έχεις `utils/vat.py`, γράφεις `from utils.vat import calculate_vat`. Ένας φάκελος με αρχεία γίνεται **package**. Η Python ψάχνει ένα module με συγκεκριμένη σειρά: πρώτα το φάκελο του script, μετά τις εγκατεστημένες βιβλιοθήκες."
+        },
+        {
+          "type": "p",
+          "text": "Δύο προβλήματα που βλέπεις συχνά: **κυκλικό import** (το Α φέρνει το Β και το Β το Α) και **σκίαση ονόματος** (το αρχείο σου λέγεται `json.py` και κρύβει το πραγματικό `json`)."
+        },
+        {
+          "type": "term",
+          "term": "dependency",
+          "text": "Μια βιβλιοθήκη από την οποία εξαρτάται το project. Έχει δικές της εξαρτήσεις (transitive dependencies)."
+        }
+      ],
+      "whenNeeded": [
+        {
+          "type": "p",
+          "text": "Σε μεγαλύτερα project χωρίζεις τον κώδικα σε αρχεία ανά ρόλο: `customers.py`, `invoices.py`, `erp_client.py`. Έτσι ο έλεγχος είναι εύκολος. Παράλληλα κάθε εξωτερική εξάρτηση είναι επιφάνεια επίθεσης: το να γίνει «supply chain attack» μέσω ενός πακέτου είναι πραγματικός κίνδυνος."
+        },
+        {
+          "type": "tip",
+          "text": "Ζήτα από τον agent να «κλειδώνει» εκδόσεις (lock file) ώστε η εγκατάσταση να είναι ίδια σήμερα και σε έξι μήνες."
+        }
+      ],
+      "tellCode": [
+        {
+          "type": "prompt",
+          "text": "Έλεγξε τις εξαρτήσεις του project: ποιες δεν χρησιμοποιούνται πια, ποιες έχουν γνωστά προβλήματα ασφαλείας, και πρότεινε αφαιρέσεις. Μην αλλάξεις τίποτα πριν μου δείξεις τη λίστα.",
+          "label": "Έλεγχος εξαρτήσεων"
+        },
+        {
+          "type": "prompt",
+          "text": "Χώρισε το script σε modules ανά ρόλο και δείξε μου τον χάρτη: ποιο αρχείο εξαρτάται από ποιο.",
+          "label": "Δομή αρχείων"
+        }
+      ],
+      "check": [
+        {
+          "type": "list",
+          "items": [
+            "Νέες εξαρτήσεις: όνομα, συντηρητής, πόσο πρόσφατη η τελευταία έκδοση",
+            "Υπάρχει lock file με συγκεκριμένες εκδόσεις",
+            "Δεν υπάρχουν αρχεία που κρύβουν ονόματα της standard library (`json.py`, `random.py`)"
+          ]
+        },
+        {
+          "type": "redflag",
+          "text": "`pip install` χωρίς όνομα που ελέγχθηκε, ή εντολή που κατεβάζει και τρέχει script από άγνωστο URL."
+        }
+      ],
+      "pitfalls": [
+        {
+          "type": "list",
+          "items": [
+            "**Typosquatting**: πακέτο με όνομα σχεδόν ίδιο με γνωστό (`reqeusts`) που περιέχει κακόβουλο κώδικα.",
+            "**Κυκλικό import**: δύο αρχεία που φέρνουν το ένα το άλλο, σφάλμα `ImportError`.",
+            "**Αρχείο με όνομα standard module**: ένα `random.py` στο project κρύβει το πραγματικό.",
+            "**Άνευ lock εκδόσεις**: ό,τι δούλευε σήμερα σπάει όταν βγει νέα έκδοση."
+          ]
+        }
+      ],
+      "agentMistakes": [
+        {
+          "type": "list",
+          "items": [
+            "Προσθέτει βιβλιοθήκη για κάτι που η standard library κάνει σε 3 γραμμές.",
+            "Παραλείπει να γράψει τη νέα βιβλιοθήκη στο `requirements.txt`, οπότε σπάει σε άλλον υπολογιστή.",
+            "Φέρνει ολόκληρο module με `from x import *`, μπερδεύοντας ονόματα.",
+            "Εφευρίσκει όνομα βιβλιοθήκης που δεν υπάρχει (hallucination) ή παρόμοιο με κακόβουλο."
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "type": "list",
+          "items": [
+            "Standard library πρώτα",
+            "Ένας συντηρητής ή οργανισμός που ξέρεις πίσω από κάθε βιβλιοθήκη",
+            "Lock file και μικρός αριθμός εξαρτήσεων",
+            "Τακτικός έλεγχος ευπαθειών (σύνδεση με το θέμα Dependency Scanning)"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "Δουλεύω με διαδρομές αρχείων",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Το `pathlib` είναι σύγχρονος τρόπος να δουλεύεις με διαδρομές."
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pathlib import Path\n\nprint(Path(\"reports/2026/invoices.csv\").suffix)\nprint(Path(\"reports/2026/invoices.csv\").parent)",
+              "runnable": true,
+              "lineNotes": [
+                {
+                  "line": 3,
+                  "note": "`.suffix` δίνει την κατάληξη: `.csv`."
+                },
+                {
+                  "line": 4,
+                  "note": "`.parent` δίνει το φάκελο: `reports/2026`."
+                }
+              ],
+              "caption": "pathlib"
+            }
+          ]
+        },
+        {
+          "title": "Υπάρχει το module;",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ένας γρήγορος έλεγχος αν ένα module είναι διαθέσιμο, χωρίς να το φορτώσεις."
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import importlib.util\n\nfor name in [\"json\", \"pathlib\", \"some_unknown_package\"]:\n    found = importlib.util.find_spec(name) is not None\n    print(name, found)",
+              "runnable": true,
+              "lineNotes": [
+                {
+                  "line": 4,
+                  "note": "Το `find_spec` επιστρέφει `None` αν το module δεν υπάρχει."
+                },
+                {
+                  "line": 5,
+                  "note": "Τυπώνει `json True`, `pathlib True`, `some_unknown_package False`."
+                }
+              ],
+              "caption": "find_spec"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "l3-e1",
+          "type": "ask-agent",
+          "difficulty": 3,
+          "question": "Ο agent προτείνει να προσθέσει πακέτο `python-vat-validate` από το PyPI για έλεγχο ΑΦΜ. Τι ελέγχεις πριν συμφωνήσεις;",
+          "hint": "Σκέψου ποιος το έγραψε, πόσο το χρησιμοποιούν και αν χρειάζεται καν.",
+          "solution": [
+            {
+              "type": "list",
+              "items": [
+                "Πόσοι το κατεβάζουν και πότε ενημερώθηκε τελευταία φορά",
+                "Ποιος το συντηρεί και πού είναι ο κώδικάς του",
+                "Αν ο έλεγχος ΑΦΜ γράφεται σε 5 γραμμές χωρίς εξάρτηση",
+                "Τι δικαιώματα έχει: θα βλέπει δεδομένα πελατών;"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l3-e2",
+          "type": "find-bug",
+          "difficulty": 3,
+          "question": "Το script σου σταμάτησε να δουλεύει μετά που ο agent δημιούργησε αρχείο `json.py` στον ίδιο φάκελο. Γιατί;",
+          "hint": "Ποιο αρχείο φορτώνει η Python πρώτο;",
+          "solution": [
+            {
+              "type": "p",
+              "text": "Η Python βρίσκει πρώτα το δικό σου `json.py` στον φάκελο και το φορτώνει αντί για το πραγματικό module. Λύση: μετονομασία του αρχείου (π.χ. `json_tools.py`) και διαγραφή του φακέλου `__pycache__`."
+            }
+          ]
+        },
+        {
+          "id": "l3-e3",
+          "type": "architecture",
+          "difficulty": 3,
+          "question": "Έχεις ένα script 800 γραμμών με ERP, email και υπολογισμούς. Πώς το χωρίζεις σε modules;",
+          "hint": "Ένα αρχείο ανά ρόλο.",
+          "solution": [
+            {
+              "type": "list",
+              "items": [
+                "`erp_client.py`: μόνο επικοινωνία με το ERP",
+                "`invoices.py`: υπολογισμοί και κανόνες",
+                "`notifications.py`: email",
+                "`main.py`: συνδέει τα παραπάνω",
+                "Οι εξαρτήσεις πάνε προς μία κατεύθυνση: το `main` γνωρίζει όλα, αλλά το `invoices` δεν γνωρίζει το email"
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Τι είναι το typosquatting;",
+          "options": [
+            "Λάθος στην ορθογραφία των σχολίων",
+            "Κακόβουλο πακέτο με όνομα σχεδόν ίδιο με γνωστό",
+            "Τύπος δεδομένων"
+          ],
+          "correct": 1,
+          "explanation": "Ένα πακέτο όπως `reqeusts` περιμένει κάποιον να κάνει λάθος στο όνομα και τρέχει κακόβουλο κώδικα."
+        },
+        {
+          "q": "Γιατί υπάρχει το lock file;",
+          "options": [
+            "Για να κρύβει τον κώδικα",
+            "Για να εγκαθίστανται οι ίδιες ακριβώς εκδόσεις παντού",
+            "Για να τρέχει πιο γρήγορα"
+          ],
+          "correct": 1,
+          "explanation": "Το lock file κλειδώνει τις εκδόσεις ώστε το περιβάλλον να αναπαράγεται."
+        }
+      ],
+      "mission": {
+        "title": "Έλεγχος εξαρτήσεων πριν την παράδοση",
+        "scenario": [
+          {
+            "type": "p",
+            "text": "Ο agent ετοίμασε εργαλείο που διαβάζει τιμολόγια από email και τα περνά στο ERP. Στο `requirements.txt` υπάρχουν 14 πακέτα και δεν ξέρεις τα μισά. Πριν το βάλεις σε λειτουργία θέλεις έλεγχο."
+          }
+        ],
+        "tasks": [
+          "Πες τι θα ρωτήσεις για κάθε πακέτο.",
+          "Γράψε το prompt προς τον agent.",
+          "Γράψε πότε θα αρνηθείς να εγκρίνεις ένα πακέτο."
+        ],
+        "solution": [
+          {
+            "type": "list",
+            "items": [
+              "Τι κάνει και αν υπάρχει στην standard library",
+              "Ποιος το συντηρεί και πότε ενημερώθηκε τελευταία",
+              "Αν χρησιμοποιείται πραγματικά στον κώδικα"
+            ]
+          },
+          {
+            "type": "prompt",
+            "text": "Για κάθε πακέτο του requirements.txt φτιάξε πίνακα: τι κάνει, σε ποιο αρχείο χρησιμοποιείται, αν υπάρχει εναλλακτική στην standard library, τελευταία ενημέρωση. Σημείωσε όσα δεν χρησιμοποιούνται. Μην αλλάξεις τίποτα ακόμα."
+          },
+          {
+            "type": "p",
+            "text": "Αρνείσαι ένα πακέτο όταν: δεν χρησιμοποιείται, δεν έχει ενημερωθεί για χρόνια, έχει ελάχιστους χρήστες ή όνομα που μοιάζει με άλλο γνωστό πακέτο, ή ζητά δικαιώματα που δεν δικαιολογούνται (π.χ. πρόσβαση στα email χωρίς λόγο)."
+          }
+        ]
+      }
+    }
+  ]
+}
