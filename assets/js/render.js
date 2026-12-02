@@ -1,6 +1,6 @@
 // render.js — blocks περιεχομένου (CLAUDE.md §7.4) → DOM, ΧΩΡΙΣ innerHTML.
 // Όλο το κείμενο μπαίνει ως text nodes. Μορφοποίηση μόνο `**έντονα**` και `` `κώδικας` ``.
-import { h } from './dom.js?v=c2d52aa5';
+import { h } from './dom.js?v=563c1dbf';
 
 /**
  * Inline μορφοποίηση: `κώδικας` και **έντονα** → DocumentFragment (text nodes, <code>, <strong>).
@@ -256,7 +256,7 @@ function runPanel(code) {
     status.replaceChildren(h('span', { class: 'spinner', 'aria-hidden': 'true' }), ' Ξεκινάει…');
     let r;
     try {
-      const { runPython } = await import('./pyrunner.js?v=c2d52aa5');
+      const { runPython } = await import('./pyrunner.js?v=563c1dbf');
       r = await runPython(code, {
         onStatus: (msg) => {
           if (!msg) { status.replaceChildren(); return; }

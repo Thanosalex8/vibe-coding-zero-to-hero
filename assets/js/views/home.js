@@ -1,9 +1,9 @@
 // views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
-import { h } from '../dom.js?v=c2d52aa5';
-import { isDone, sectionEntries, summary } from '../state.js?v=c2d52aa5';
-import { lessonRow, OPEN_KEY, takePendingScroll } from './section.js?v=c2d52aa5';
-import { lastOpened } from '../state.js?v=c2d52aa5';
-import { newsTeaser } from './news.js?v=c2d52aa5';
+import { h } from '../dom.js?v=563c1dbf';
+import { isDone, sectionEntries, summary } from '../state.js?v=563c1dbf';
+import { lessonRow, OPEN_KEY, takePendingScroll } from './section.js?v=563c1dbf';
+import { lastOpened } from '../state.js?v=563c1dbf';
+import { newsTeaser } from './news.js?v=563c1dbf';
 
 export const title = 'Αρχική';
 
@@ -73,6 +73,8 @@ function sectionRow(section, n) {
       }
       btn.setAttribute('aria-expanded', String(now));
       panel.hidden = !now;
+      // Η ενότητα που άνοιξε πηγαίνει πάνω-πάνω, ώστε να φαίνεται από το πρώτο της μάθημα.
+      if (now) btn.closest('.section-item').scrollIntoView({ block: 'start' });
     } },
     h('span', { class: 'section-row__num' }, String(n)),
     h('span', { class: 'section-row__body' },
