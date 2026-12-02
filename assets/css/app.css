@@ -687,13 +687,13 @@ a.card:hover { border-color: var(--accent); }
 .lesson-row__desc {
   display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
 }
-.lesson-row__head .lesson-row__title { -webkit-line-clamp: 3; line-clamp: 3; line-height: 1.35; min-height: 4.05em; }
-.lesson-row__desc { -webkit-line-clamp: 2; line-clamp: 2; font-size: .88rem; line-height: 1.4; min-height: 2.8em; color: var(--muted); font-weight: 400; }
+.lesson-row__head .lesson-row__title { -webkit-line-clamp: 3; line-clamp: 3; line-height: 1.35; min-height: 0; }
+.lesson-row__desc { -webkit-line-clamp: 2; line-clamp: 2; font-size: .88rem; line-height: 1.4; color: var(--muted); font-weight: 400; }
 .lesson-row__desc.soon { font-size: .88rem; font-style: italic; }
 .lesson-row__head .lesson-row__stars { margin-left: 0; }
 .lesson-row__kind { line-height: 1.35; padding-top: .1em; }
 /* Σε πλατιά οθόνη ο τίτλος χωράει σε 1–2 γραμμές */
-@media (min-width: 640px) { .lesson-row__head .lesson-row__title { -webkit-line-clamp: 2; line-clamp: 2; min-height: 2.7em; } }
+@media (min-width: 640px) { .lesson-row__head .lesson-row__title { -webkit-line-clamp: 2; line-clamp: 2; } }
 
 /* Αστέρια + σημασία: ομάδα στοιχισμένη αριστερά· τα αστέρια (χρυσά αν ολοκληρώθηκε το επίπεδο, αλλιώς περίγραμμα) πριν από την ετικέτα */
 :root { --star-gold: #d99a00; }
@@ -707,5 +707,9 @@ a.card:hover { border-color: var(--accent); }
 /* Στενή οθόνη: η ομάδα πάει πάνω από τον τίτλο, αριστερά, ώστε ο τίτλος να έχει όλο το πλάτος */
 @media (max-width: 639.98px) {
   .lesson-row__head { flex-direction: column-reverse; align-items: flex-start; gap: 4px; }
-  .lesson-row__head .lesson-row__title { -webkit-line-clamp: 2; line-clamp: 2; min-height: 2.7em; }
+  .lesson-row__head .lesson-row__title { -webkit-line-clamp: 2; line-clamp: 2; }
 }
+
+/* Ίδιο ύψος σε όλα τα πλαίσια χωρίς κενό ανάμεσα σε τίτλο και περιγραφή: το περιεχόμενο κολλάει πάνω, το περίσσευμα πέφτει κάτω */
+.lesson-list .lesson-row { min-height: 7.4rem; }
+@media (max-width: 639.98px) { .lesson-list .lesson-row { min-height: 8.8rem; } }
