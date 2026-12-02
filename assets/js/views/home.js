@@ -1,10 +1,10 @@
 // views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
-import { h } from '../dom.js?v=bd501b81';
-import { isDone, sectionEntries, summary } from '../state.js?v=bd501b81';
-import { inline } from '../render.js?v=bd501b81';
-import { lessonRow, OPEN_KEY, takePendingScroll } from './section.js?v=bd501b81';
-import { lastOpened } from '../state.js?v=bd501b81';
-import { newsTeaser } from './news.js?v=bd501b81';
+import { h } from '../dom.js?v=1be2a1ff';
+import { isDone, sectionEntries, summary } from '../state.js?v=1be2a1ff';
+import { inline } from '../render.js?v=1be2a1ff';
+import { lessonRow, OPEN_KEY, takePendingScroll } from './section.js?v=1be2a1ff';
+import { lastOpened } from '../state.js?v=1be2a1ff';
+import { newsTeaser } from './news.js?v=1be2a1ff';
 
 export const title = 'Αρχική';
 
@@ -45,10 +45,18 @@ function sectionRow(section, n) {
     h('ol', { class: 'lesson-list' }, entries.map((e, i) => lessonRow(e, i + 1, e === section.intro, e === section.intro ? 'essential' : e.importance, e.id === current))));
   const btn = h('button', { type: 'button', class: 'section-row', 'aria-expanded': String(isOpen), 'aria-controls': panelId,
     onclick: () => {
-      const set = loadOpen();
       const now = btn.getAttribute('aria-expanded') !== 'true';
-      if (now) set.add(section.id); else set.delete(section.id);
+      // Ανοίγει μία ενότητα τη φορά: οι άλλες κλείνουν.
+      const set = new Set(now ? [section.id] : []);
       saveOpen(set);
+      if (now) {
+        for (const other of btn.closest('.section-rows').querySelectorAll('.section-row[aria-expanded="true"]')) {
+          if (other === btn) continue;
+          other.setAttribute('aria-expanded', 'false');
+          const op = document.getElementById(other.getAttribute('aria-controls'));
+          if (op) op.hidden = true;
+        }
+      }
       btn.setAttribute('aria-expanded', String(now));
       panel.hidden = !now;
     } },
