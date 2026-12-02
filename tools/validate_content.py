@@ -378,10 +378,12 @@ def check_level(lv, n, ctx, ids, lv_version, kind, catalog_section):
             R.err(ctx, "το επίπεδο 1 χρειάζεται analogy")
         else:
             check_blocks(lv["analogy"], ctx + ".analogy", lv_version)
-        if kind == "intro":
-            check_section_map(lv.get("sectionMap"), ctx + ".sectionMap", catalog_section)
-        elif "sectionMap" in lv:
-            R.err(ctx, "sectionMap υπάρχει μόνο στα εισαγωγικά (kind: intro)")
+        if "sectionMap" in lv:
+            # καταργήθηκε 2026-12-03 (ο χάρτης της ενότητας είναι η σελίδα της ενότητας)· τα παλιά αρχεία το κρατούν, δεν ζητείται πια
+            if kind == "intro":
+                check_section_map(lv.get("sectionMap"), ctx + ".sectionMap", catalog_section)
+            else:
+                R.err(ctx, "sectionMap υπάρχει μόνο στα εισαγωγικά (kind: intro)")
 
     if n == 3:
         for k in ("pitfalls", "agentMistakes", "bestPractices"):
@@ -405,8 +407,8 @@ def check_level(lv, n, ctx, ids, lv_version, kind, catalog_section):
 
 
 def check_section_map(smap, ctx, catalog_section):
-    if not isinstance(smap, list) or not smap:
-        R.err(ctx, "το εισαγωγικό χρειάζεται μη κενό sectionMap στο επίπεδο 1")
+    if not isinstance(smap, list):
+        R.err(ctx, "το sectionMap πρέπει να είναι λίστα")
         return
     known = None
     if catalog_section is not None:
@@ -427,13 +429,6 @@ def check_section_map(smap, ctx, catalog_section):
         seen.add(tid)
         if known is not None and tid not in known:
             R.err(ectx, "το sectionMap αναφέρεται σε θέμα που δεν υπάρχει στην ενότητα: «%s»" % tid)
-    if known is not None:
-        missing = known - seen
-        if missing:
-            R.warn(ctx, "ο χάρτης δεν αναφέρει %d θέματα της ενότητας (π.χ. %s)"
-                   % (len(missing), sorted(missing)[0]))
-    elif catalog_section is None:
-        R.warn(ctx, "η ενότητα δεν βρέθηκε στο catalog· δεν ελέγχθηκαν τα ids του sectionMap")
 
 
 def check_update(u, ctx, lesson_version, ids):
