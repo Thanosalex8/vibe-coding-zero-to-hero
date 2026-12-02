@@ -1,6 +1,6 @@
 // views/section.js — σελίδα ενότητας: μία αριθμημένη λίστα μαθημάτων (το εισαγωγικό είναι το 1).
 import { h, importanceTag, progressBar, breadcrumb } from '../dom.js';
-import { isDone, levelsDone, sectionEntries, summary } from '../state.js';
+import { isDone, lastOpened, levelsDone, sectionEntries, summary } from '../state.js';
 
 /** Μετατρέπει lesson id "03-rag/chunking-strategies" σε hash route. */
 export function lessonHref(lessonId) {
@@ -25,16 +25,17 @@ export function render({ catalog, params }) {
     progressBar(sum.done, sum.total, `${sum.done} από ${sum.total} μαθήματα διαβασμένα`),
   );
 
-  const list = h('ol', { class: 'lesson-list', id: 'topic-list' }, entries.map((e, i) => lessonRow(e, i + 1, e === section.intro, importanceOf(e))));
+  const current = lastOpened();
+  const list = h('ol', { class: 'lesson-list', id: 'topic-list' }, entries.map((e, i) => lessonRow(e, i + 1, e === section.intro, importanceOf(e), e.id === current)));
   view.appendChild(list);
 
   return view;
 }
 
-function lessonRow(entry, n, isIntro, importance) {
+function lessonRow(entry, n, isIntro, importance, isCurrent) {
   const done = isDone(entry.id);
   return h('li', { dataset: { importance } },
-    h('a', { class: 'lesson-row', href: lessonHref(entry.id) },
+    h('a', { class: isCurrent ? 'lesson-row lesson-row--current' : 'lesson-row', href: lessonHref(entry.id), 'aria-current': isCurrent ? 'true' : null },
       h('span', {
         class: done ? 'lesson-row__num lesson-row__num--done' : 'lesson-row__num',
         'aria-label': done ? `Μάθημα ${n}, διαβασμένο` : `Μάθημα ${n}`,
