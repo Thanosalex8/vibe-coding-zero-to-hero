@@ -668,3 +668,8 @@ a.card:hover { border-color: var(--accent); }
 .section-item { position: relative; }
 .section-item > .section-row { position: sticky; top: calc(56px + env(safe-area-inset-top)); z-index: 5; }
 .section-item { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
+
+/* Η σημασία γράφεται στην ίδια γραμμή με τον τίτλο, τέρμα δεξιά, στο χρώμα του πλαισίου */
+.lesson-row__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 6px; }
+.lesson-row__head .lesson-row__title { margin: 0; min-width: 0; }
+.lesson-row__kind { flex: none; margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; color: var(--kind-color, var(--muted)); }

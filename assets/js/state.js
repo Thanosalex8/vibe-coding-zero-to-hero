@@ -1,5 +1,5 @@
 // state.js — το μοναδικό σημείο όπου τα views μιλούν με την πρόοδο (progress.js).
-import * as progress from './progress.js?v=f7095cd4';
+import * as progress from './progress.js?v=bd501b81';
 
 export const isDone = (id) => progress.isDone(id);
 export const markDone = (id) => progress.markDone(id);

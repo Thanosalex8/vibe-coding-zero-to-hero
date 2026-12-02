@@ -1,7 +1,7 @@
 // views/search.js — #/search?q=… και η φόρμα αναζήτησης (κοινή με την αρχική).
-import { h, importanceTag, breadcrumb } from '../dom.js?v=f7095cd4';
-import { buildIndex, search } from '../search.js?v=f7095cd4';
-import { lessonHref } from './section.js?v=f7095cd4';
+import { h, importanceTag, breadcrumb } from '../dom.js?v=bd501b81';
+import { buildIndex, search } from '../search.js?v=bd501b81';
+import { lessonHref } from './section.js?v=bd501b81';
 
 let indexCache = null;
 let indexFor = null;
