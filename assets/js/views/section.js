@@ -1,6 +1,6 @@
 // views/section.js — σελίδα ενότητας: μία αριθμημένη λίστα μαθημάτων (το εισαγωγικό είναι το 1).
-import { h, importanceTag, progressBar, breadcrumb } from '../dom.js';
-import { isDone, lastOpened, levelsDone, sectionEntries, summary } from '../state.js';
+import { h, importanceTag, progressBar, breadcrumb } from '../dom.js?v=d09a8a47';
+import { isDone, lastOpened, levelsDone, sectionEntries, summary } from '../state.js?v=d09a8a47';
 
 /** Μετατρέπει lesson id "03-rag/chunking-strategies" σε hash route. */
 export function lessonHref(lessonId) {

@@ -1,7 +1,7 @@
 // views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
-import { h } from '../dom.js';
-import { isDone, sectionEntries, summary } from '../state.js';
-import { newsTeaser } from './news.js';
+import { h } from '../dom.js?v=d09a8a47';
+import { isDone, sectionEntries, summary } from '../state.js?v=d09a8a47';
+import { newsTeaser } from './news.js?v=d09a8a47';
 
 export const title = 'Αρχική';
 
