@@ -60,3 +60,19 @@ export function progressBar(done, total, label) {
       h('div', { class: 'progress__fill', style: { width: `${pct}%` } })),
     h('div', { class: 'progress__label' }, label));
 }
+
+/**
+ * Διαδρομή που ξεκινά πάντα από «Vibe Coding». `trail`: [{ label, href? }, …]·
+ * το τελευταίο στοιχείο (χωρίς href) είναι η τρέχουσα σελίδα.
+ */
+export function breadcrumb(trail) {
+  const items = [{ label: 'Vibe Coding', href: '#/' }, ...trail];
+  const parts = [];
+  items.forEach((it, i) => {
+    if (i > 0) parts.push(h('span', { class: 'breadcrumb__sep', 'aria-hidden': 'true' }, '›'));
+    parts.push(it.href
+      ? h('a', { href: it.href }, it.label)
+      : h('span', { class: 'breadcrumb__here', 'aria-current': 'page' }, it.label));
+  });
+  return h('nav', { class: 'breadcrumb', 'aria-label': 'Διαδρομή' }, ...parts);
+}

@@ -1,5 +1,5 @@
 // views/news.js — «Τι νέο»: ροή από content/updates.json (νεότερη πρώτη) + μικρή ένδειξη για την αρχική.
-import { h } from '../dom.js';
+import { h, breadcrumb } from '../dom.js';
 import { lessonHref } from './section.js';
 
 const UPDATES_URL = 'content/updates.json';
@@ -47,6 +47,7 @@ function newsItem(catalog, u) {
 export async function renderNews({ catalog }) {
   const updates = await loadUpdates();
   return h('div', { class: 'view-news' },
+    breadcrumb([{ label: 'Τι νέο' }]),
     h('h1', { class: 'page-title' }, 'Τι νέο'),
     h('p', { class: 'page-sub' }, 'Οι ενημερώσεις των μαθημάτων, νεότερες πρώτα.'),
     updates.length === 0

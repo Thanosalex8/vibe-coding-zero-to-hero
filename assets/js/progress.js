@@ -1,6 +1,6 @@
 // progress.js — η μόνη «πρόοδος» της εφαρμογής: ποια μαθήματα έχεις διαβάσει (✓).
 // Αποθηκεύεται ΜΟΝΟ στο localStorage της συσκευής (κλειδί vczh.progress.v2). Δεν υπάρχει λογαριασμός ή server.
-// Σχήμα: { done: { "<lessonId>": "<ISO ημερομηνία>" } }
+// Σχήμα: { done: { "<lessonId>": "<ISO ημερομηνία>" }, last?: "<lessonId>", levels?: { "<lessonId>": [1,2,3] } } — το last είναι το τελευταίο μάθημα που άνοιξες.
 
 export const STORAGE_KEY = 'vczh.progress.v2';
 const OLD_KEY = 'vczh.progress.v1'; // παλιό σύστημα πόντων: σβήνεται
@@ -14,7 +14,12 @@ export function createProgressStore({ storage = defaultStorage(), now = () => ne
     try { storage?.removeItem(OLD_KEY); } catch { /* αγνοείται */ }
     try {
       const parsed = JSON.parse(storage?.getItem(STORAGE_KEY) || 'null');
-      if (parsed && typeof parsed.done === 'object' && parsed.done) return { done: { ...parsed.done } };
+      if (parsed && typeof parsed.done === 'object' && parsed.done) {
+      const out = { done: { ...parsed.done } };
+      if (typeof parsed.last === 'string') out.last = parsed.last;
+      if (parsed.levels && typeof parsed.levels === 'object') out.levels = { ...parsed.levels };
+      return out;
+      }
     } catch { /* χαλασμένα δεδομένα: ξεκινάμε καθαρά */ }
     return { done: {} };
   }
@@ -23,15 +28,38 @@ export function createProgressStore({ storage = defaultStorage(), now = () => ne
     try { storage?.setItem(STORAGE_KEY, JSON.stringify(data)); } catch { /* ιδιωτική περιήγηση: ισχύει μόνο τώρα */ }
   }
 
+  function markDone(id) {
+    if (data.done[id]) return false;
+    data.done[id] = now();
+    save();
+    listeners.forEach((fn) => { try { fn(); } catch (e) { console.warn('[progress]', e); } });
+    return true;
+  }
+
   return {
     isDone: (id) => Object.prototype.hasOwnProperty.call(data.done, id),
     /** Επιστρέφει true αν άλλαξε κάτι (πρώτη φορά). */
-    markDone(id) {
-      if (data.done[id]) return false;
-      data.done[id] = now();
+    markDone,
+    /** Επίπεδα (1–3) που έχεις ολοκληρώσει σε ένα μάθημα. Το ✓ «διαβάστηκε» ισοδυναμεί με επίπεδο 1. */
+    levelsDone(id) {
+      const set = new Set((data.levels && data.levels[id]) || []);
+      if (Object.prototype.hasOwnProperty.call(data.done, id)) set.add(1);
+      return [...set].sort();
+    },
+    markLevel(id, n) {
+      if (n === 1) return markDone(id);
+      const cur = (data.levels && data.levels[id]) || [];
+      if (cur.includes(n)) return false;
+      data.levels = { ...(data.levels || {}), [id]: [...cur, n].sort() };
       save();
       listeners.forEach((fn) => { try { fn(); } catch (e) { console.warn('[progress]', e); } });
       return true;
+    },
+    last: () => data.last ?? null,
+    setLast(id) {
+      if (data.last === id) return;
+      data.last = id;
+      save();
     },
     doneIds: () => Object.keys(data.done),
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
@@ -46,4 +74,8 @@ const store = createProgressStore();
 export const isDone = store.isDone;
 export const markDone = store.markDone;
 export const doneIds = store.doneIds;
+export const levelsDone = store.levelsDone;
+export const markLevel = store.markLevel;
+export const last = store.last;
+export const setLast = store.setLast;
 export const subscribe = store.subscribe;

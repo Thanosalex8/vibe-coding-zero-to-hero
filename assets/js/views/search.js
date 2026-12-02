@@ -1,5 +1,5 @@
 // views/search.js — #/search?q=… και η φόρμα αναζήτησης (κοινή με την αρχική).
-import { h, importanceTag } from '../dom.js';
+import { h, importanceTag, breadcrumb } from '../dom.js';
 import { buildIndex, search } from '../search.js';
 import { lessonHref } from './section.js';
 
@@ -29,6 +29,7 @@ export function searchForm(value = '') {
 export function render({ catalog, query }) {
   const q = (query.get('q') || '').trim();
   const view = h('div', { class: 'view-search' },
+    breadcrumb([{ label: 'Αναζήτηση' }]),
     h('h1', { class: 'page-title' }, 'Αναζήτηση'),
     searchForm(q));
   if (!q) {

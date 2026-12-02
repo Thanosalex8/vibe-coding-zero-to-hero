@@ -2,7 +2,7 @@
 // Ροή: «Έρχεται σύντομα» (status ≠ ready) · φόρτωση content/<section>/<slug>.json · «Τι νέο σε αυτό το μάθημα» ·
 // τρία επίπεδα σε μία σελίδα. Πρόοδος: μόνο ✓ «διαβάστηκε» (όταν φτάσεις στο τέλος του επιπέδου 1).
 // Η διαδρομή ΔΕΝ είναι «live» στον router, ώστε να μη χάνονται απαντήσεις/πεδία.
-import { h, importanceTag } from '../dom.js';
+import { h, importanceTag, breadcrumb as crumbs } from '../dom.js';
 import { inline, renderBlocks, renderBlock, safeUrl } from '../render.js';
 import * as S from '../state.js';
 import { lessonHref } from './section.js';
@@ -40,10 +40,11 @@ export async function render({ catalog, params }) {
   const isIntro = params.slug === '_intro';
   const entry = isIntro ? section.intro : (section.topics || []).find((t) => t.id === id);
   if (!entry || entry.id !== id) return null;
+  if (entry.status === 'ready') S.setLastOpened(id);
 
   if (entry.status !== 'ready') {
     return h('div', { class: 'view-lesson' },
-      breadcrumb(section),
+      breadcrumb(section, entry.title),
       h('header', { class: 'lesson-head' },
         h('h1', { class: 'page-title' }, entry.title),
         importanceTag(isIntro ? 'intro' : entry.importance)),
@@ -103,13 +104,13 @@ async function fetchJson(url) {
   return res.json();
 }
 
-function breadcrumb(section) {
-  return h('p', { class: 'breadcrumb' }, h('a', { href: `#/s/${encodeURIComponent(section.id)}` }, `← ${section.title}`));
+function breadcrumb(section, title) {
+  return crumbs([{ label: section.title, href: `#/s/${encodeURIComponent(section.id)}` }, ...(title ? [{ label: title }] : [])]);
 }
 
 function loadError(section, title) {
   return h('div', { class: 'view-lesson' },
-    breadcrumb(section),
+    breadcrumb(section, title),
     h('h1', { class: 'page-title' }, title),
     h('div', { class: 'error-box', role: 'alert' },
       h('p', null, 'Δεν φόρτωσε το μάθημα. Έλεγξε τη σύνδεσή σου.'),
@@ -278,16 +279,15 @@ function lessonPage({ section, entry, lesson }) {
     }));
   }
 
-  /** Σημάδι «τέλος επιπέδου». Στο τέλος του επιπέδου 1 το μάθημα γίνεται ✓ διαβασμένο. */
+  /** Σημάδι «τέλος επιπέδου»: όταν φτάσεις εκεί, το επίπεδο παίρνει αστεράκι (το 1 δίνει και ✓ «διαβασμένο»). */
   function readMarker(n) {
     const marker = h('div', { class: 'level__end' }, h('span', null, `Τέλος επιπέδου ${n}`));
-    if (n !== 1) return marker;
-    if (S.isDone(id)) return marker;
-    if (typeof IntersectionObserver !== 'function') { S.markDone(id); return marker; }
+    if (S.levelsDone(id).includes(n)) return marker;
+    if (typeof IntersectionObserver !== 'function') { S.markLevel(id, n); return marker; }
     const io = new IntersectionObserver((entries) => {
       if (left || !entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      S.markDone(id);
+      S.markLevel(id, n);
     }, { threshold: 0.5 });
     io.observe(marker);
     observers.push(io);
@@ -364,7 +364,7 @@ function lessonPage({ section, entry, lesson }) {
   // ----- Συναρμολόγηση -----
   const n = S.sectionEntries(section).findIndex((e) => e.id === id) + 1;
   root.append(
-    breadcrumb(section),
+    breadcrumb(section, lesson.title || entry.title),
     h('header', { class: 'lesson-head' },
       n > 0 ? h('p', { class: 'lesson-head__num' }, `Μάθημα ${n}`) : null,
       h('h1', { class: 'page-title' }, lesson.title || entry.title),

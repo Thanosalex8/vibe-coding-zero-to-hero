@@ -3,6 +3,10 @@ import * as progress from './progress.js';
 
 export const isDone = (id) => progress.isDone(id);
 export const markDone = (id) => progress.markDone(id);
+export const levelsDone = (id) => progress.levelsDone(id);
+export const markLevel = (id, n) => progress.markLevel(id, n);
+export const lastOpened = () => progress.last();
+export const setLastOpened = (id) => progress.setLast(id);
 export const subscribe = (fn) => progress.subscribe(fn);
 
 /** Όλα τα μαθήματα μιας ενότητας κατά σειρά: το εισαγωγικό είναι το Μάθημα 1, μετά τα θέματα κατά order. */
