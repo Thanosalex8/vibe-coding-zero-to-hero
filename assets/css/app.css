@@ -663,3 +663,8 @@ a.card:hover { border-color: var(--accent); }
 .imp-legend__item--useful { --c: var(--kind-useful); } .imp-legend__item--advanced { --c: var(--kind-advanced); }
 
 .section-item { scroll-margin-top: 64px; }
+
+/* Η κεφαλίδα της ανοιχτής ενότητας μένει κολλημένη κάτω από την κεφαλίδα της εφαρμογής όσο σκρολάρεις τα μαθήματά της */
+.section-item { position: relative; }
+.section-item > .section-row { position: sticky; top: calc(56px + env(safe-area-inset-top)); z-index: 5; }
+.section-item { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
