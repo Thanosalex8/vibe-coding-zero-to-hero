@@ -102,8 +102,16 @@
 - [ ] **3.09.5** Για προχωρημένους (6): `autoscaling`, `gpu-instances`, `model-registry`, `mlflow`, `airflow`, `container-image-scanning`
 - [ ] **3.09.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
 
-## Φάση 4 — ~~Supabase~~ (καταργήθηκε 2026-12-02)
-Δεν θα υπάρξουν λογαριασμοί/βάση. Η πρόοδος είναι μόνο ✓ στο localStorage (CLAUDE.md §6.5).
+## Φάση 4 — Supabase: login, πρόοδος, ερωτήσεις χρηστών (επανεισήχθη 2026-12-02)
+Η αρχική κατάργηση της ίδιας μέρας ακυρώθηκε από τον χρήστη. Αποφάσεις στο CLAUDE.md §8, αναλυτικό σχέδιο στο `HANDOFF-supabase.md`.
+- [x] **4.1** Συζήτηση: login = email magic link· ερωτήσεις μόνο με login· απαντήσεις σε βάση + JSON στο repo
+- [x] **4.2** Ενημέρωση CLAUDE.md (§1, §3.7, §4, §5, §6.5, §8)
+- [ ] **4.3** Supabase project (βήμα-βήμα για τον χρήστη), SQL schema, RLS policies, δοκιμή: ο anon/άλλος χρήστης δεν διαβάζει pending ξένων ούτε σβήνει. Επαλήθευση ορίων δωρεάν πλάνου.
+- [ ] **4.4** `assets/js/db.js` (Supabase client, anon key), χωρίς να σπάσουν `progress.js` και `node --test`
+- [ ] **4.5** Login (magic link) και συγχώνευση προόδου
+- [ ] **4.6** Ερωτήσεις: επιλογή κειμένου (και κουμπί ανά block στο κινητό), φόρμα, λίστα κάτω από το μάθημα, highlight
+- [ ] **4.7** Εργαλείο ιδιοκτήτη στο `tools/`: διάβασμα νέων ερωτήσεων, γράψιμο απάντησης, εξαγωγή σε `content/qa/`
+- [ ] **4.8** Έλεγχος σε 360px, ενημέρωση `privacy.html` και README, validator, stamp_assets, commit+push ανά βήμα
 
 ## Φάση 5 — Τελικός έλεγχος στο live site
 - [ ] **5.1** Πλήρης έλεγχος σε Android viewport στο live URL (όλες οι ενότητες, , README με το link.
