@@ -1,6 +1,6 @@
 // views/news.js — «Τι νέο»: ροή από content/updates.json (νεότερη πρώτη) + μικρή ένδειξη για την αρχική.
-import { h, breadcrumb } from '../dom.js?v=9f33dd4b';
-import { lessonHref } from './section.js?v=9f33dd4b';
+import { h, breadcrumb } from '../dom.js?v=dbb9eea3';
+import { lessonHref } from './section.js?v=dbb9eea3';
 
 const UPDATES_URL = 'content/updates.json';
 let cache = null;

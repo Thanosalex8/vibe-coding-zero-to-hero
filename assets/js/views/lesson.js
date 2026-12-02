@@ -2,10 +2,10 @@
 // Ροή: «Έρχεται σύντομα» (status ≠ ready) · φόρτωση content/<section>/<slug>.json · «Τι νέο σε αυτό το μάθημα» ·
 // τρία επίπεδα σε μία σελίδα. Πρόοδος: μόνο ✓ «διαβάστηκε» (όταν φτάσεις στο τέλος του επιπέδου 1).
 // Η διαδρομή ΔΕΝ είναι «live» στον router, ώστε να μη χάνονται απαντήσεις/πεδία.
-import { h, importanceTag, breadcrumb as crumbs } from '../dom.js?v=9f33dd4b';
-import { inline, renderBlocks, renderBlock, safeUrl } from '../render.js?v=9f33dd4b';
-import * as S from '../state.js?v=9f33dd4b';
-import { lessonHref } from './section.js?v=9f33dd4b';
+import { h, importanceTag, breadcrumb as crumbs } from '../dom.js?v=dbb9eea3';
+import { inline, renderBlocks, renderBlock, safeUrl } from '../render.js?v=dbb9eea3';
+import * as S from '../state.js?v=dbb9eea3';
+import { lessonHref } from './section.js?v=dbb9eea3';
 
 const FIXTURE_URL = 'tools/fixtures/sample-lesson.json';
 

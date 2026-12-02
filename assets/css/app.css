@@ -679,3 +679,18 @@ a.card:hover { border-color: var(--accent); }
 .imp-legend__item label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
 .imp-legend__item input { width: 18px; height: 18px; margin: 0; accent-color: var(--c); }
 .imp-legend__item span { color: var(--c); font-weight: 600; }
+
+/* Όλα τα πλαίσια μαθημάτων έχουν το ίδιο ύψος: τίτλος έως 3 γραμμές + περιγραφή 2 γραμμές (πάντα δεσμευμένο χώρο) */
+.lesson-row { align-items: flex-start; }
+.lesson-row__head { align-items: flex-start; }
+.lesson-row__head .lesson-row__title,
+.lesson-row__desc {
+  display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.lesson-row__head .lesson-row__title { -webkit-line-clamp: 3; line-clamp: 3; line-height: 1.35; min-height: 4.05em; }
+.lesson-row__desc { -webkit-line-clamp: 2; line-clamp: 2; font-size: .88rem; line-height: 1.4; min-height: 2.8em; color: var(--muted); font-weight: 400; }
+.lesson-row__desc.soon { font-size: .88rem; font-style: italic; }
+.lesson-row__head .lesson-row__stars { margin-left: 0; }
+.lesson-row__kind { line-height: 1.35; padding-top: .1em; }
+/* Σε πλατιά οθόνη ο τίτλος χωράει σε 1–2 γραμμές */
+@media (min-width: 640px) { .lesson-row__head .lesson-row__title { -webkit-line-clamp: 2; line-clamp: 2; min-height: 2.7em; } }
