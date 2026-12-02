@@ -713,3 +713,7 @@ a.card:hover { border-color: var(--accent); }
 /* Ίδιο ύψος σε όλα τα πλαίσια χωρίς κενό ανάμεσα σε τίτλο και περιγραφή: το περιεχόμενο κολλάει πάνω, το περίσσευμα πέφτει κάτω */
 .lesson-list .lesson-row { min-height: 7.4rem; }
 @media (max-width: 639.98px) { .lesson-list .lesson-row { min-height: 8.8rem; } }
+
+/* Πιο μικρό κενό ανάμεσα στον τίτλο και τις γραμμές περιγραφής */
+.lesson-row__head { margin-bottom: 0; }
+.lesson-row__desc { margin-top: 1px; line-height: 1.35; }
