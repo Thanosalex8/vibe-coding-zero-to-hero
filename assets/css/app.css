@@ -661,3 +661,5 @@ a.card:hover { border-color: var(--accent); }
 .imp-legend__item::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 2px solid var(--c); margin-right: 5px; vertical-align: -2px; }
 .imp-legend__item--intro { --c: var(--kind-intro); } .imp-legend__item--essential { --c: var(--kind-essential); }
 .imp-legend__item--useful { --c: var(--kind-useful); } .imp-legend__item--advanced { --c: var(--kind-advanced); }
+
+.section-item { scroll-margin-top: 64px; }

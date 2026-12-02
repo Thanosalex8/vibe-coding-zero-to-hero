@@ -1,6 +1,6 @@
 // views/section.js — σελίδα ενότητας: μία αριθμημένη λίστα μαθημάτων (το εισαγωγικό είναι το 1).
-import { h, IMPORTANCE_LABELS, progressBar, breadcrumb } from '../dom.js?v=a83cccb0';
-import { isDone, lastOpened, levelsDone, sectionEntries, summary } from '../state.js?v=a83cccb0';
+import { h, IMPORTANCE_LABELS } from '../dom.js?v=43a141f3';
+import { isDone, levelsDone } from '../state.js?v=43a141f3';
 
 /** Μετατρέπει lesson id "03-rag/chunking-strategies" σε hash route. */
 export function lessonHref(lessonId) {
@@ -8,28 +8,25 @@ export function lessonHref(lessonId) {
   return `#/l/${encodeURIComponent(sectionId)}/${encodeURIComponent(slug)}`;
 }
 
-/** @param {{catalog: object, params: {sectionId: string}}} ctx */
+export const OPEN_KEY = 'vczh.openSections';
+let pendingScroll = null;
+
+/** Η ενότητα ανοίγει στην αρχική και η σελίδα κατεβαίνει σε αυτή. */
+export function requestOpen(sectionId) {
+  try {
+    const set = new Set(JSON.parse(sessionStorage.getItem(OPEN_KEY) || '[]'));
+    set.add(sectionId);
+    sessionStorage.setItem(OPEN_KEY, JSON.stringify([...set]));
+  } catch { /* ignore */ }
+  pendingScroll = sectionId;
+}
+export function takePendingScroll() { const v = pendingScroll; pendingScroll = null; return v; }
+
+/** Δεν υπάρχει ξεχωριστή σελίδα ενότητας: το #/s/<id> στέλνει στην αρχική, στο σημείο της ενότητας. */
 export function render({ catalog, params }) {
   const section = catalog.sections.find((s) => s.id === params.sectionId);
-  if (!section) return null; // ο router γυρίζει στην αρχική
-
-  // Μία λίστα: το εισαγωγικό είναι το Μάθημα 1, μετά τα θέματα (2, 3, …).
-  const entries = sectionEntries(section);
-  const sum = summary(entries);
-  const importanceOf = (e) => (e === section.intro ? 'essential' : e.importance);
-
-  const view = h('div', { class: 'view-section' },
-    breadcrumb([{ label: section.title }]),
-    h('h1', { class: 'page-title' }, section.title),
-    h('p', { class: 'page-sub' }, section.subtitle || ''),
-    progressBar(sum.done, sum.total, `${sum.done} από ${sum.total} μαθήματα διαβασμένα`),
-  );
-
-  const current = lastOpened();
-  const list = h('ol', { class: 'lesson-list', id: 'topic-list' }, entries.map((e, i) => lessonRow(e, i + 1, e === section.intro, importanceOf(e), e.id === current)));
-  view.appendChild(list);
-
-  return view;
+  if (section) requestOpen(section.id);
+  return null; // ο router γυρίζει στην αρχική
 }
 
 export function lessonRow(entry, n, isIntro, importance, isCurrent) {

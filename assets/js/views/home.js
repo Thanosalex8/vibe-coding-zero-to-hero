@@ -1,10 +1,10 @@
 // views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
-import { h } from '../dom.js?v=a83cccb0';
-import { isDone, sectionEntries, summary } from '../state.js?v=a83cccb0';
-import { inline } from '../render.js?v=a83cccb0';
-import { lessonRow } from './section.js?v=a83cccb0';
-import { lastOpened } from '../state.js?v=a83cccb0';
-import { newsTeaser } from './news.js?v=a83cccb0';
+import { h } from '../dom.js?v=43a141f3';
+import { isDone, sectionEntries, summary } from '../state.js?v=43a141f3';
+import { inline } from '../render.js?v=43a141f3';
+import { lessonRow, OPEN_KEY, takePendingScroll } from './section.js?v=43a141f3';
+import { lastOpened } from '../state.js?v=43a141f3';
+import { newsTeaser } from './news.js?v=43a141f3';
 
 export const title = 'Αρχική';
 
@@ -13,6 +13,9 @@ export async function render({ catalog }) {
   const sections = [...catalog.sections].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   const total = summary(sections.flatMap(sectionEntries));
   const teaser = await newsTeaser(catalog);
+
+  const target = takePendingScroll();
+  if (target) setTimeout(() => { const el = document.getElementById(`sec-${target}`); if (el) el.scrollIntoView({ block: 'start' }); }, 60);
 
   return h('div', { class: 'view-home' },
     h('div', { class: 'home-total' },
@@ -27,7 +30,6 @@ export async function render({ catalog }) {
   );
 }
 
-const OPEN_KEY = 'vczh.openSections';
 const loadOpen = () => { try { return new Set(JSON.parse(sessionStorage.getItem(OPEN_KEY) || '[]')); } catch { return new Set(); } };
 const saveOpen = (set) => { try { sessionStorage.setItem(OPEN_KEY, JSON.stringify([...set])); } catch { /* ignore */ } };
 
@@ -58,7 +60,7 @@ function sectionRow(section, n) {
         h('span', { class: 'section-row__fill', style: { width: `${sum.total ? Math.round((sum.done / sum.total) * 100) : 0}%` } }))),
     h('span', { class: 'section-row__chev', 'aria-hidden': 'true' }, '▾'));
   if (section.intro && section.intro.status === 'ready') loadRoles(section, panel);
-  return h('li', null, btn, panel);
+  return h('li', { id: `sec-${section.id}`, class: 'section-item' }, btn, panel);
 }
 
 /** Η γραμμή «τι είναι το καθένα» (sectionMap του εισαγωγικού) κάτω από κάθε μάθημα. */
