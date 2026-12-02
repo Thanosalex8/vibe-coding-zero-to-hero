@@ -53,7 +53,7 @@ LEVEL_KEYS = {
     3: {"level", "whatIs", "whenNeeded", "tellCode", "check", "pitfalls", "agentMistakes", "bestPractices",
         "examples", "exercises", "quiz", "mission"},
 }
-LESSON_KEYS = {"id", "kind", "title", "importance", "summary", "version", "lastReviewed", "placement",
+LESSON_KEYS = {"id", "kind", "title", "importance", "summary", "version", "lastReviewed",
                "updates", "levels"}
 
 
@@ -221,7 +221,7 @@ def check_blocks(blocks, ctx, lesson_version, required=True):
 
 # ---------- ερωτήσεις, ασκήσεις ----------
 
-def check_question(q, ctx, ids, need_level=False):
+def check_question(q, ctx, ids):
     if not isinstance(q, dict):
         R.err(ctx, "η ερώτηση πρέπει να είναι αντικείμενο")
         return
@@ -238,8 +238,6 @@ def check_question(q, ctx, ids, need_level=False):
     if not is_int(c) or not 0 <= c < max(n, 1):
         R.err(ctx, "το correct=%r είναι εκτός ορίων (πρέπει 0..%d)" % (c, max(n - 1, 0)))
     need_str(q, "explanation", ctx)
-    if need_level and q.get("level") not in (1, 2, 3):
-        R.err(ctx, "η ερώτηση placement χρειάζεται level 1, 2 ή 3")
     if "id" in q:
         add_id(q["id"], ctx, ids)
 
@@ -517,19 +515,6 @@ def check_lesson(data, ctx, catalog_section=None, expected_id=None):
             R.warn(ctx, "lastReviewed %s είναι στο μέλλον" % data["lastReviewed"])
 
     ids = {}
-
-    # placement
-    pl = data.get("placement")
-    if not isinstance(pl, list) or len(pl) != 4:
-        R.err(ctx, "χρειάζονται ακριβώς 4 ερωτήσεις placement (βρέθηκαν %s)"
-              % (len(pl) if isinstance(pl, list) else 0))
-    if isinstance(pl, list):
-        for i, q in enumerate(pl):
-            check_question(q, "%s.placement[%d]" % (ctx, i), ids, need_level=True)
-        levels = sorted(q.get("level") for q in pl if isinstance(q, dict) and q.get("level") in (1, 2, 3))
-        if len(pl) == 4 and levels != [1, 2, 2, 3] and len(levels) == 4:
-            R.err(ctx, "τα levels του placement πρέπει να είναι 1, 2, 2, 3 (βρέθηκαν %s)"
-                  % ", ".join(str(x) for x in levels))
 
     # updates
     ups = data.get("updates")

@@ -253,21 +253,6 @@ a.card:hover { border-color: var(--accent); }
 .tag--intro     { background: var(--surface-2); color: var(--fg); }
 
 /* ---------- Σκαλιά Zero → Hero ---------- */
-.stage {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: .82rem; font-weight: 600; white-space: nowrap;
-  color: var(--fg); /* αντίθεση: το χρώμα σκαλιού μόνο στην τελεία */
-}
-.stage::before {
-  content: ""; width: 10px; height: 10px; border-radius: 50%;
-  background: var(--stage-color, var(--stage-0));
-}
-.stage__pts { font-weight: 400; color: var(--muted); }
-[data-stage="0"] { --stage-color: var(--stage-0); }
-[data-stage="1"] { --stage-color: var(--stage-1); }
-[data-stage="2"] { --stage-color: var(--stage-2); }
-[data-stage="3"] { --stage-color: var(--stage-3); }
-[data-stage="4"] { --stage-color: var(--stage-4); }
 
 /* ---------- Λίστα μαθημάτων ενότητας ---------- */
 .intro-card { border-left: 4px solid var(--accent); margin-bottom: 8px; }
@@ -356,18 +341,6 @@ a.card:hover { border-color: var(--accent); }
 .lesson-head__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 2px 0 10px; }
 .lesson-head__tags .tag { margin-top: 0; }
 .lesson-head__date { font-size: .82rem; }
-.lesson-stage {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 12px 14px; margin-top: 4px;
-}
-.lesson-stage__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
-.lesson-stage__label { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.lesson-stage .stage { font-size: .95rem; }
-.lesson-stage__bar { height: 10px; }
-.lesson-stage__bar .progress__fill { background: var(--stage-color, var(--ok)); }
-.lesson-stage__next { font-size: .82rem; color: var(--muted); margin-top: 6px; }
-.lesson-stage__note { font-size: .88rem; margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; line-height: 1.4; }
-.lesson-stage__note--warn { color: var(--notice); }
 
 /* Σήματα */
 .badge-fresh {
@@ -540,13 +513,6 @@ a.card:hover { border-color: var(--accent); }
 .ex__actions .btn { flex: 1 1 140px; }
 .ex__solution { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
 .ex__sol-title { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ok); margin-bottom: 6px; }
-.self { margin-top: 10px; padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm); }
-.self__q { font-weight: 600; margin-bottom: 8px; }
-.self__btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.self__btn { padding: 0 6px; }
-.self__btn.is-chosen { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); opacity: 1; }
-.self__note { margin: 8px 0 0; font-size: .88rem; color: var(--muted); }
-.self__note:empty { display: none; }
 
 /* ---------- Quiz / ερωτήσεις ---------- */
 .quiz__item { margin: 0 0 14px; }
@@ -589,19 +555,6 @@ a.card:hover { border-color: var(--accent); }
 .btn.is-done { background: var(--ok); border-color: var(--ok); color: var(--on-ok); opacity: 1; }
 
 /* ---------- Τεστ κατάταξης ---------- */
-.placement {
-  margin-top: 20px; padding: 16px 14px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-}
-.placement__title { font-size: 1.3rem; margin-bottom: 6px; }
-.placement__count { font-size: .82rem; font-weight: 700; color: var(--muted); margin: 8px 0 6px; }
-.placement__lvl { font-weight: 400; }
-.placement__stage > .btn { margin-top: 12px; }
-.placement .qcard { background: var(--bg); }
-.placement__skip { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
-.placement__skip .muted { margin-bottom: 6px; }
-.placement__result { display: grid; gap: 4px; }
-.placement__score { font-size: 1.15rem; font-weight: 700; }
 
 /* ---------- «Τι νέο σε αυτό το μάθημα» ---------- */
 .whatsnew {
@@ -644,7 +597,6 @@ a.card:hover { border-color: var(--accent); }
 @media (min-width: 640px) {
   .code { font-size: 14.5px; }
   .level__title { font-size: 1.5rem; }
-  .placement { padding: 20px; }
 }
 
 /* ---------- Βήμα 1.5: αναζήτηση, φίλτρο, Τι νέο, μάθημα της ημέρας ---------- */
@@ -662,3 +614,5 @@ a.card:hover { border-color: var(--accent); }
 .news-item__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); }
 .news-item__title { display: inline-block; min-height: 44px; line-height: 44px; font-weight: 700; color: var(--fg); }
 .news-item__text { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.lesson-head__num { margin: 0 0 2px; font-size: .85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }

@@ -52,13 +52,6 @@ export function importanceTag(importance) {
   return h('span', { class: `tag tag--${importance}` }, label);
 }
 
-/** Ένδειξη σκαλιού: χρωματιστή κουκκίδα + όνομα (+ πόντοι). */
-export function stageBadge(stage, points) {
-  return h('span', { class: 'stage', dataset: { stage: String(stage.index) }, title: 'Σκαλί Zero → Hero' },
-    stage.label,
-    points != null ? h('span', { class: 'stage__pts' }, ` · ${Math.round(points)}/100`) : null);
-}
-
 /** Μπάρα προόδου done/total. */
 export function progressBar(done, total, label) {
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;

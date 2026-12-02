@@ -21,7 +21,7 @@
 - [x] **1.8** Ενεργοποίηση GitHub Pages (branch `main`, root) μέσω `gh api`, έλεγχος ότι φορτώνουν `catalog.json` και ένα `_intro.json` στο live URL, link στον χρήστη. (Νωρίς, με απόφαση του χρήστη, για να βλέπει την πρόοδο από το κινητό.)
 
 ## Φάση 2 — Περιεχόμενο ενότητας 00 (Διαβάζω κώδικα)
-Κάθε μάθημα γράφεται με `version: 1`, `lastReviewed` = ημερομηνία γραφής, 4 ερωτήσεις `placement` και κενό `updates[]` (ισχύει και για τη Φάση 3).
+Κάθε μάθημα γράφεται με `version: 1`, `lastReviewed` = ημερομηνία γραφής, κενό `updates[]` (ισχύει και για τη Φάση 3).
 - [x] **2.1** `_intro` + `what-is-a-program`, `variables`, `data-types`, `lists`, `dictionaries`, `conditions` (7)
 - [x] **2.2** `loops`, `functions`, `modules-and-imports`, `files-and-json`, `what-is-an-api`, `reading-error-messages`, `reading-a-diff` (7)
 - [x] **2.3** Έλεγχος (validator, όλα τα runnable παραδείγματα τρέχουν στο Pyodide, ανάγνωση 2 μαθημάτων στο κινητό viewport), catalog → `ready`, commit, push
@@ -102,14 +102,11 @@
 - [ ] **3.09.5** Για προχωρημένους (6): `autoscaling`, `gpu-instances`, `model-registry`, `mlflow`, `airflow`, `container-image-scanning`
 - [ ] **3.09.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
 
-## Φάση 4 — Supabase (λογαριασμοί και συγχρονισμός)
-- [ ] **4.1** Οδηγίες βήμα-βήμα στον χρήστη (επαληθευμένες στην τρέχουσα τεκμηρίωση Supabase/Google): νέο Supabase project, Google OAuth client στο Google Cloud Console, ενεργοποίηση Google provider, Site URL και Redirect URLs (`https://thanosalex8.github.io/vibe-coding-zero-to-hero/` και `http://localhost:8010/`). Ο χρήστης δίνει: Project URL και anon/publishable key. ⏸ ΣΤΑΣΗ μέχρι να δοθούν.
-- [ ] **4.2** `supabase/schema.sql` (πίνακες + RLS του CLAUDE.md §8). Ο χρήστης το επικολλά στο SQL Editor με οδηγίες. Επαλήθευση ότι το RLS είναι ενεργό σε κάθε πίνακα.
-- [ ] **4.3** (Σημ.: πρώτα pull από τη βάση και μετά `startLesson`· τα σκορ quiz ζουν μέσα στην εγγραφή μαθήματος στο progress.js → αντιστοίχιση στον πίνακα `quiz_scores`· αν `isOutboxOverflow()` στείλε ολόκληρο `exportAll()`.) `sync.js` + `config.js`: σύνδεση/αποσύνδεση με Google, merge προς τα πάνω, outbox, ήσυχη αποτυχία όταν η βάση είναι σε παύση. Επαλήθευση έκδοσης supabase-js.
-- [ ] **4.4** Έλεγχος: σύνδεση, Zero→Hero ίδιο σε δύο συσκευές μετά το merge, πρόοδος σε δύο συσκευές/browsers, ανώνυμο αίτημα με anon key δεν επιστρέφει γραμμές, η εφαρμογή δουλεύει με τη βάση εκτός. Commit, push.
+## Φάση 4 — ~~Supabase~~ (καταργήθηκε 2026-12-02)
+Δεν θα υπάρξουν λογαριασμοί/βάση. Η πρόοδος είναι μόνο ✓ στο localStorage (CLAUDE.md §6.5).
 
 ## Φάση 5 — Τελικός έλεγχος στο live site
-- [ ] **5.1** Πλήρης έλεγχος σε Android viewport στο live URL (όλες οι ενότητες, σύνδεση, συγχρονισμός), README με το link.
+- [ ] **5.1** Πλήρης έλεγχος σε Android viewport στο live URL (όλες οι ενότητες, , README με το link.
 
 ## Φάση 6 — Κύκλος ενημέρωσης περιεχομένου (CLAUDE.md §10)
 - [ ] **6.1** `updates/sources.md`: έμπιστες πηγές ανά ενότητα (επίσημα changelogs/release notes, τεκμηρίωση, φόρουμ ως σήμα). Κάθε URL ελέγχεται ότι υπάρχει.
@@ -133,3 +130,8 @@
 9. Κανόνας 12 (CLAUDE.md §3): ξεχωριστός agent επαλήθευσης ευμετάβλητου υλικού μετά από κάθε ομάδα μαθημάτων που αγγίζει εργαλεία/εκδόσεις/τιμές. Στις ενότητες 01, 04, 05, 06, 07, 08, 09 μπαίνει ως επιπλέον βήμα πριν από τον «Έλεγχο ενότητας».
 
 Δεν έγιναν: —
+
+## Αλλαγή πορείας 2026-12-02 (απόφαση χρήστη)
+- Καταργήθηκαν: τεστ κατάταξης, πόντοι, σκαλιά Zero→Hero, ποινές από ενημερώσεις, `mastery.js`, Supabase (φάση 4). Οι σημειώσεις 1, 6, 7 και η απόφαση για `qx:`/`rvx:` παραπάνω **δεν ισχύουν πια**.
+- Η πρόοδος είναι μόνο ✓ «διαβάστηκε» (τέλος επιπέδου 1) στο `localStorage`. Η αρίθμηση μαθημάτων ανά ενότητα ξεκινά από το 1 με το εισαγωγικό ως Μάθημα 1· οι ενότητες εμφανίζονται ως 1–10.
+- Αφαιρέθηκε το `placement` από τα 61 υπάρχοντα μαθήματα και από τον validator. Νέα μαθήματα δεν το γράφουν.

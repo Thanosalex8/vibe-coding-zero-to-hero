@@ -1,7 +1,7 @@
 // app.js — εκκίνηση της εφαρμογής, φόρτωση catalog, hash router, θέμα, κουμπί «πίσω».
 // Διαδρομές (CLAUDE.md §4): #/  ·  #/s/<sectionId>  ·  #/l/<sectionId>/<slug>  ·  #/search?q=…  ·  #/news
 import { h } from './dom.js';
-import { initState, subscribe } from './state.js';
+import { subscribe } from './state.js';
 import * as homeView from './views/home.js';
 import * as sectionView from './views/section.js';
 import * as lessonView from './views/lesson.js';
@@ -146,7 +146,7 @@ async function start() {
   });
 
   try {
-    [catalog] = await Promise.all([loadCatalog(), initState()]);
+    catalog = await loadCatalog();
   } catch (err) {
     console.error(err);
     main.replaceChildren(errorBox('Δεν φόρτωσαν τα μαθήματα. Έλεγξε τη σύνδεσή σου.', () => location.reload()));

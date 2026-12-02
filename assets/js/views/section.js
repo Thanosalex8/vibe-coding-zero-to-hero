@@ -1,6 +1,6 @@
-// views/section.js — σελίδα ενότητας: εισαγωγικό πρώτα, μετά τα θέματα κατά order.
-import { h, importanceTag, progressBar, stageBadge } from '../dom.js';
-import { lessonInfo, sectionEntries, summary } from '../state.js';
+// views/section.js — σελίδα ενότητας: μία αριθμημένη λίστα μαθημάτων (το εισαγωγικό είναι το 1).
+import { h, importanceTag, progressBar } from '../dom.js';
+import { isDone, sectionEntries, summary } from '../state.js';
 
 /** Μετατρέπει lesson id "03-rag/chunking-strategies" σε hash route. */
 export function lessonHref(lessonId) {
@@ -21,29 +21,23 @@ export function render({ catalog, params }) {
   const section = catalog.sections.find((s) => s.id === params.sectionId);
   if (!section) return null; // ο router γυρίζει στην αρχική
 
+  // Μία λίστα: το εισαγωγικό είναι το Μάθημα 1, μετά τα θέματα (2, 3, …).
   const entries = sectionEntries(section);
-  const topics = entries.filter((e) => e !== section.intro);
   const sum = summary(entries);
-  const done = Math.min(sum.completedCount, entries.length);
+  const importanceOf = (e) => (e === section.intro ? 'essential' : e.importance);
 
   const view = h('div', { class: 'view-section' },
     h('h1', { class: 'page-title' }, section.title),
     h('p', { class: 'page-sub' }, section.subtitle || ''),
-    progressBar(done, entries.length, `${done} από ${entries.length} μαθήματα ολοκληρωμένα`),
-    h('div', { class: 'card__meta' }, 'Πόσο Hero είσαι εδώ: ', stageBadge(sum.stage, sum.avgPoints)),
+    progressBar(sum.done, sum.total, `${sum.done} από ${sum.total} μαθήματα διαβασμένα`),
   );
 
-  if (section.intro) {
-    view.appendChild(h('h2', { class: 'section-heading' }, 'Ξεκίνα από εδώ'));
-    view.appendChild(introCard(section.intro));
-  }
-
   const heading = h('h2', { class: 'section-heading' });
-  const list = h('ol', { class: 'lesson-list', id: 'topic-list' }, topics.map((t, i) => topicRow(t, i + 1)));
-  const essentialCount = topics.filter((t) => t.importance === 'essential').length;
+  const list = h('ol', { class: 'lesson-list', id: 'topic-list' }, entries.map((e, i) => lessonRow(e, i + 1, e === section.intro, importanceOf(e))));
+  const essentialCount = entries.filter((e) => importanceOf(e) === 'essential').length;
   const apply = (on) => {
     list.querySelectorAll('li').forEach((li) => { li.hidden = on && li.dataset.importance !== 'essential'; });
-    heading.textContent = on ? `Θέματα (${essentialCount} Απαραίτητα από ${topics.length})` : `Θέματα (${topics.length})`;
+    heading.textContent = on ? `Μαθήματα (${essentialCount} Απαραίτητα από ${entries.length})` : `Μαθήματα (${entries.length})`;
   };
   const filterBtn = h('button', { type: 'button', class: 'btn btn--small filter-btn', 'aria-pressed': 'false' }, 'Μόνο τα Απαραίτητα');
   filterBtn.addEventListener('click', () => {
@@ -63,43 +57,19 @@ export function render({ catalog, params }) {
   return view;
 }
 
-function introCard(intro) {
-  const info = lessonInfo(intro);
-  return h('a', { class: 'card intro-card', href: lessonHref(intro.id), dataset: { importance: 'essential' } },
-    h('div', { class: 'card__eyebrow' }, 'Εισαγωγικό μάθημα'),
-    h('h3', { class: 'card__title' }, info.completed ? `✓ ${intro.title}` : intro.title),
-    h('div', { class: 'card__meta' }, ...lessonMeta(intro, info)),
-  );
-}
-
-function topicRow(topic, n) {
-  const info = lessonInfo(topic);
-  return h('li', { dataset: { importance: topic.importance } },
-    h('a', { class: 'lesson-row', href: lessonHref(topic.id) },
+function lessonRow(entry, n, isIntro, importance) {
+  const done = isDone(entry.id);
+  return h('li', { dataset: { importance } },
+    h('a', { class: 'lesson-row', href: lessonHref(entry.id) },
       h('span', {
-        class: info.completed ? 'lesson-row__num lesson-row__num--done' : 'lesson-row__num',
-        'aria-label': info.completed ? 'Ολοκληρωμένο' : `Θέμα ${n}`,
-      }, info.completed ? '✓' : String(n)),
+        class: done ? 'lesson-row__num lesson-row__num--done' : 'lesson-row__num',
+        'aria-label': done ? 'Διαβασμένο' : `Μάθημα ${n}`,
+      }, done ? '✓' : String(n)),
       h('span', { class: 'lesson-row__body' },
-        h('span', { class: 'lesson-row__title' }, topic.title),
-        h('span', { class: 'lesson-row__meta' }, importanceTag(topic.importance), ...lessonMeta(topic, info)),
+        h('span', { class: 'lesson-row__title' }, entry.title),
+        h('span', { class: 'lesson-row__meta' },
+          importanceTag(isIntro ? 'intro' : entry.importance),
+          entry.status !== 'ready' ? h('span', { class: 'soon' }, 'Έρχεται σύντομα') : null),
       ),
     ));
-}
-
-function lessonMeta(entry, info) {
-  const parts = [];
-  if (entry.status !== 'ready') parts.push(h('span', { class: 'soon' }, 'Έρχεται σύντομα'));
-  if (info.started || info.points > 0) {
-    parts.push(stageBadge(info.stage, info.points));
-    parts.push(h('span', { class: 'level-reached' }, `Επίπεδο ${info.maxLevel || 1}/3`));
-  } else {
-    parts.push(stageBadge(info.stage, null));
-  }
-  if (info.unseenUpdates.length > 0) {
-    const major = info.unseenUpdates.some((u) => u.importance === 'major');
-    parts.push(h('span', { class: 'badge-new', title: 'Το μάθημα άλλαξε από την τελευταία φορά' },
-      major ? '● Σημαντική ενημέρωση' : '● Ενημέρωση'));
-  }
-  return parts;
 }

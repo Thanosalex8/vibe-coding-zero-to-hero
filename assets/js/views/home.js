@@ -1,6 +1,6 @@
-// views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου και σκαλί «πόσο Hero».
-import { h, progressBar, stageBadge } from '../dom.js';
-import { lessonInfo, sectionEntries, summary } from '../state.js';
+// views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
+import { h, progressBar } from '../dom.js';
+import { isDone, sectionEntries, summary } from '../state.js';
 import { searchForm } from './search.js';
 import { lessonHref } from './section.js';
 import { newsTeaser } from './news.js';
@@ -10,10 +10,9 @@ export const title = 'Αρχική';
 /** @param {{catalog: object}} ctx */
 export async function render({ catalog }) {
   const sections = [...catalog.sections].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-  const all = sections.flatMap(sectionEntries);
-  const total = summary(all);
+  const total = summary(sections.flatMap(sectionEntries));
   const teaser = await newsTeaser(catalog);
-  const daily = pickDaily(sections);
+  const next = pickNext(sections);
 
   return h('div', { class: 'view-home' },
     h('h1', { class: 'page-title' }, 'Από το Zero στο Hero'),
@@ -21,73 +20,55 @@ export async function render({ catalog }) {
       'Μάθε να σκέφτεσαι σαν αρχιτέκτονας λογισμικού όταν δουλεύεις με AI coding agents, χωρίς να γράφεις κώδικα.'),
     searchForm(),
     h('div', { class: 'card hero-total' },
-      h('div', { class: 'card__eyebrow' }, 'Πόσο Hero είσαι συνολικά'),
-      progressBar(Math.min(total.completedCount, total.total), total.total,
-        `${Math.min(total.completedCount, total.total)} από ${total.total} μαθήματα ολοκληρωμένα`),
-      h('div', { class: 'card__meta' }, stageBadge(total.stage, total.avgPoints))),
-    h('div', { class: 'slot', id: 'daily-slot', 'aria-live': 'polite' }, daily ? dailyCard(daily) : null),
+      h('div', { class: 'card__eyebrow' }, 'Η πρόοδός σου'),
+      progressBar(total.done, total.total, `${total.done} από ${total.total} μαθήματα διαβασμένα`)),
+    h('div', { class: 'slot', id: 'daily-slot', 'aria-live': 'polite' }, next ? nextCard(next) : null),
     h('div', { class: 'slot', id: 'news-slot' }, teaser),
     h('h2', { class: 'section-heading' }, 'Ενότητες'),
-    h('ul', { class: 'card-list card-list--grid' }, sections.map(sectionCard)),
+    h('ul', { class: 'card-list card-list--grid' }, sections.map((s, i) => sectionCard(s, i + 1))),
   );
 }
 
-function sectionCard(section) {
-  const entries = sectionEntries(section);
-  const sum = summary(entries);
-  const total = entries.length;
-  const done = Math.min(sum.completedCount, total);
-  const num = String(section.order ?? '').padStart(2, '0');
-
+function sectionCard(section, n) {
+  const sum = summary(sectionEntries(section));
   return h('li', null,
     h('a', { class: 'card', href: `#/s/${encodeURIComponent(section.id)}` },
-      h('div', { class: 'card__eyebrow' }, `Ενότητα ${num}`),
+      h('div', { class: 'card__eyebrow' }, `Ενότητα ${n}`),
       h('h3', { class: 'card__title' }, section.title),
       h('p', { class: 'card__text' }, section.subtitle || ''),
-      progressBar(done, total, `${done} από ${total} ολοκληρωμένα`),
-      h('div', { class: 'card__meta' },
-        h('span', null, `${total} μαθήματα`),
-        stageBadge(sum.stage, sum.avgPoints)),
+      progressBar(sum.done, sum.total, `${sum.done} από ${sum.total} διαβασμένα`),
+      h('div', { class: 'card__meta' }, h('span', null, `${sum.total} μαθήματα`)),
     ));
 }
 
-// ---------- Μάθημα της ημέρας (§6.5) ----------
+// ---------- Επόμενο μάθημα ----------
 
 const IMPORTANCE_ORDER = ['essential', 'useful', 'advanced'];
 
 /**
- * Σειρά: (1) ξεκινημένο μάθημα με αδιάβαστη σημαντική ενημέρωση, (2) πρώτο μη ολοκληρωμένο Απαραίτητο
- * (εισαγωγικά μαζί) κατά σειρά, (3) Χρήσιμο, (4) Για προχωρημένους.
- * Προτιμάμε έτοιμα μαθήματα (status ready)· αν δεν υπάρχει κανένα, δείχνουμε και «Έρχεται σύντομα».
- * Το `started` ελέγχεται ΜΟΝΟ στον κανόνα (1): το unseenUpdates γεμίζει και σε μη ξεκινημένα.
+ * Το πρώτο αδιάβαστο μάθημα: πρώτα Απαραίτητα (το εισαγωγικό μετράει ως Απαραίτητο), μετά Χρήσιμα, μετά Για προχωρημένους.
+ * Προτιμάμε έτοιμα μαθήματα· αν δεν υπάρχει κανένα, δείχνουμε και «Έρχεται σύντομα».
  */
-export function pickDaily(sections) {
-  const rows = sections.flatMap((s) => sectionEntries(s).map((entry) => ({
-    entry, section: s, info: lessonInfo(entry), isIntro: entry === s.intro,
-  })));
+export function pickNext(sections) {
+  const rows = sections.flatMap((s) => sectionEntries(s).map((entry) => ({ entry, section: s, isIntro: entry === s.intro })));
   const importanceOf = (r) => (r.isIntro ? 'essential' : r.entry.importance);
   for (const onlyReady of [true, false]) {
     const pool = rows.filter((r) => !onlyReady || r.entry.status === 'ready');
-    const stale = pool.find((r) => r.info.started && r.info.unseenUpdates.some((u) => u.importance === 'major'));
-    if (stale) return { ...stale, reason: 'update' };
     for (const imp of IMPORTANCE_ORDER) {
-      const next = pool.find((r) => importanceOf(r) === imp && !r.info.completed);
-      if (next) return { ...next, reason: 'next' };
+      const next = pool.find((r) => importanceOf(r) === imp && !isDone(r.entry.id));
+      if (next) return next;
     }
   }
   return null;
 }
 
-function dailyCard(d) {
+function nextCard(d) {
   const soon = d.entry.status !== 'ready';
   return h('a', { class: 'card daily-card', href: lessonHref(d.entry.id) },
-    h('div', { class: 'card__eyebrow' }, 'Μάθημα της ημέρας'),
+    h('div', { class: 'card__eyebrow' }, 'Συνέχισε από εδώ'),
     h('h3', { class: 'card__title' }, d.entry.title),
-    h('p', { class: 'card__text' },
-      d.reason === 'update'
-        ? 'Το μάθημα άλλαξε από την τελευταία φορά. Δες τι νέο υπάρχει.'
-        : (d.entry.summary || d.section.title)),
+    h('p', { class: 'card__text' }, d.entry.summary || d.section.title),
     h('div', { class: 'card__meta' },
       h('span', null, d.section.title),
-      soon ? h('span', { class: 'soon' }, 'Έρχεται σύντομα') : stageBadge(d.info.stage, d.info.points)));
+      soon ? h('span', { class: 'soon' }, 'Έρχεται σύντομα') : null));
 }
