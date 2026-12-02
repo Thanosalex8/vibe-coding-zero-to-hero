@@ -646,3 +646,18 @@ a.card:hover { border-color: var(--accent); }
 .section-panel[hidden] { display: none; }
 
 .lesson-row__role { display: block; color: var(--muted); font-size: .88rem; font-weight: 400; margin-top: 2px; }
+
+/* Η σημασία του μαθήματος φαίνεται από το χρώμα του πλαισίου, όχι από ετικέτα */
+:root { --kind-intro: #1b8a8a; --kind-essential: #c4452a; --kind-useful: #2f6fd0; --kind-advanced: #7a4cc4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --kind-intro: #6fd3d3; --kind-essential: #ff9a85; --kind-useful: #8db8ff; --kind-advanced: #c6a8ff; } }
+:root[data-theme="dark"] { --kind-intro: #6fd3d3; --kind-essential: #ff9a85; --kind-useful: #8db8ff; --kind-advanced: #c6a8ff; }
+.lesson-list li[data-kind] > .lesson-row { border: 2px solid var(--kind-color, var(--border)); }
+.lesson-list li[data-kind="intro"] { --kind-color: var(--kind-intro); }
+.lesson-list li[data-kind="essential"] { --kind-color: var(--kind-essential); }
+.lesson-list li[data-kind="useful"] { --kind-color: var(--kind-useful); }
+.lesson-list li[data-kind="advanced"] { --kind-color: var(--kind-advanced); }
+.lesson-list li[data-kind] > .lesson-row--current { box-shadow: 0 0 0 2px var(--accent); }
+.imp-legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
+.imp-legend__item::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 2px solid var(--c); margin-right: 5px; vertical-align: -2px; }
+.imp-legend__item--intro { --c: var(--kind-intro); } .imp-legend__item--essential { --c: var(--kind-essential); }
+.imp-legend__item--useful { --c: var(--kind-useful); } .imp-legend__item--advanced { --c: var(--kind-advanced); }

@@ -1,10 +1,10 @@
 // views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
-import { h } from '../dom.js?v=c5e8dabc';
-import { isDone, sectionEntries, summary } from '../state.js?v=c5e8dabc';
-import { inline } from '../render.js?v=c5e8dabc';
-import { lessonRow } from './section.js?v=c5e8dabc';
-import { lastOpened } from '../state.js?v=c5e8dabc';
-import { newsTeaser } from './news.js?v=c5e8dabc';
+import { h } from '../dom.js?v=a83cccb0';
+import { isDone, sectionEntries, summary } from '../state.js?v=a83cccb0';
+import { inline } from '../render.js?v=a83cccb0';
+import { lessonRow } from './section.js?v=a83cccb0';
+import { lastOpened } from '../state.js?v=a83cccb0';
+import { newsTeaser } from './news.js?v=a83cccb0';
 
 export const title = 'Αρχική';
 
@@ -20,6 +20,9 @@ export async function render({ catalog }) {
       h('span', { class: 'home-total__bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total.total, 'aria-valuenow': total.done, 'aria-label': 'Πρόοδος' },
         h('span', { class: 'home-total__fill', style: { width: `${total.total ? Math.round((total.done / total.total) * 100) : 0}%` } }))),
     h('div', { class: 'slot', id: 'news-slot' }, teaser),
+    h('ul', { class: 'imp-legend', 'aria-label': 'Χρώμα πλαισίου μαθήματος' },
+      [['intro', 'Εισαγωγικό'], ['essential', 'Απαραίτητο'], ['useful', 'Χρήσιμο'], ['advanced', 'Για προχωρημένους']]
+        .map(([k, t]) => h('li', { class: `imp-legend__item imp-legend__item--${k}` }, t))),
     h('ul', { class: 'section-rows' }, sections.map((s, i) => sectionRow(s, i + 1))),
   );
 }

@@ -1,6 +1,6 @@
 // views/section.js — σελίδα ενότητας: μία αριθμημένη λίστα μαθημάτων (το εισαγωγικό είναι το 1).
-import { h, importanceTag, progressBar, breadcrumb } from '../dom.js?v=c5e8dabc';
-import { isDone, lastOpened, levelsDone, sectionEntries, summary } from '../state.js?v=c5e8dabc';
+import { h, IMPORTANCE_LABELS, progressBar, breadcrumb } from '../dom.js?v=a83cccb0';
+import { isDone, lastOpened, levelsDone, sectionEntries, summary } from '../state.js?v=a83cccb0';
 
 /** Μετατρέπει lesson id "03-rag/chunking-strategies" σε hash route. */
 export function lessonHref(lessonId) {
@@ -34,7 +34,7 @@ export function render({ catalog, params }) {
 
 export function lessonRow(entry, n, isIntro, importance, isCurrent) {
   const done = isDone(entry.id);
-  return h('li', { dataset: { importance, lessonId: entry.id } },
+  return h('li', { dataset: { importance, kind: isIntro ? 'intro' : importance, lessonId: entry.id } },
     h('a', { class: isCurrent ? 'lesson-row lesson-row--current' : 'lesson-row', href: lessonHref(entry.id), 'aria-current': isCurrent ? 'true' : null },
       h('span', {
         class: done ? 'lesson-row__num lesson-row__num--done' : 'lesson-row__num',
@@ -43,7 +43,7 @@ export function lessonRow(entry, n, isIntro, importance, isCurrent) {
       h('span', { class: 'lesson-row__body' },
         h('span', { class: 'lesson-row__title' }, entry.title),
         h('span', { class: 'lesson-row__meta' },
-          importanceTag(isIntro ? 'intro' : entry.importance),
+          h('span', { class: 'visually-hidden' }, isIntro ? 'Εισαγωγικό' : (IMPORTANCE_LABELS[entry.importance] || '')),
           entry.status !== 'ready' ? h('span', { class: 'soon' }, 'Έρχεται σύντομα') : null,
           stars(entry.id)),
       ),
