@@ -38,12 +38,12 @@
 - [x] **3.01.5** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
 
 ### Ενότητα 02-llms — LLMs
-- [ ] **3.02.1** Απαραίτητα (5): `_intro`, `tokenization`, `context-windows`, `prompt-engineering`, `system-prompts`
-- [ ] **3.02.2** Απαραίτητα (4): `structured-outputs`, `token-pricing`, `hallucinations`, `model-selection`
-- [ ] **3.02.3** Χρήσιμα (5): `temperature-top-p`, `few-shot-prompting`, `prompt-caching`, `token-estimation`, `grounding-with-ids`
-- [ ] **3.02.4** Χρήσιμα (5): `chain-of-thought`, `reasoning-models`, `multimodal-inputs`, `open-vs-closed-models`, `free-llm-apis`
-- [ ] **3.02.5** Για προχωρημένους (8): `transformer-architecture`, `self-attention`, `cache-friendly-prompt-order`, `kv-cache`, `fine-tuning-lora`, `qlora`, `quantization`, `distillation`
-- [ ] **3.02.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
+- [x] **3.02.1** Απαραίτητα (5): `_intro`, `tokenization`, `context-windows`, `prompt-engineering`, `system-prompts`
+- [x] **3.02.2** Απαραίτητα (4): `structured-outputs`, `token-pricing`, `hallucinations`, `model-selection`
+- [x] **3.02.3** Χρήσιμα (5): `temperature-top-p`, `few-shot-prompting`, `prompt-caching`, `token-estimation`, `grounding-with-ids`
+- [x] **3.02.4** Χρήσιμα (5): `chain-of-thought`, `reasoning-models`, `multimodal-inputs`, `open-vs-closed-models`, `free-llm-apis`
+- [x] **3.02.5** Για προχωρημένους (8): `transformer-architecture`, `self-attention`, `cache-friendly-prompt-order`, `kv-cache`, `fine-tuning-lora`, `qlora`, `quantization`, `distillation`
+- [x] **3.02.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
 
 ### Ενότητα 03-rag — RAG
 - [ ] **3.03.1** Απαραίτητα (8): `_intro`, `data-collection-ingestion`, `document-parsing`, `chunking-strategies`, `embeddings`, `vector-databases`, `metadata-filtering`, `citations`

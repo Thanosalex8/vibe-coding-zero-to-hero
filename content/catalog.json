@@ -786,10 +786,21 @@
       "intro": {
         "id": "02-llms/_intro",
         "title": "Τι είναι ένα LLM και τι όχι",
-        "status": "empty",
+        "status": "ready",
         "version": 1,
-        "lastReviewed": null,
-        "updates": []
+        "lastReviewed": "2026-12-02",
+        "updates": [],
+        "summary": "Το LLM είναι ένα εξάρτημα με όρια: παράγει κείμενο, δεν γνωρίζει τα δεδομένα σου, και χρειάζεται κώδικα και έλεγχο γύρω του.",
+        "keywords": [
+          "LLM",
+          "large language model",
+          "γλωσσικό μοντέλο",
+          "όρια μοντέλου",
+          "μνήμη",
+          "hallucination",
+          "εισαγωγή",
+          "κώδικας ή μοντέλο"
+        ]
       },
       "topics": [
         {
@@ -797,11 +808,21 @@
           "title": "Tokenization",
           "importance": "essential",
           "order": 1,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Τα tokens είναι τα κομμάτια που διαβάζει το μοντέλο και η μονάδα για όριο, κόστος και ταχύτητα.",
+          "keywords": [
+            "token",
+            "tokens",
+            "tokenizer",
+            "tokenization",
+            "κόστος",
+            "όριο",
+            "ελληνικά",
+            "χαρακτήρες",
+            "λέξεις"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -809,11 +830,23 @@
           "title": "Transformer Architecture",
           "importance": "advanced",
           "order": 2,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το transformer είναι η αρχιτεκτονική των LLMs και από αυτήν προκύπτουν τα όρια, το κόστος και η ταχύτητα που επηρεάζουν κάθε απόφασή σου.",
+          "keywords": [
+            "transformer",
+            "αρχιτεκτονική",
+            "layers",
+            "επίπεδα",
+            "attention",
+            "βάρη",
+            "weights",
+            "prefill",
+            "decode",
+            "επόμενο token",
+            "next token"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -821,11 +854,21 @@
           "title": "Self-Attention",
           "importance": "advanced",
           "order": 3,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το self-attention είναι ο μηχανισμός που αποφασίζει πού «κοιτάζει» το μοντέλο, και εξηγεί γιατί τα μακριά prompts κοστίζουν και γιατί οι λεπτομέρειες μπορούν να χαθούν.",
+          "keywords": [
+            "self-attention",
+            "attention",
+            "προσοχή",
+            "softmax",
+            "multi-head",
+            "query key value",
+            "context",
+            "μεγάλο prompt",
+            "κόστος"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -833,11 +876,20 @@
           "title": "Context Windows",
           "importance": "essential",
           "order": 4,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το context window είναι ό,τι βλέπει το μοντέλο σε μία κλήση, και η διαχείρισή του είναι δική σου αρχιτεκτονική απόφαση.",
+          "keywords": [
+            "context window",
+            "παράθυρο",
+            "ιστορικό",
+            "μνήμη",
+            "όριο",
+            "συμπίεση",
+            "περίληψη",
+            "tokens"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -845,11 +897,20 @@
           "title": "Temperature and Top-p",
           "importance": "useful",
           "order": 5,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Η temperature και το top-p ρυθμίζουν πόσο σταθερή ή ποικίλη είναι η απάντηση του μοντέλου, και η σωστή τιμή εξαρτάται από τη δουλειά.",
+          "keywords": [
+            "temperature",
+            "top-p",
+            "θερμοκρασία",
+            "δειγματοληψία",
+            "sampling",
+            "τυχαιότητα",
+            "ποικιλία απαντήσεων",
+            "σταθερότητα"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -857,11 +918,19 @@
           "title": "Prompt Engineering",
           "importance": "essential",
           "order": 6,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Ένα καλό prompt έχει ρόλο, έργο, δεδομένα, μορφή και περιορισμούς, και δοκιμάζεται όπως ο κώδικας.",
+          "keywords": [
+            "prompt",
+            "prompt engineering",
+            "οδηγίες",
+            "δοκιμές",
+            "μορφή απάντησης",
+            "διέξοδος",
+            "golden dataset"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -869,11 +938,20 @@
           "title": "System Prompts",
           "importance": "essential",
           "order": 7,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το system prompt είναι οι μόνιμες οδηγίες της εφαρμογής προς το μοντέλο, αλλά οι σοβαροί περιορισμοί ανήκουν και στον κώδικα.",
+          "keywords": [
+            "system prompt",
+            "ρόλος",
+            "κανόνες",
+            "οδηγίες συστήματος",
+            "system message",
+            "βοηθός",
+            "ασφάλεια",
+            "prompt injection"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -881,11 +959,20 @@
           "title": "Few-shot Prompting",
           "importance": "useful",
           "order": 8,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Δίνεις στο μοντέλο λίγα παραδείγματα μέσα στο prompt ώστε να ακολουθεί σταθερή μορφή, ύφος και κατηγορίες, και ελέγχεις ότι δεν περνούν λάθη ή προσωπικά δεδομένα.",
+          "keywords": [
+            "few-shot",
+            "zero-shot",
+            "παραδείγματα",
+            "prompt",
+            "ταξινόμηση",
+            "edge case",
+            "οριακές περιπτώσεις",
+            "examples"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -893,11 +980,22 @@
           "title": "Structured Outputs",
           "importance": "essential",
           "order": 9,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς ζητάς από ένα LLM απάντηση σε σταθερή μορφή (JSON) που ένα πρόγραμμα διαβάζει, και πώς την ελέγχεις πριν την εμπιστευτείς.",
+          "keywords": [
+            "structured outputs",
+            "δομημένη έξοδος",
+            "JSON",
+            "schema",
+            "validation",
+            "επικύρωση",
+            "εξαγωγή δεδομένων",
+            "extraction",
+            "τιμολόγια",
+            "null"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -905,11 +1003,20 @@
           "title": "Prompt Caching",
           "importance": "useful",
           "order": 10,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το prompt caching ξαναχρησιμοποιεί την επεξεργασία της σταθερής αρχής ενός μακριού prompt, και αξίζει όταν οργανώνεις το prompt με το σταθερό πρώτα και μετράς το πραγματικό όφελος.",
+          "keywords": [
+            "prompt caching",
+            "cache",
+            "πρόθεμα",
+            "prefix",
+            "κόστος",
+            "cache hit",
+            "σειρά prompt",
+            "καθυστέρηση"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -917,11 +1024,20 @@
           "title": "Cache-friendly Prompt Order",
           "importance": "advanced",
           "order": 11,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Βάζοντας πρώτα ό,τι μένει ίδιο και τελευταία ό,τι αλλάζει, ο πάροχος ξαναχρησιμοποιεί το αρχικό κομμάτι του prompt και κόβεις κόστος και χρόνο.",
+          "keywords": [
+            "prompt order",
+            "σειρά prompt",
+            "prefix",
+            "cache",
+            "caching",
+            "σταθερό πρώτα",
+            "system prompt",
+            "κόστος"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -929,11 +1045,22 @@
           "title": "Token Pricing",
           "importance": "essential",
           "order": 12,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς υπολογίζεις το κόστος μιας αίτησης προς ένα LLM από τα tokens, και πώς το μετατρέπεις σε μηνιαίο προϋπολογισμό χωρίς εκπλήξεις.",
+          "keywords": [
+            "token pricing",
+            "τιμολόγηση tokens",
+            "κόστος",
+            "cost per request",
+            "κόστος ανά αίτημα",
+            "προϋπολογισμός",
+            "budget",
+            "input tokens",
+            "output tokens",
+            "εκτίμηση κόστους"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -941,11 +1068,20 @@
           "title": "Token Estimation",
           "importance": "useful",
           "order": 13,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Η εκτίμηση tokens σε βοηθά να προβλέψεις κόστος και αν χωράει το κείμενο, ως τάξη μεγέθους με ρητές παραδοχές που ελέγχεις αργότερα με πραγματικά δεδομένα.",
+          "keywords": [
+            "token",
+            "εκτίμηση tokens",
+            "κόστος",
+            "tokenizer",
+            "προϋπολογισμός",
+            "context window",
+            "input tokens",
+            "output tokens"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -953,11 +1089,20 @@
           "title": "Hallucinations",
           "importance": "essential",
           "order": 14,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Γιατί ένα LLM μπορεί να δώσει πειστικές αλλά επινοημένες απαντήσεις, και πώς τις περιορίζεις και τις ελέγχεις σε εφαρμογές που φτιάχνεις με agent.",
+          "keywords": [
+            "hallucinations",
+            "παραισθήσεις",
+            "επινοημένες απαντήσεις",
+            "grounding",
+            "επαλήθευση",
+            "verification",
+            "ψευδείς πληροφορίες",
+            "πηγές"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -965,11 +1110,20 @@
           "title": "Grounding with IDs",
           "importance": "useful",
           "order": 15,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Δίνεις σε κάθε πηγή ένα ID και ζητάς παραπομπές, ώστε ο κώδικάς σου να ελέγχει ότι η απάντηση του μοντέλου στηρίζεται σε πραγματικά δεδομένα.",
+          "keywords": [
+            "grounding",
+            "IDs",
+            "παραπομπές",
+            "citations",
+            "αναγνωριστικά",
+            "hallucinations",
+            "επαλήθευση πηγών",
+            "structured output"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -977,11 +1131,20 @@
           "title": "Model Selection",
           "importance": "essential",
           "order": 16,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Πώς διαλέγεις μοντέλο LLM για κάθε εργασία με βάση ποιότητα στα δικά σου δεδομένα, κόστος, ταχύτητα και όρους, και πώς μένεις ευέλικτος όταν οι επιλογές αλλάζουν.",
+          "keywords": [
+            "model selection",
+            "επιλογή μοντέλου",
+            "σύγκριση μοντέλων",
+            "routing",
+            "fallback",
+            "σύνολο δοκιμής",
+            "κόστος και ποιότητα",
+            "pinning"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -989,11 +1152,20 @@
           "title": "KV Cache",
           "importance": "advanced",
           "order": 17,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το KV cache είναι η μνήμη εργασίας που επιταχύνει τη γραφή του μοντέλου, και καθορίζει πόσοι χρήστες και πόσο μακριά κείμενα χωράνε σε δική σου υποδομή.",
+          "keywords": [
+            "KV cache",
+            "key value",
+            "μνήμη GPU",
+            "prefill",
+            "decode",
+            "ταυτόχρονοι χρήστες",
+            "χωρητικότητα",
+            "inference"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -1001,11 +1173,20 @@
           "title": "Chain of Thought",
           "importance": "useful",
           "order": 18,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το chain of thought είναι να ζητάς από το LLM να γράψει βήματα πριν απαντήσει, και ως αρχιτέκτονας αποφασίζεις πότε αξίζει το κόστος και τι ελέγχεις με κώδικα.",
+          "keywords": [
+            "chain of thought",
+            "CoT",
+            "αλυσίδα σκέψης",
+            "βήμα-βήμα",
+            "scratchpad",
+            "self-consistency",
+            "σκέψη πριν απάντηση",
+            "reasoning"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -1013,11 +1194,20 @@
           "title": "Reasoning Models",
           "importance": "useful",
           "order": 19,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Τα reasoning models σκέφτονται πριν απαντήσουν: βοηθούν σε δύσκολα πολυβηματικά προβλήματα, αλλά κοστίζουν χρόνο και χρήματα, άρα τα επιλέγεις συνειδητά ανά βήμα.",
+          "keywords": [
+            "reasoning models",
+            "μοντέλα συλλογισμού",
+            "thinking",
+            "σκέψη",
+            "thinking budget",
+            "latency",
+            "timeout",
+            "δρομολόγηση μοντέλων"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -1025,11 +1215,21 @@
           "title": "Multimodal Inputs",
           "importance": "useful",
           "order": 20,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Τα multimodal μοντέλα διαβάζουν και εικόνες ή PDF, αλλά κάνουν λάθη ανάγνωσης και είναι ευάλωτα σε κρυμμένες εντολές, γι' αυτό χρειάζονται επαλήθευση με κώδικα και έλεγχο από άνθρωπο.",
+          "keywords": [
+            "multimodal",
+            "εικόνες",
+            "PDF",
+            "OCR",
+            "τιμολόγια",
+            "ΑΦΜ",
+            "επαλήθευση",
+            "prompt injection",
+            "πολυτροπικά"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -1037,11 +1237,20 @@
           "title": "Open vs Closed Models",
           "importance": "useful",
           "order": 21,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Κλειστό μοντέλο μέσω API ή ανοιχτό που τρέχεις μόνος σου: η επιλογή είναι ισορροπία ανάμεσα σε απλότητα, έλεγχο δεδομένων, κόστος, συντήρηση και άδεια χρήσης.",
+          "keywords": [
+            "open weights",
+            "ανοιχτά μοντέλα",
+            "κλειστά μοντέλα",
+            "άδεια χρήσης",
+            "license",
+            "lock-in",
+            "self-hosting",
+            "ιδιωτικότητα δεδομένων"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -1049,11 +1258,21 @@
           "title": "Free LLM APIs",
           "importance": "useful",
           "order": 22,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Τα δωρεάν LLM APIs ταιριάζουν σε πρωτότυπα, αλλά αλλάζουν όρους και όρια, και ίσως χρησιμοποιούν τα δεδομένα σου, γι' αυτό μαθαίνεις να τα αξιολογείς πριν βασιστείς σε αυτά.",
+          "keywords": [
+            "δωρεάν API",
+            "free tier",
+            "rate limit",
+            "429",
+            "όρια χρήσης",
+            "SLA",
+            "όροι χρήσης",
+            "fallback",
+            "vendor risk"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -1061,11 +1280,20 @@
           "title": "Fine-tuning with LoRA",
           "importance": "advanced",
           "order": 23,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το LoRA σού επιτρέπει να προσαρμόσεις ένα μοντέλο εκπαιδεύοντας ένα μικρό πρόσθετο, και αξίζει μόνο για σταθερή συμπεριφορά που δεν λύνεται με prompt ή αναζήτηση.",
+          "keywords": [
+            "LoRA",
+            "fine-tuning",
+            "adapter",
+            "προσαρμογή μοντέλου",
+            "rank",
+            "overfitting",
+            "σύνολο ελέγχου",
+            "εκπαίδευση"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -1073,11 +1301,20 @@
           "title": "QLoRA",
           "importance": "advanced",
           "order": 24,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Το QLoRA επιτρέπει fine-tuning με λιγότερη μνήμη συνδυάζοντας κβαντοποίηση και LoRA, και απαντά στο «πώς το κάνω με το υλικό που έχω», όχι στο «αν χρειάζεται».",
+          "keywords": [
+            "QLoRA",
+            "fine-tuning",
+            "κβαντοποίηση",
+            "quantization",
+            "LoRA",
+            "μνήμη",
+            "adapter",
+            "περιορισμένο υλικό"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -1085,11 +1322,20 @@
           "title": "Quantization",
           "importance": "advanced",
           "order": 25,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Η κβαντοποίηση μικραίνει ένα μοντέλο γράφοντας τα βάρη του με λιγότερη ακρίβεια, ώστε να χωρά σε φθηνότερη υποδομή, με πιθανό κόστος σε ποιότητα που μετριέται στη δική σου εργασία.",
+          "keywords": [
+            "quantization",
+            "κβαντοποίηση",
+            "bits",
+            "μνήμη",
+            "τοπικό μοντέλο",
+            "local model",
+            "ποιότητα",
+            "συμπίεση μοντέλου"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         },
         {
@@ -1097,11 +1343,21 @@
           "title": "Distillation",
           "importance": "advanced",
           "order": 26,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "ready",
+          "summary": "Η distillation εκπαιδεύει ένα μικρό μοντέλο να μιμείται ένα μεγαλύτερο για μια στενή, επαναλαμβανόμενη εργασία, και αξίζει μόνο όταν ο όγκος δικαιολογεί το κόστος και ο έλεγχος ποιότητας είναι σοβαρός.",
+          "keywords": [
+            "distillation",
+            "απόσταξη",
+            "teacher",
+            "student",
+            "δάσκαλος",
+            "μαθητής",
+            "μικρό μοντέλο",
+            "κόστος",
+            "fallback"
+          ],
           "version": 1,
-          "lastReviewed": null,
+          "lastReviewed": "2026-12-02",
           "updates": []
         }
       ]
