@@ -644,3 +644,5 @@ a.card:hover { border-color: var(--accent); }
 .section-row[aria-expanded="true"] .section-row__chev { transform: rotate(180deg); }
 .section-panel { margin: 8px 0 6px 12px; padding-left: 10px; border-left: 2px solid var(--border); }
 .section-panel[hidden] { display: none; }
+
+.lesson-row__role { display: block; color: var(--muted); font-size: .88rem; font-weight: 400; margin-top: 2px; }

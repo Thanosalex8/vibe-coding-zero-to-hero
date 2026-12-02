@@ -1,9 +1,10 @@
 // views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
-import { h } from '../dom.js?v=381c6931';
-import { isDone, sectionEntries, summary } from '../state.js?v=381c6931';
-import { lessonRow } from './section.js?v=381c6931';
-import { lastOpened } from '../state.js?v=381c6931';
-import { newsTeaser } from './news.js?v=381c6931';
+import { h } from '../dom.js?v=c5e8dabc';
+import { isDone, sectionEntries, summary } from '../state.js?v=c5e8dabc';
+import { inline } from '../render.js?v=c5e8dabc';
+import { lessonRow } from './section.js?v=c5e8dabc';
+import { lastOpened } from '../state.js?v=c5e8dabc';
+import { newsTeaser } from './news.js?v=c5e8dabc';
 
 export const title = 'Αρχική';
 
@@ -53,7 +54,25 @@ function sectionRow(section, n) {
       h('span', { class: 'section-row__bar', 'aria-hidden': 'true' },
         h('span', { class: 'section-row__fill', style: { width: `${sum.total ? Math.round((sum.done / sum.total) * 100) : 0}%` } }))),
     h('span', { class: 'section-row__chev', 'aria-hidden': 'true' }, '▾'));
+  if (section.intro && section.intro.status === 'ready') loadRoles(section, panel);
   return h('li', null, btn, panel);
+}
+
+/** Η γραμμή «τι είναι το καθένα» (sectionMap του εισαγωγικού) κάτω από κάθε μάθημα. */
+async function loadRoles(section, panel) {
+  try {
+    const [sid, slug] = section.intro.id.split('/');
+    const res = await fetch(`content/${encodeURIComponent(sid)}/${encodeURIComponent(slug)}.json`, { cache: 'no-cache' });
+    if (!res.ok) return;
+    const lesson = await res.json();
+    const map = (lesson.levels && lesson.levels[0] && lesson.levels[0].sectionMap) || [];
+    for (const m of map) {
+      if (!m.role) continue;
+      const li = [...panel.querySelectorAll('li')].find((x) => x.dataset.lessonId === m.id);
+      const body = li && li.querySelector('.lesson-row__body');
+      if (body) body.appendChild(h('span', { class: 'lesson-row__role' }, inline(m.role)));
+    }
+  } catch { /* χωρίς τις γραμμές η λίστα δουλεύει κανονικά */ }
 }
 
 // ---------- Επόμενο μάθημα ----------

@@ -2,10 +2,10 @@
 // Ροή: «Έρχεται σύντομα» (status ≠ ready) · φόρτωση content/<section>/<slug>.json · «Τι νέο σε αυτό το μάθημα» ·
 // τρία επίπεδα σε μία σελίδα. Πρόοδος: μόνο ✓ «διαβάστηκε» (όταν φτάσεις στο τέλος του επιπέδου 1).
 // Η διαδρομή ΔΕΝ είναι «live» στον router, ώστε να μη χάνονται απαντήσεις/πεδία.
-import { h, importanceTag, breadcrumb as crumbs } from '../dom.js?v=381c6931';
-import { inline, renderBlocks, renderBlock, safeUrl } from '../render.js?v=381c6931';
-import * as S from '../state.js?v=381c6931';
-import { lessonHref } from './section.js?v=381c6931';
+import { h, importanceTag, breadcrumb as crumbs } from '../dom.js?v=c5e8dabc';
+import { inline, renderBlocks, renderBlock, safeUrl } from '../render.js?v=c5e8dabc';
+import * as S from '../state.js?v=c5e8dabc';
+import { lessonHref } from './section.js?v=c5e8dabc';
 
 const FIXTURE_URL = 'tools/fixtures/sample-lesson.json';
 
@@ -265,20 +265,6 @@ function lessonPage({ section, entry, lesson }) {
       sol);
   }
 
-  function sectionMapEl(map) {
-    const entries = S.sectionEntries(section);
-    const byId = new Map(entries.map((e) => [e.id, e]));
-    return h('ol', { class: 'secmap' }, (map || []).map((m) => {
-      const e = byId.get(m.id);
-      const title = e ? e.title : m.id;
-      return h('li', { class: 'secmap__item' },
-        h('a', { class: 'secmap__link', href: lessonHref(m.id) }, title),
-        e && e.importance ? importanceTag(e.importance) : null,
-        e && e.status !== 'ready' ? h('span', { class: 'soon' }, 'Έρχεται σύντομα') : null,
-        m.role ? h('p', { class: 'secmap__role' }, inline(m.role)) : null);
-    }));
-  }
-
   /** Σημάδι «τέλος επιπέδου»: όταν φτάσεις εκεί, το επίπεδο παίρνει αστεράκι (το 1 δίνει και ✓ «διαβασμένο»). */
   function readMarker(n) {
     const marker = h('div', { class: 'level__end' }, h('span', null, `Τέλος επιπέδου ${n}`));
@@ -297,11 +283,13 @@ function lessonPage({ section, entry, lesson }) {
   function levelEl(lv) {
     const n = lv.level;
     const els = [];
-    if (n === 1 && lv.analogy) els.push(part('Με μια εικόνα', renderBlocks(lv.analogy), 'part--analogy'));
-    if (n === 1 && isIntro && Array.isArray(lv.sectionMap) && lv.sectionMap.length) {
-      els.push(part('Ο χάρτης της ενότητας', sectionMapEl(lv.sectionMap), 'part--map'));
+    const analogyEl = n === 1 && lv.analogy ? part('Με μια εικόνα', renderBlocks(lv.analogy), 'part--analogy') : null;
+    // Στο εισαγωγικό: ξεκινάμε κατευθείαν με «Τι είναι», μετά η εικόνα· ο χάρτης της ενότητας ζει στην αρχική.
+    if (analogyEl && !isIntro) els.push(analogyEl);
+    for (const [k, t] of POINTS) {
+      els.push(part(t, renderBlocks(lv[k]), `part--${k}`));
+      if (k === 'whatIs' && analogyEl && isIntro) els.push(analogyEl);
     }
-    for (const [k, t] of POINTS) els.push(part(t, renderBlocks(lv[k]), `part--${k}`));
     if (n === 3) for (const [k, t] of L3_PARTS) els.push(part(t, renderBlocks(lv[k]), `part--${k}`));
     const exs = Array.isArray(lv.examples) ? lv.examples : [];
     if (exs.length) {
