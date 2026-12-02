@@ -89,7 +89,7 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 │   ├── 00-reading-code/
 │   │   ├── _intro.json
 │   │   └── variables.json ...
-│   └── 01-python/ ... 09-deployment/
+│   └── 01-python/ ... 12-frontend-product/
 ├── updates/
 │   ├── sources.md          # έμπιστες πηγές νέων ανά ενότητα
 │   └── proposals/2027-01.md ...  # μηνιαίες προτάσεις αλλαγών προς έγκριση
@@ -187,7 +187,7 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 ```
 `status`: `empty` (δεν υπάρχει αρχείο ακόμα, η σελίδα δείχνει «Έρχεται σύντομα») | `ready` (το αρχείο υπάρχει και περνάει τον validator).
 `summary` (μία πρόταση) και `keywords` (ελληνικά + αγγλικά) συμπληρώνονται όταν γραφτεί το μάθημα· τα χρησιμοποιεί η αναζήτηση.
-`version`, `lastReviewed` και η σύντομη λίστα `updates` (μόνο έκδοση + σημασία) αντιγράφονται από το αρχείο του μαθήματος, ώστε η αρχική και οι ενημερώσεις να δουλεύουν χωρίς να φορτώνει 272 αρχεία. Ο validator ελέγχει ότι συμφωνούν. Το ίδιο σχήμα (`version`, `lastReviewed`, `updates`) έχει και το `intro`.
+`version`, `lastReviewed` και η σύντομη λίστα `updates` (μόνο έκδοση + σημασία) αντιγράφονται από το αρχείο του μαθήματος, ώστε η αρχική και οι ενημερώσεις να δουλεύουν χωρίς να φορτώνει 508 αρχεία. Ο validator ελέγχει ότι συμφωνούν. Το ίδιο σχήμα (`version`, `lastReviewed`, `updates`) έχει και το `intro`.
 Νέα θέματα προστίθενται στο τέλος ή ανάμεσα (με `order`)· υπάρχοντα IDs δεν αλλάζουν ποτέ.
 
 ### 7.2β `content/updates.json` (ροή «Τι νέο»)
@@ -279,7 +279,7 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 - **Ασφάλεια**: RLS σε κάθε πίνακα. Ο χρήστης προσθέτει ερωτήσεις με το δικό του `user_id`, διαβάζει τις δικές του και τις `answered` όλων· δεν σβήνει ούτε αλλάζει ξένες. Όριο μήκους και ρυθμού ανά χρήστη. Ο renderer κάνει HTML escape σε κάθε κείμενο χρήστη.
 - Τα μαθήματα και ο κατάλογος μένουν σε JSON (κανόνας 6)· στη βάση ζουν μόνο δεδομένα χρηστών.
 
-## 9. Κατάλογος (10 ενότητες)
+## 9. Κατάλογος (13 ενότητες)
 
 Ετικέτες: **Α** = Απαραίτητο (`essential`), **Χ** = Χρήσιμο (`useful`), **Π** = Για προχωρημένους (`advanced`).
 Μορφή γραμμής: `- Ετικέτα | slug | Τίτλος`. Η σειρά είναι η προτεινόμενη σειρά μελέτης.
@@ -322,6 +322,45 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 - Α | debugging-with-the-agent | Debug μαζί με τον agent
 - Π | blocking-calls-in-async | Blocking Calls in Async Code
 - Χ | linux-and-terminal | Linux and the Terminal
+- Α | reviewing-ai-generated-code | Reviewing AI-Generated Code
+- Α | pull-requests | Pull Requests
+- Α | commit-messages | Commit Messages
+- Α | gitignore | .gitignore
+- Α | reading-documentation | Reading Documentation
+- Α | writing-good-bug-reports | Writing Good Bug Reports
+- Χ | reading-stack-traces | Reading Stack Traces
+- Χ | code-review | Code Review
+- Χ | branching-strategies | Branching Strategies
+- Χ | merge-conflicts | Merge Conflicts
+- Χ | git-tags-and-releases | Git Tags and Releases
+- Χ | semantic-versioning | Semantic Versioning
+- Χ | changelogs | Changelogs
+- Χ | pre-commit-hooks | Pre-commit Hooks
+- Χ | code-coverage | Code Coverage
+- Χ | mocking | Mocking
+- Χ | test-fixtures | Test Fixtures
+- Χ | test-types | Unit vs Integration vs End-to-End Tests
+- Χ | regression-testing | Regression Testing
+- Χ | smoke-tests | Smoke Tests
+- Χ | flaky-tests | Flaky Tests
+- Χ | test-driven-development | Test-Driven Development
+- Χ | refactoring | Refactoring
+- Χ | separation-of-concerns | Separation of Concerns
+- Χ | dry-vs-premature-abstraction | DRY vs Premature Abstraction
+- Χ | yagni | YAGNI
+- Χ | technical-debt | Technical Debt
+- Χ | readmes | READMEs
+- Χ | architecture-decision-records | Architecture Decision Records
+- Χ | code-comments | Code Comments
+- Χ | package-managers | Package Managers
+- Χ | concurrency | Concurrency
+- Χ | unix-timestamps | Unix Timestamps
+- Χ | iso-8601-dates | ISO 8601 Dates
+- Χ | floating-point-errors | Floating Point Errors
+- Π | rebasing | Rebasing
+- Π | event-loop | Event Loop
+- Π | memory-leaks | Memory Leaks
+- Π | profiling | Profiling
 
 ### 02-llms — LLMs
 Εισαγωγικό: «Τι είναι ένα LLM και τι όχι»
@@ -405,6 +444,17 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 - Π | speculative-decoding | Speculative Decoding
 - Χ | gpu-vs-api-cost | GPU vs API Cost
 - Χ | batch-inference | Batch Inference
+- Χ | event-driven-architecture | Event-Driven Architecture
+- Χ | pub-sub | Pub/Sub
+- Χ | microservices-vs-monoliths | Microservices vs Monoliths
+- Χ | throttling | Throttling
+- Χ | debouncing | Debouncing
+- Χ | batch-processing | Batch Processing
+- Π | dead-letter-queues | Dead Letter Queues
+- Π | at-least-once-delivery | At-Least-Once Delivery
+- Π | distributed-locks | Distributed Locks
+- Π | service-discovery | Service Discovery
+- Π | backpressure | Backpressure
 
 ### 05-agents — Agents
 Εισαγωγικό: «Τι είναι ένας AI agent»
@@ -483,6 +533,58 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 - Π | websockets | WebSockets
 - Π | message-queues | Message Queues
 - Α | row-level-security | Row Level Security
+- Α | request-response-lifecycle | Request / Response Lifecycle
+- Α | http-methods | HTTP Methods
+- Α | http-headers | HTTP Headers
+- Α | authentication | Authentication
+- Α | authorization | Authorization
+- Α | session-management | Session Management
+- Α | api-keys | API Keys
+- Α | file-upload-security | File Upload Security
+- Α | primary-keys | Primary Keys
+- Α | foreign-keys | Foreign Keys
+- Α | database-constraints | Database Constraints
+- Α | joins | Joins
+- Α | schema-design | Schema Design
+- Α | race-conditions | Race Conditions
+- Α | n-plus-one-queries | N+1 Queries
+- Χ | two-factor-authentication | Two-Factor Authentication
+- Χ | uuids-vs-auto-increment-ids | UUIDs vs Auto-Increment IDs
+- Χ | unique-constraints | Unique Constraints
+- Χ | database-normalization | Database Normalization
+- Χ | denormalization | Denormalization
+- Χ | soft-deletes | Soft Deletes
+- Χ | query-plans-explain | Query Plans (EXPLAIN)
+- Χ | connection-pooling | Connection Pooling
+- Χ | database-locks | Database Locks
+- Χ | isolation-levels | Isolation Levels
+- Χ | eventual-consistency | Eventual Consistency
+- Χ | full-text-search | Full-Text Search
+- Χ | cursor-based-pagination | Cursor-Based Pagination
+- Χ | zero-downtime-migrations | Zero-Downtime Migrations
+- Χ | data-migration-scripts | Data Migration Scripts
+- Χ | seed-data | Seed Data
+- Χ | raw-sql | Raw SQL
+- Χ | data-retention-policies | Data Retention Policies
+- Χ | key-value-stores | Key-Value Stores
+- Χ | object-storage | Object Storage
+- Χ | presigned-urls | Presigned URLs
+- Χ | compression | Compression (Gzip / Brotli)
+- Χ | http-caching-headers | HTTP Caching Headers
+- Χ | ttls | TTLs
+- Χ | cache-invalidation | Cache Invalidation
+- Χ | openapi | OpenAPI
+- Χ | json-schema | JSON Schema
+- Χ | api-documentation | API Documentation
+- Χ | api-versioning | API Versioning
+- Χ | breaking-changes | Breaking Changes
+- Χ | backward-compatibility | Backward Compatibility
+- Χ | deprecation | Deprecation
+- Χ | graphql | GraphQL
+- Χ | sdks | SDKs
+- Χ | cron-jobs | Cron Jobs
+- Χ | streaming-large-files | Streaming Large Files
+- Π | deadlocks | Deadlocks
 
 ### 07-evals — Evals
 Εισαγωγικό: «Τι είναι τα evals και γιατί δεν αρκεί το "μου φαίνεται καλό"»
@@ -577,22 +679,165 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 - Π | container-image-scanning | Container Image Scanning
 - Χ | dependency-scanning | Dependency Scanning
 
+### 10-web-security — Web Security
+Εισαγωγικό: «Γιατί η κλασική ασφάλεια web μετράει και όταν γράφει ο agent»
+- Α | sql-injection | SQL Injection
+- Α | xss | XSS (Cross-Site Scripting)
+- Α | csrf | CSRF
+- Α | cors | CORS
+- Α | idor | IDOR (Insecure Direct Object References)
+- Α | command-injection | Command Injection
+- Α | mass-assignment | Mass Assignment
+- Α | password-hashing | Password Hashing
+- Α | https-tls | HTTPS / TLS
+- Α | cookie-flags | Cookie Flags (HttpOnly, Secure, SameSite)
+- Α | password-reset-flows | Password Reset Flows
+- Α | brute-force-protection | Brute Force Protection
+- Α | supply-chain-attacks | Supply Chain Attacks
+- Α | hallucinated-dependencies | Hallucinated Dependencies
+- Α | owasp-top-10 | OWASP Top 10
+- Χ | content-security-policy | Content Security Policy
+- Χ | security-headers | Security Headers
+- Χ | clickjacking | Clickjacking
+- Χ | ssrf | SSRF (Server-Side Request Forgery)
+- Χ | open-redirects | Open Redirects
+- Χ | path-traversal | Path Traversal
+- Χ | account-lockout | Account Lockout
+- Χ | email-verification | Email Verification
+- Χ | magic-links | Magic Links
+- Χ | passkeys | Passkeys
+- Χ | single-sign-on | Single Sign-On (SSO)
+- Χ | role-based-access-control | Role-Based Access Control
+- Χ | token-expiration-and-refresh | Token Expiration and Refresh
+- Χ | encryption-at-rest | Encryption at Rest
+- Χ | encryption-in-transit | Encryption in Transit
+- Χ | hashing-vs-encryption | Hashing vs Encryption
+- Χ | salting | Salting
+- Χ | bot-protection | Bot Protection
+- Χ | captcha | CAPTCHA
+- Χ | ddos-protection | DDoS Protection
+- Χ | waf | WAF (Web Application Firewall)
+- Χ | firewalls | Firewalls
+- Χ | ssh-keys | SSH Keys
+- Χ | lockfiles | Lockfiles
+- Χ | dependency-pinning | Dependency Pinning
+- Χ | license-compliance | License Compliance
+- Π | vpcs | VPCs
+- Π | penetration-testing | Penetration Testing
+- Π | security-scanning-sast-dast | Security Scanning (SAST / DAST)
+
+### 11-reliability-ops — Αξιοπιστία και λειτουργία
+Εισαγωγικό: «Γιατί η εφαρμογή σου πρέπει να αντέχει και όταν κάτι χαλάσει»
+- Α | backups | Backups
+- Α | testing-backup-restores | Testing Backup Restores
+- Α | staging-environments | Staging Environments
+- Α | structured-logging | Structured Logging
+- Α | uptime-monitoring | Uptime Monitoring
+- Α | dns | DNS
+- Α | domain-names | Domain Names
+- Α | ssl-certificate-renewal | SSL Certificate Renewal
+- Α | cost-monitoring | Cost Monitoring
+- Χ | log-levels | Log Levels
+- Χ | log-retention | Log Retention
+- Χ | pii-in-logs | PII in Logs
+- Χ | correlation-ids | Correlation IDs
+- Χ | metrics | Metrics
+- Χ | observability | Observability
+- Χ | service-level-objectives | Service Level Objectives (SLOs)
+- Χ | slas | SLAs
+- Χ | incident-response | Incident Response
+- Χ | postmortems | Postmortems
+- Χ | runbooks | Runbooks
+- Χ | status-pages | Status Pages
+- Χ | disaster-recovery | Disaster Recovery
+- Χ | point-in-time-recovery | Point-in-Time Recovery
+- Χ | graceful-shutdown | Graceful Shutdown
+- Χ | graceful-degradation | Graceful Degradation
+- Χ | horizontal-vs-vertical-scaling | Horizontal vs Vertical Scaling
+- Χ | stateless-services | Stateless Services
+- Χ | reverse-proxies | Reverse Proxies
+- Χ | api-gateways | API Gateways
+- Χ | load-testing | Load Testing
+- Χ | environment-parity | Environment Parity
+- Χ | configuration-management | Configuration Management
+- Χ | containers-vs-vms | Containers vs VMs
+- Χ | cloud-regions-and-availability-zones | Cloud Regions and Availability Zones
+- Χ | vendor-lock-in | Vendor Lock-In
+- Χ | cold-starts | Cold Starts
+- Π | distributed-tracing | Distributed Tracing
+- Π | on-call | On-Call
+- Π | read-replicas | Read Replicas
+- Π | edge-computing | Edge Computing
+
+### 12-frontend-product — Frontend και προϊόν
+Εισαγωγικό: «Όσα βλέπει και πληρώνει ο χρήστης: το προϊόν γύρω από τον κώδικα»
+- Α | mobile-responsiveness | Mobile Responsiveness
+- Α | loading-states | Loading States
+- Α | payment-processing | Payment Processing
+- Α | payment-webhooks | Payment Webhooks
+- Α | money-handling | Money Handling (Never Use Floats)
+- Α | sales-tax-and-vat | Sales Tax / VAT
+- Α | transactional-email | Transactional Email
+- Α | email-deliverability | Email Deliverability (SPF, DKIM, DMARC)
+- Α | cookie-consent | Cookie Consent
+- Α | terms-of-service-and-privacy-policy | Terms of Service and Privacy Policy
+- Α | data-export-and-deletion-requests | Data Export and Deletion Requests
+- Α | time-zones | Time Zones
+- Χ | accessibility | Accessibility
+- Χ | empty-states | Empty States
+- Χ | form-validation-ux | Form Validation UX
+- Χ | optimistic-ui-updates | Optimistic UI Updates
+- Χ | client-side-state-management | Client-Side State Management
+- Χ | server-side-rendering | Server-Side Rendering
+- Χ | static-site-generation | Static Site Generation
+- Χ | lazy-loading | Lazy Loading
+- Χ | code-splitting | Code Splitting
+- Χ | bundle-size | Bundle Size
+- Χ | core-web-vitals | Core Web Vitals
+- Χ | seo | SEO
+- Χ | meta-tags-and-open-graph | Meta Tags and Open Graph
+- Χ | browser-devtools | Browser DevTools
+- Χ | cross-browser-compatibility | Cross-Browser Compatibility
+- Χ | image-optimization | Image Optimization
+- Χ | performance-budgets | Performance Budgets
+- Χ | subscriptions-and-billing | Subscriptions and Billing
+- Χ | refunds-and-chargebacks | Refunds and Chargebacks
+- Χ | pci-compliance | PCI Compliance
+- Χ | sms-delivery | SMS Delivery
+- Χ | push-notifications | Push Notifications
+- Χ | analytics | Analytics
+- Χ | event-tracking | Event Tracking
+- Χ | product-metrics | Product Metrics
+- Χ | ab-testing | A/B Testing
+- Χ | admin-panels | Admin Panels
+- Χ | spam-and-abuse-prevention | Spam and Abuse Prevention
+- Χ | internationalization | Internationalization (i18n)
+- Χ | localization | Localization (l10n)
+- Χ | character-encoding | Character Encoding
+- Π | video-streaming | Video Streaming
+- Π | offline-support | Offline Support
+- Π | deep-linking | Deep Linking
+- Π | mobile-app-versioning | Mobile App Versioning and Forced Updates
+
 ### 9.1 Σύνολα (μετρημένα με script από τις παραπάνω γραμμές)
 | Ενότητα | Α | Χ | Π | Θέματα | + Εισαγωγικό = Μαθήματα |
 |---|---|---|---|---|---|
 | 00-reading-code | 12 | 1 | 0 | 13 | 14 |
-| 01-python | 9 | 8 | 2 | 19 | 20 |
+| 01-python | 15 | 37 | 6 | 58 | 59 |
 | 02-llms | 8 | 10 | 8 | 26 | 27 |
 | 03-rag | 7 | 8 | 6 | 21 | 22 |
-| 04-system-design | 7 | 11 | 9 | 27 | 28 |
+| 04-system-design | 7 | 17 | 14 | 38 | 39 |
 | 05-agents | 12 | 18 | 13 | 43 | 44 |
-| 06-backend | 10 | 17 | 2 | 29 | 30 |
+| 06-backend | 25 | 53 | 3 | 81 | 82 |
 | 07-evals | 6 | 16 | 11 | 33 | 34 |
 | 08-security | 11 | 10 | 3 | 24 | 25 |
 | 09-deployment | 4 | 11 | 12 | 27 | 28 |
-| **Σύνολο** | **86** | **110** | **66** | **262** | **272** |
+| 10-web-security | 15 | 26 | 3 | 44 | 45 |
+| 11-reliability-ops | 9 | 27 | 4 | 40 | 41 |
+| 12-frontend-product | 12 | 31 | 4 | 47 | 48 |
+| **Σύνολο** | **143** | **265** | **87** | **495** | **508** |
 
-Έλεγχος: 86+110+66 = 262 θέματα· 262 + 10 εισαγωγικά = 272 μαθήματα.
+Έλεγχος: 143+265+87 = 495 θέματα· 495 + 13 εισαγωγικά = 508 μαθήματα.
 
 ## 10. Κύκλος ενημέρωσης περιεχομένου (μένει επίκαιρο)
 
