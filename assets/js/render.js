@@ -1,6 +1,6 @@
 // render.js — blocks περιεχομένου (CLAUDE.md §7.4) → DOM, ΧΩΡΙΣ innerHTML.
 // Όλο το κείμενο μπαίνει ως text nodes. Μορφοποίηση μόνο `**έντονα**` και `` `κώδικας` ``.
-import { h } from './dom.js?v=563f27cf';
+import { h } from './dom.js?v=c2d52aa5';
 
 /**
  * Inline μορφοποίηση: `κώδικας` και **έντονα** → DocumentFragment (text nodes, <code>, <strong>).
@@ -112,6 +112,20 @@ const RENDERERS = {
   redflag: (b) => h('aside', { class: 'blk-redflag' },
     h('span', { class: 'blk-label' }, h('span', { 'aria-hidden': 'true' }, '🚩 '), 'Καμπανάκι'),
     h('p', null, inline(b.text))),
+
+  flow: (b) => h('figure', { class: 'blk-flow' },
+    h('ol', { class: 'blk-flow__steps' }, (b.steps || []).map((st) => h('li', { class: 'blk-flow__step' },
+      h('span', { class: 'blk-flow__icon', 'aria-hidden': 'true' }, st.icon || '•'),
+      h('span', { class: 'blk-flow__label' }, inline(st.label)),
+      st.note ? h('span', { class: 'blk-flow__note' }, inline(st.note)) : null))),
+    b.caption ? h('figcaption', { class: 'blk-flow__caption' }, inline(b.caption)) : null),
+
+  chat: (b) => h('div', { class: 'blk-chat' }, (b.lines || []).map((ln, i) => h('div',
+    { class: 'blk-chat__row' + (ln.side === 'right' || (!ln.side && i % 2) ? ' blk-chat__row--right' : '') },
+    h('span', { class: 'blk-chat__who', 'aria-hidden': 'true' }, ln.who || '🙂'),
+    h('div', { class: 'blk-chat__bubble' },
+      ln.name ? h('span', { class: 'blk-chat__name' }, ln.name) : null,
+      h('span', null, inline(ln.say)))))),
 
   prompt: renderPrompt,
   tradeoff: renderTradeoff,
@@ -242,7 +256,7 @@ function runPanel(code) {
     status.replaceChildren(h('span', { class: 'spinner', 'aria-hidden': 'true' }), ' Ξεκινάει…');
     let r;
     try {
-      const { runPython } = await import('./pyrunner.js?v=563f27cf');
+      const { runPython } = await import('./pyrunner.js?v=c2d52aa5');
       r = await runPython(code, {
         onStatus: (msg) => {
           if (!msg) { status.replaceChildren(); return; }

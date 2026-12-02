@@ -375,6 +375,35 @@ a.card:hover { border-color: var(--accent); }
 .blk-tip { background: var(--tip-bg); border-color: var(--tip-border); }
 .blk-redflag { background: var(--flag-bg); border-color: var(--flag-border); }
 .blk-tip p, .blk-redflag p { margin: 0; }
+.blk-flow { margin: 0 0 1.1em; padding: 12px; background: var(--surface-2); border-radius: var(--radius-sm); }
+.blk-flow__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
+.blk-flow__step {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; box-shadow: var(--shadow);
+}
+.blk-flow__step + .blk-flow__step::before {
+  content: "↓"; position: absolute; top: -21px; left: 50%; transform: translateX(-50%);
+  color: var(--accent); font-weight: 700; font-size: 1.1rem; line-height: 1;
+}
+.blk-flow__icon { font-size: 1.9rem; line-height: 1.2; }
+.blk-flow__label { font-weight: 700; font-size: .95rem; }
+.blk-flow__note { font-size: .82rem; color: var(--muted); }
+.blk-flow__caption { margin-top: 10px; font-size: .85rem; color: var(--muted); text-align: center; }
+@media (min-width: 640px) {
+  .blk-flow__steps { flex-direction: row; gap: 26px; }
+  .blk-flow__step { flex: 1 1 0; min-width: 0; }
+  .blk-flow__step + .blk-flow__step::before { content: "→"; top: 50%; left: -21px; transform: translate(-50%, -50%); }
+}
+.blk-chat { margin: 0 0 1.1em; display: flex; flex-direction: column; gap: 10px; }
+.blk-chat__row { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
+.blk-chat__row--right { align-self: flex-end; flex-direction: row-reverse; }
+.blk-chat__who { font-size: 2rem; line-height: 1; flex: none; }
+.blk-chat__bubble {
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 16px 16px 16px 4px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.blk-chat__row--right .blk-chat__bubble { border-radius: 16px 16px 4px 16px; background: var(--tip-bg); border-color: var(--tip-border); }
+.blk-chat__name { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
 .blk-prompt {
   margin: 0 0 1em; border: 1px solid var(--prompt-border); background: var(--prompt-bg);
   border-radius: var(--radius-sm); overflow: hidden;

@@ -39,6 +39,8 @@ BLOCKS = {
     "list": (("items",), ("ordered",)),
     "term": (("term", "text"), ()),
     "tip": (("text",), ()),
+    "flow": (("steps",), ("caption",)),
+    "chat": (("lines",), ()),
     "prompt": (("text",), ("label",)),
     "redflag": (("text",), ()),
     "tradeoff": (("pros", "cons"), ("title",)),
@@ -169,6 +171,14 @@ def check_block(b, ctx, lesson_version):
             R.err(ctx, "το list χρειάζεται μη κενό items[] με κείμενα")
         if "ordered" in b and not isinstance(b["ordered"], bool):
             R.err(ctx, "το ordered πρέπει να είναι true/false")
+    elif t == "flow":
+        st = b.get("steps")
+        if not isinstance(st, list) or len(st) < 2 or not all(isinstance(x, dict) and is_str(x.get("label")) and is_str(x.get("icon")) for x in st):
+            R.err(ctx, "το flow χρειάζεται steps[] (≥2) με icon και label")
+    elif t == "chat":
+        ln = b.get("lines")
+        if not isinstance(ln, list) or not ln or not all(isinstance(x, dict) and is_str(x.get("say")) and is_str(x.get("who")) for x in ln):
+            R.err(ctx, "το chat χρειάζεται lines[] με who (emoji) και say")
     elif t == "tradeoff":
         for k in ("pros", "cons"):
             v = b.get(k)
