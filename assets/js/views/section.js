@@ -1,6 +1,6 @@
 // views/section.js — σελίδα ενότητας: μία αριθμημένη λίστα μαθημάτων (το εισαγωγικό είναι το 1).
-import { h, IMPORTANCE_LABELS } from '../dom.js?v=dbb9eea3';
-import { isDone, levelsDone } from '../state.js?v=dbb9eea3';
+import { h, IMPORTANCE_LABELS } from '../dom.js?v=c20c7d17';
+import { isDone, levelsDone } from '../state.js?v=c20c7d17';
 
 /** Μετατρέπει lesson id "03-rag/chunking-strategies" σε hash route. */
 export function lessonHref(lessonId) {
@@ -40,8 +40,9 @@ export function lessonRow(entry, n, isIntro, importance, isCurrent) {
       h('span', { class: 'lesson-row__body' },
         h('span', { class: 'lesson-row__head' },
           h('span', { class: 'lesson-row__title' }, entry.title),
-          stars(entry.id),
-          h('span', { class: 'lesson-row__kind' }, isIntro ? 'Εισαγωγικό' : (IMPORTANCE_LABELS[entry.importance] || ''))),
+          h('span', { class: 'lesson-row__tags' },
+            stars(entry.id),
+            h('span', { class: 'lesson-row__kind' }, isIntro ? 'Εισαγωγικό' : (IMPORTANCE_LABELS[entry.importance] || '')))),
         h('span', { class: entry.status === 'ready' ? 'lesson-row__desc' : 'lesson-row__desc soon' },
           entry.status === 'ready' ? (entry.summary || '') : 'Έρχεται σύντομα'),
       ),
@@ -50,10 +51,12 @@ export function lessonRow(entry, n, isIntro, importance, isCurrent) {
 
 const STAR_NAMES = { 1: 'Από το μηδέν', 2: 'Κανονικό', 3: 'Αναλυτικό' };
 
-/** Ένα αστεράκι για κάθε επίπεδο που έχεις ολοκληρώσει. Κανένα κενό αστεράκι. */
+/** Πάντα 3 αστεράκια, ένα ανά επίπεδο: χρυσό αν ολοκληρώθηκε, αλλιώς μόνο το περίγραμμα. */
 function stars(id) {
   const lv = levelsDone(id);
-  if (!lv.length) return null;
-  return h('span', { class: 'lesson-row__stars', 'aria-label': `Ολοκληρωμένα επίπεδα: ${lv.map((n) => STAR_NAMES[n]).join(', ')}` },
-    lv.map((n) => h('span', { class: 'star', title: STAR_NAMES[n], 'aria-hidden': 'true' }, '★')));
+  const label = lv.length ? `Ολοκληρωμένα επίπεδα: ${lv.map((n) => STAR_NAMES[n]).join(', ')}` : 'Κανένα επίπεδο ολοκληρωμένο ακόμα';
+  return h('span', { class: 'lesson-row__stars', 'aria-label': label },
+    [1, 2, 3].map((n) => lv.includes(n)
+      ? h('span', { class: 'star star--on', title: STAR_NAMES[n], 'aria-hidden': 'true' }, '★')
+      : h('span', { class: 'star star--off', title: STAR_NAMES[n], 'aria-hidden': 'true' }, '☆')));
 }

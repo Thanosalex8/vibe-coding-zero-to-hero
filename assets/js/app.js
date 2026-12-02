@@ -1,12 +1,12 @@
 // app.js — εκκίνηση της εφαρμογής, φόρτωση catalog, hash router, θέμα, κουμπί «πίσω».
 // Διαδρομές (CLAUDE.md §4): #/  ·  #/s/<sectionId>  ·  #/l/<sectionId>/<slug>  ·  #/search?q=…  ·  #/news
-import { h } from './dom.js?v=dbb9eea3';
-import { subscribe } from './state.js?v=dbb9eea3';
-import * as homeView from './views/home.js?v=dbb9eea3';
-import * as sectionView from './views/section.js?v=dbb9eea3';
-import * as lessonView from './views/lesson.js?v=dbb9eea3';
-import * as searchView from './views/search.js?v=dbb9eea3';
-import { renderNews } from './views/news.js?v=dbb9eea3';
+import { h } from './dom.js?v=c20c7d17';
+import { subscribe } from './state.js?v=c20c7d17';
+import * as homeView from './views/home.js?v=c20c7d17';
+import * as sectionView from './views/section.js?v=c20c7d17';
+import * as lessonView from './views/lesson.js?v=c20c7d17';
+import * as searchView from './views/search.js?v=c20c7d17';
+import { renderNews } from './views/news.js?v=c20c7d17';
 
 const CATALOG_URL = 'content/catalog.json'; // σχετικό path (το site ζει σε υποφάκελο στο Pages)
 const THEME_KEY = 'vczh.theme';

@@ -694,3 +694,18 @@ a.card:hover { border-color: var(--accent); }
 .lesson-row__kind { line-height: 1.35; padding-top: .1em; }
 /* Σε πλατιά οθόνη ο τίτλος χωράει σε 1–2 γραμμές */
 @media (min-width: 640px) { .lesson-row__head .lesson-row__title { -webkit-line-clamp: 2; line-clamp: 2; min-height: 2.7em; } }
+
+/* Αστέρια + σημασία: ομάδα στοιχισμένη αριστερά· τα αστέρια (χρυσά αν ολοκληρώθηκε το επίπεδο, αλλιώς περίγραμμα) πριν από την ετικέτα */
+:root { --star-gold: #d99a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --star-gold: #f5c542; } }
+:root[data-theme="dark"] { --star-gold: #f5c542; }
+.lesson-row__tags { flex: none; display: inline-flex; align-items: center; gap: 8px; }
+.lesson-row__tags .lesson-row__kind { margin-left: 0; min-width: 7.4rem; text-align: left; padding-top: 0; }
+.lesson-row__stars { display: inline-flex; gap: 1px; margin-left: 0; font-size: .95rem; line-height: 1; }
+.star--on { color: var(--star-gold); }
+.star--off { color: var(--muted); }
+/* Στενή οθόνη: η ομάδα πάει πάνω από τον τίτλο, αριστερά, ώστε ο τίτλος να έχει όλο το πλάτος */
+@media (max-width: 639.98px) {
+  .lesson-row__head { flex-direction: column-reverse; align-items: flex-start; gap: 4px; }
+  .lesson-row__head .lesson-row__title { -webkit-line-clamp: 2; line-clamp: 2; min-height: 2.7em; }
+}
