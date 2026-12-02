@@ -27,9 +27,47 @@
 - [x] **2.3** Έλεγχος (validator, όλα τα runnable παραδείγματα τρέχουν στο Pyodide, ανάγνωση 2 μαθημάτων στο κινητό viewport), catalog → `ready`, commit, push
 - [x] **2.4** ⏸ ΣΤΑΣΗ: ερώτηση στον χρήστη αν του αρέσουν το ύφος και η δομή. Οι διορθώσεις του γράφονται στο CLAUDE.md ως οδηγίες ύφους πριν συνεχίσει οτιδήποτε.
 
-## Φάση 3 — Περιεχόμενο ενοτήτων 01–09
-Μία ενότητα τη φορά, πρώτα το εισαγωγικό και τα Απαραίτητα. Ένας subagent ανά γραμμή (≤ 8 μαθήματα). Μετά από κάθε ενότητα: σύντομο μήνυμα προόδου.
+## Φάση 3 — Περιεχόμενο: ανά επίπεδο, με σειρά σημασίας (αναδιάρθρωση 2026-12-02)
+Αντί για ενότητα-ενότητα με όλα τα επίπεδα, γράφουμε σε **τρία περάσματα** (CLAUDE.md §6.7): πρώτα το επίπεδο 1 όλων (Απαραίτητα → Χρήσιμα → Για προχωρημένους), μετά το επίπεδο 2 με την ίδια σειρά, μετά το επίπεδο 3.
+Πηγή αλήθειας για την πρόοδο είναι το `content/catalog.json`, όχι κουτάκια ανά μάθημα: `python3 tools/next_batch.py --status` δείχνει πόσα μένουν, και `--level N --importance …` δίνει το επόμενο πακέτο. Οδηγίες εκτέλεσης και πρότυπο brief για subagent: **`HANDOFF-content.md`**.
+Ένα πακέτο = μία ενότητα, ≤ 8 μαθήματα στο επίπεδο 1 και ≤ 6 στα επίπεδα 2–3, ένας subagent. Έχουν ήδη γραφτεί και τα 3 επίπεδα στα 61 μαθήματα των 00, 01 (αρχικά) και 02· τα υπόλοιπα **447** είναι ακόμα κενά.
 
+| Πέρασμα | Απαραίτητα | Χρήσιμα | Για προχωρημένους |
+|---|---|---|---|
+| Επίπεδο 1 (πακέτα των 8) | 124 μαθήματα, ~16 πακέτα | 246, ~31 πακέτα | 77, ~10 πακέτα |
+| Επίπεδο 2 (πακέτα των 6) | 124, ~21 πακέτα | 246, ~41 πακέτα | 77, ~13 πακέτα |
+| Επίπεδο 3 (πακέτα των 6) | 124, ~21 πακέτα | 246, ~41 πακέτα | 77, ~13 πακέτα |
+
+### 3.0 Προετοιμασία (πρώτα αυτά, πριν γραφτεί οποιοδήποτε νέο μάθημα)
+- [x] **3.0.1** Κατάλογος CLAUDE.md §9: 13 ενότητες, 495 θέματα, 508 μαθήματα (+233 θέματα από τη λίστα reel), `catalog.json`, `docs/katalogos-mathimaton.xlsx` (αντιστοίχιση «περιγραφή real»)
+- [x] **3.0.2** Απόφαση σταδιακής συγγραφής: CLAUDE.md §6.7, `tools/next_batch.py`, αυτή η φάση, `HANDOFF-content.md`
+- [ ] **3.0.3** Υποστήριξη `partial` στον κώδικα: (α) `tools/validate_content.py`: STATUS = empty/partial/ready, `levels` 1..3 με `levelsReady` = πλήθος, partial ⇒ `levelsReady` ∈ {1,2}, ready ⇒ 3· έλεγχοι ανά επίπεδο μόνο για όσα υπάρχουν (σήμερα απαιτεί ακριβώς 3, γρ. ~552, και status ready/empty, γρ. ~573 και ~808–823)· (β) `tools/build_catalog_from_claude_md.py`: να κρατά το `levelsReady` (τα άγνωστα πεδία ήδη κρατιούνται)· (γ) `assets/js/views/lesson.js`: έλεγχος ότι το `maxAvail` και το «Πάμε πιο βαθιά» δουλεύουν με 1–2 επίπεδα, μήνυμα «Το επόμενο επίπεδο έρχεται σύντομα», `status: partial` ανοίγει κανονικά (γρ. ~43–45)· (δ) νέο `tools/sync_catalog.py` που ενημερώνει από τα αρχεία μαθημάτων το catalog (`status`, `levelsReady`, `summary`, `keywords`, `lastReviewed`, `version`)· (ε) δοκιμές (`node --test`, fixture partial, bad-fixture)· `stamp_assets`, commit, push
+- [ ] **3.0.4** Πιλότος: `10-web-security/_intro` και `10-web-security/sql-injection`, **μόνο επίπεδο 1**· έλεγχος σε 360px και στο κινητό· ⏸ ΣΤΑΣΗ: ο χρήστης εγκρίνει ύφος και μήκος πριν ξεκινήσει η μαζική γραφή
+
+### 3.1 Επίπεδο 1 — Από το μηδέν
+Ανά πακέτο: `next_batch.py` → subagent γράφει → validator, `expand_acronyms`, `translate_terms` → (ευμετάβλητο υλικό: agent επαλήθευσης, κανόνας 12) → `sync_catalog` → commit+push. Αναλυτικά στο `HANDOFF-content.md`.
+- [ ] **3.1.1** Απαραίτητα, επίπεδο 1 (124 μαθήματα). Σειρά ενοτήτων: 10, 12, 06, 01, 08, 05, 03, 04, 07, 09, 11 (αλλάζει με `--sections`). ⏸ ΣΤΑΣΗ στο τέλος: ο χρήστης διαβάζει από το κινητό και δίνει feedback πριν τα Χρήσιμα
+- [ ] **3.1.2** Χρήσιμα, επίπεδο 1 (246 μαθήματα). Σύντομο μήνυμα προόδου μετά από κάθε ενότητα
+- [ ] **3.1.3** Για προχωρημένους, επίπεδο 1 (77 μαθήματα). ⏸ ΣΤΑΣΗ στο τέλος: όλο το «από το μηδέν» είναι έτοιμο, ο χρήστης αποφασίζει αν αλλάζει κάτι πριν το επίπεδο 2
+
+### 3.2 Επίπεδο 2 — Κανονικό
+Κάθε μάθημα πρέπει να έχει ήδη επίπεδο 1· το επίπεδο 2 συνεχίζει, δεν επαναλαμβάνει (§6.3).
+- [ ] **3.2.1** Απαραίτητα, επίπεδο 2 (124 μαθήματα)
+- [ ] **3.2.2** Χρήσιμα, επίπεδο 2 (246 μαθήματα)
+- [ ] **3.2.3** Για προχωρημένους, επίπεδο 2 (77 μαθήματα). ⏸ ΣΤΑΣΗ
+
+### 3.3 Επίπεδο 3 — Αναλυτικό
+Περιλαμβάνει `pitfalls`, `agentMistakes`, `bestPractices`, ≥ 2 δύσκολες ασκήσεις και 1 `mission` ανά μάθημα (§6.3).
+- [ ] **3.3.1** Απαραίτητα, επίπεδο 3 (124 μαθήματα)
+- [ ] **3.3.2** Χρήσιμα, επίπεδο 3 (246 μαθήματα)
+- [ ] **3.3.3** Για προχωρημένους, επίπεδο 3 (77 μαθήματα). Στο τέλος: όλα τα 508 μαθήματα `ready`, ενημέρωση `_intro` των 01, 04, 06 (νέο `sectionMap` για τα θέματα που προστέθηκαν, μέσω κύκλου §10)
+
+### Σημειώσεις εκτέλεσης
+- **Ένας orchestrator για το περιεχόμενο τη φορά.** Το `content/catalog.json` το αγγίζουν όλα τα πακέτα· δύο threads που γράφουν μαζί θα έχουν conflicts.
+- Η **Φάση 4 (Supabase)** αγγίζει `assets/` και τη βάση, όχι το `content/`· μπορεί να τρέξει σε άλλο thread αφού τελειώσει το 3.0.3 (που αγγίζει renderer και validator).
+- Αν μετά από κάποιο πέρασμα ο χρήστης θέλει να αλλάξει την αναλογία (π.χ. να βαθύνουν πρώτα μόνο τα Απαραίτητα, δηλαδή 3.1.1 → 3.2.1 → 3.3.1), οι υποφάσεις είναι ανεξάρτητες και η σειρά αλλάζει χωρίς άλλη αλλαγή.
+
+### Ολοκληρωμένα της παλιάς δομής (ανά ενότητα, με τα 3 επίπεδα μαζί)
 ### Ενότητα 01-python — Python
 - [x] **3.01.1** Απαραίτητα (5): `_intro`, `error-handling`, `logging`, `unit-testing-pytest`, `git-and-github`
 - [x] **3.01.2** Απαραίτητα (5): `ai-coding-assistants`, `writing-a-good-brief`, `claude-md-and-context`, `breaking-work-into-steps`, `debugging-with-the-agent`
@@ -44,75 +82,6 @@
 - [x] **3.02.4** Χρήσιμα (5): `chain-of-thought`, `reasoning-models`, `multimodal-inputs`, `open-vs-closed-models`, `free-llm-apis`
 - [x] **3.02.5** Για προχωρημένους (8): `transformer-architecture`, `self-attention`, `cache-friendly-prompt-order`, `kv-cache`, `fine-tuning-lora`, `qlora`, `quantization`, `distillation`
 - [x] **3.02.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
-
-### Ενότητα 03-rag — RAG
-- [ ] **3.03.1** Απαραίτητα (8): `_intro`, `data-collection-ingestion`, `document-parsing`, `chunking-strategies`, `embeddings`, `vector-databases`, `metadata-filtering`, `citations`
-- [ ] **3.03.2** Χρήσιμα (8): `cosine-similarity`, `pgvector`, `bm25-keyword-search`, `hybrid-search`, `reranking`, `recall-at-k`, `query-rewriting`, `contextual-retrieval`
-- [ ] **3.03.3** Για προχωρημένους (6): `agentic-rag`, `hnsw-indexes`, `hyde`, `parent-child-chunking`, `graphrag`, `mrr-and-ndcg`
-- [ ] **3.03.4** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
-
-### Ενότητα 04-system-design — System Design
-- [ ] **3.04.1** Απαραίτητα (8): `_intro`, `streaming-responses`, `token-budgets`, `context-window-management`, `provider-rate-limits`, `timeouts`, `rag-vs-fine-tuning`, `cost-optimization`
-- [ ] **3.04.2** Χρήσιμα (6): `load-balancing`, `model-routing`, `time-to-first-token`, `circuit-breakers`, `async-job-pipelines`, `multi-tenant-design`
-- [ ] **3.04.3** Χρήσιμα (5): `cdns`, `model-fallbacks`, `throughput-vs-latency`, `gpu-vs-api-cost`, `batch-inference`
-- [ ] **3.04.4** Για προχωρημένους (5): `llm-gateways-litellm`, `semantic-caching`, `prefix-caching`, `load-shedding`, `single-flight-locks`
-- [ ] **3.04.5** Για προχωρημένους (4): `inference-serving-vllm`, `continuous-batching`, `pagedattention`, `speculative-decoding`
-- [ ] **3.04.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
-
-### Ενότητα 05-agents — Agents
-- [ ] **3.05.1** Απαραίτητα (7): `_intro`, `tool-calling`, `tool-design`, `the-agent-loop`, `stop-conditions`, `fallback-bad-model-output`, `external-api-integration`
-- [ ] **3.05.2** Απαραίτητα (6): `mcp-servers`, `human-in-the-loop`, `context-engineering`, `skip-the-llm`, `tool-call-validation`, `mcp-vs-api-vs-tool-call`
-- [ ] **3.05.3** Χρήσιμα (6): `tool-execution-workflows`, `react-pattern`, `intent-classification`, `web-search-tool`, `mcp-clients`, `state-and-checkpoints`
-- [ ] **3.05.4** Χρήσιμα (6): `context-compaction`, `short-term-memory`, `long-term-memory`, `planning`, `reflection`, `research-writer-split`
-- [ ] **3.05.5** Χρήσιμα (6): `orchestrator-worker`, `parallel-steps`, `agent-skills`, `harness-engineering`, `explicit-memory`, `validate-memory-before-saving`
-- [ ] **3.05.6** Για προχωρημένους (7): `langgraph`, `memory-extraction`, `memory-updates-conflicts`, `memory-retrieval`, `multi-agent-handoffs`, `openai-agents-sdk`, `a2a-protocol`
-- [ ] **3.05.7** Για προχωρημένους (6): `memory-consolidation`, `async-memory-writes`, `time-aware-memory`, `conversation-history-search`, `memory-cold-start`, `checkpoint-pruning`
-- [ ] **3.05.8** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
-
-### Ενότητα 06-backend — Backend
-- [ ] **3.06.1** Απαραίτητα (6): `_intro`, `rest-apis`, `http-status-codes`, `sql`, `transactions-acid`, `database-migrations-alembic`
-- [ ] **3.06.2** Απαραίτητα (5): `input-validation-pydantic`, `webhooks`, `logging-and-monitoring`, `sql-vs-nosql`, `row-level-security`
-- [ ] **3.06.3** Χρήσιμα (6): `fastapi`, `async-and-await`, `streaming-sse`, `database-indexing`, `orm-sqlalchemy`, `caching-redis`
-- [ ] **3.06.4** Χρήσιμα (6): `authentication-jwt`, `rate-limiting`, `idempotency-keys`, `retries-with-backoff`, `background-jobs`, `error-tracking`
-- [ ] **3.06.5** Χρήσιμα (5): `oauth2`, `rest-api-design`, `layered-architecture`, `pagination`, `file-uploads-s3`
-- [ ] **3.06.6** Για προχωρημένους (2): `websockets`, `message-queues`
-- [ ] **3.06.7** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
-
-### Ενότητα 07-evals — Evals
-- [ ] **3.07.1** Απαραίτητα (7): `_intro`, `golden-datasets`, `error-analysis`, `failure-handling`, `tracing`, `cost-per-request`, `user-feedback-loops`
-- [ ] **3.07.2** Χρήσιμα (8): `llm-as-a-judge`, `synthetic-test-data`, `regression-evals-ci`, `faithfulness`, `hallucination-detection`, `ab-testing-prompts`, `ab-testing-models`, `langfuse`
-- [ ] **3.07.3** Χρήσιμα (8): `p95-latency`, `repeat-runs-flaky`, `rubric-scoring`, `answer-relevance`, `tool-call-accuracy`, `human-labeling`, `prompt-drift-checks`, `model-drift`
-- [ ] **3.07.4** Για προχωρημένους (6): `multi-turn-evals`, `multi-session-evals`, `opik`, `judge-calibration`, `pairwise-comparison`, `context-precision`
-- [ ] **3.07.5** Για προχωρημένους (5): `trajectory-evals`, `opentelemetry-llms`, `interleaving`, `multi-armed-bandits`, `data-drift`
-- [ ] **3.07.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
-
-### Ενότητα 08-security — Security
-- [ ] **3.08.1** Απαραίτητα (6): `_intro`, `prompt-injection`, `indirect-prompt-injection`, `output-validation`, `pii-redaction`, `data-leakage`
-- [ ] **3.08.2** Απαραίτητα (6): `data-privacy`, `least-privilege-tools`, `authorization-for-agents`, `human-approval-for-actions`, `secrets-management`, `mcp-server-trust`
-- [ ] **3.08.3** Χρήσιμα (5): `jailbreaks`, `input-guardrails`, `content-moderation`, `access-control-in-rag`, `audit-logging`
-- [ ] **3.08.4** Χρήσιμα (5): `owasp-top-10-llms`, `fail-open-vs-fail-closed`, `never-trust-client-history`, `api-key-rotation`, `tool-sandboxing`
-- [ ] **3.08.5** Για προχωρημένους (3): `memory-poisoning`, `data-poisoning`, `red-teaming`
-- [ ] **3.08.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
-
-### Ενότητα 09-deployment — Deployment
-- [ ] **3.09.1** Απαραίτητα (5): `_intro`, `ci-cd-pipelines`, `github-actions`, `environment-configs`, `rollbacks`
-- [ ] **3.09.2** Χρήσιμα (6): `docker`, `docker-compose`, `cloud-deployment`, `serverless-functions`, `health-checks`, `alerts-and-dashboards`
-- [ ] **3.09.3** Χρήσιμα (5): `prompt-versioning`, `ollama-local-models`, `feature-flags`, `model-versioning`, `dependency-scanning`
-- [ ] **3.09.4** Για προχωρημένους (6): `eval-gates-ci`, `infrastructure-as-code`, `canary-releases`, `blue-green-deployments`, `rolling-deployments`, `kubernetes-basics`
-- [ ] **3.09.5** Για προχωρημένους (6): `autoscaling`, `gpu-instances`, `model-registry`, `mlflow`, `airflow`, `container-image-scanning`
-- [ ] **3.09.6** Έλεγχος ενότητας (validator, δειγματοληπτικός έλεγχος στον browser), commit, push, σύντομο μήνυμα προόδου στον χρήστη
-
-## Φάση 3β — Νέες ενότητες 10–12 και επεκτάσεις (προστέθηκε 2026-12-02)
-Προέκυψε από λίστα θεμάτων που προτείνει ένα reel για vibe coding. Προστέθηκαν **233 θέματα** (σύνολο 495 θέματα, 508 μαθήματα) στον κατάλογο CLAUDE.md §9: νέες ενότητες `10-web-security`, `11-reliability-ops`, `12-frontend-product` και επεκτάσεις στις `01-python`, `04-system-design`, `06-backend` (στο τέλος κάθε ενότητας, οι θέσεις μπορούν να αλλάξουν χωρίς να πειραχτούν τα IDs).
-Σειρά γραφής: πρώτα τα Απαραίτητα (Α) ανά ενότητα, μετά τα Χρήσιμα, τελευταία τα Για προχωρημένους. Ισχύουν οι κανόνες 10–15 (validator, επαλήθευση ευμετάβλητου υλικού, αρκτικόλεξα, εικόνα).
-- [x] **3β.0** Κατάλογος §9, σύνολα §9.1, `tools/build_catalog_from_claude_md.py`, `catalog.json`, README
-- [ ] **3β.1** Ενότητα 10 Web Security: `_intro` + 15 Απαραίτητα (SQL injection, XSS, CSRF, CORS, IDOR, …)
-- [ ] **3β.2** Ενότητα 12 Frontend και προϊόν: `_intro` + 12 Απαραίτητα (mobile, πληρωμές, VAT, email, cookie consent, GDPR requests, …)
-- [ ] **3β.3** Επεκτάσεις Απαραίτητων: `01-python` (6), `06-backend` (15), ενότητα 11 (`_intro` + 9)
-- [ ] **3β.4** Χρήσιμα των 10, 11, 12 και των επεκτάσεων 01/04/06 (ανά 5–6 μαθήματα)
-- [ ] **3β.5** Για προχωρημένους (21 θέματα σε επεκτάσεις και νέες ενότητες)
-- [ ] **3β.6** Ενημέρωση `_intro` της `01-python` (νέο `sectionMap` για τα 39 νέα θέματα, μέσω κύκλου §10, κανόνας 11) και αντίστοιχα των `04`/`06` όταν γραφτούν
-- [ ] **3β.7** Έλεγχος (validator, δειγματοληπτικός έλεγχος στον browser), commit, push
 
 ## Φάση 4 — Supabase: login, πρόοδος, ερωτήσεις χρηστών (επανεισήχθη 2026-12-02)
 Η αρχική κατάργηση της ίδιας μέρας ακυρώθηκε από τον χρήστη. Αποφάσεις στο CLAUDE.md §8, αναλυτικό σχέδιο στο `HANDOFF-supabase.md`.
