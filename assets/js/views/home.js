@@ -1,10 +1,10 @@
 // views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
-import { h } from '../dom.js?v=1be2a1ff';
-import { isDone, sectionEntries, summary } from '../state.js?v=1be2a1ff';
-import { inline } from '../render.js?v=1be2a1ff';
-import { lessonRow, OPEN_KEY, takePendingScroll } from './section.js?v=1be2a1ff';
-import { lastOpened } from '../state.js?v=1be2a1ff';
-import { newsTeaser } from './news.js?v=1be2a1ff';
+import { h } from '../dom.js?v=9f33dd4b';
+import { isDone, sectionEntries, summary } from '../state.js?v=9f33dd4b';
+import { inline } from '../render.js?v=9f33dd4b';
+import { lessonRow, OPEN_KEY, takePendingScroll } from './section.js?v=9f33dd4b';
+import { lastOpened } from '../state.js?v=9f33dd4b';
+import { newsTeaser } from './news.js?v=9f33dd4b';
 
 export const title = 'Αρχική';
 
@@ -17,17 +17,32 @@ export async function render({ catalog }) {
   const target = takePendingScroll();
   if (target) setTimeout(() => { const el = document.getElementById(`sec-${target}`); if (el) el.scrollIntoView({ block: 'start' }); }, 60);
 
-  return h('div', { class: 'view-home' },
+  const root = h('div', { class: 'view-home' },
     h('div', { class: 'home-total' },
       h('span', { class: 'home-total__label' }, `${total.done} από ${total.total} διαβασμένα`),
       h('span', { class: 'home-total__bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total.total, 'aria-valuenow': total.done, 'aria-label': 'Πρόοδος' },
         h('span', { class: 'home-total__fill', style: { width: `${total.total ? Math.round((total.done / total.total) * 100) : 0}%` } }))),
     h('div', { class: 'slot', id: 'news-slot' }, teaser),
-    h('ul', { class: 'imp-legend', 'aria-label': 'Χρώμα πλαισίου μαθήματος' },
-      [['intro', 'Εισαγωγικό'], ['essential', 'Απαραίτητο'], ['useful', 'Χρήσιμο'], ['advanced', 'Για προχωρημένους']]
-        .map(([k, t]) => h('li', { class: `imp-legend__item imp-legend__item--${k}` }, t))),
+    h('ul', { class: 'imp-legend', 'aria-label': 'Φίλτρο σημασίας μαθημάτων' },
+      KINDS.map(([k, t]) => h('li', { class: `imp-legend__item imp-legend__item--${k}` },
+        h('label', null,
+          h('input', { type: 'checkbox', value: k, checked: loadKinds().has(k), onchange: () => applyKinds(root) }),
+          h('span', null, t))))),
     h('ul', { class: 'section-rows' }, sections.map((s, i) => sectionRow(s, i + 1))),
   );
+  applyKinds(root, false);
+  return root;
+}
+
+// Φίλτρο σημασίας: τσεκαρισμένα = δείχνει μόνο αυτά· τίποτα τσεκαρισμένο = δείχνει όλα.
+const KINDS = [['intro', 'Εισαγωγικό'], ['essential', 'Απαραίτητο'], ['useful', 'Χρήσιμο'], ['advanced', 'Για προχωρημένους']];
+const KINDS_KEY = 'vczh.kindfilter';
+const loadKinds = () => { try { return new Set(JSON.parse(sessionStorage.getItem(KINDS_KEY) || '[]')); } catch { return new Set(); } };
+function applyKinds(root, save = true) {
+  const boxes = [...root.querySelectorAll('.imp-legend input')];
+  if (save) { try { sessionStorage.setItem(KINDS_KEY, JSON.stringify(boxes.filter((b) => b.checked).map((b) => b.value))); } catch { /* ignore */ } }
+  const on = new Set(boxes.filter((b) => b.checked).map((b) => b.value));
+  for (const li of root.querySelectorAll('.lesson-list li[data-kind]')) li.hidden = on.size > 0 && !on.has(li.dataset.kind);
 }
 
 const loadOpen = () => { try { return new Set(JSON.parse(sessionStorage.getItem(OPEN_KEY) || '[]')); } catch { return new Set(); } };
