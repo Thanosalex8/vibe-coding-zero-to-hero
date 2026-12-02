@@ -1,7 +1,9 @@
 // views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
-import { h } from '../dom.js?v=d09a8a47';
-import { isDone, sectionEntries, summary } from '../state.js?v=d09a8a47';
-import { newsTeaser } from './news.js?v=d09a8a47';
+import { h } from '../dom.js?v=381c6931';
+import { isDone, sectionEntries, summary } from '../state.js?v=381c6931';
+import { lessonRow } from './section.js?v=381c6931';
+import { lastOpened } from '../state.js?v=381c6931';
+import { newsTeaser } from './news.js?v=381c6931';
 
 export const title = 'Αρχική';
 
@@ -21,16 +23,37 @@ export async function render({ catalog }) {
   );
 }
 
+const OPEN_KEY = 'vczh.openSections';
+const loadOpen = () => { try { return new Set(JSON.parse(sessionStorage.getItem(OPEN_KEY) || '[]')); } catch { return new Set(); } };
+const saveOpen = (set) => { try { sessionStorage.setItem(OPEN_KEY, JSON.stringify([...set])); } catch { /* ignore */ } };
+
+// Κάθε ενότητα ανοίγει στην ίδια σελίδα (accordion), σαν one page.
 function sectionRow(section, n) {
   const sum = summary(sectionEntries(section));
-  return h('li', null,
-    h('a', { class: 'section-row', href: `#/s/${encodeURIComponent(section.id)}` },
-      h('span', { class: 'section-row__num' }, String(n)),
-      h('span', { class: 'section-row__body' },
-        h('span', { class: 'section-row__title' }, section.title),
-        h('span', { class: 'section-row__meta' }, `${sum.done} από ${sum.total} διαβασμένα`),
-        h('span', { class: 'section-row__bar', 'aria-hidden': 'true' },
-          h('span', { class: 'section-row__fill', style: { width: `${sum.total ? Math.round((sum.done / sum.total) * 100) : 0}%` } })))));
+  const open = loadOpen();
+  const isOpen = open.has(section.id);
+  const current = lastOpened();
+  const panelId = `sec-panel-${section.id}`;
+  const entries = sectionEntries(section);
+  const panel = h('div', { class: 'section-panel', id: panelId, hidden: !isOpen },
+    h('ol', { class: 'lesson-list' }, entries.map((e, i) => lessonRow(e, i + 1, e === section.intro, e === section.intro ? 'essential' : e.importance, e.id === current))));
+  const btn = h('button', { type: 'button', class: 'section-row', 'aria-expanded': String(isOpen), 'aria-controls': panelId,
+    onclick: () => {
+      const set = loadOpen();
+      const now = btn.getAttribute('aria-expanded') !== 'true';
+      if (now) set.add(section.id); else set.delete(section.id);
+      saveOpen(set);
+      btn.setAttribute('aria-expanded', String(now));
+      panel.hidden = !now;
+    } },
+    h('span', { class: 'section-row__num' }, String(n)),
+    h('span', { class: 'section-row__body' },
+      h('span', { class: 'section-row__title' }, section.title),
+      h('span', { class: 'section-row__meta' }, `${sum.done} από ${sum.total} διαβασμένα`),
+      h('span', { class: 'section-row__bar', 'aria-hidden': 'true' },
+        h('span', { class: 'section-row__fill', style: { width: `${sum.total ? Math.round((sum.done / sum.total) * 100) : 0}%` } }))),
+    h('span', { class: 'section-row__chev', 'aria-hidden': 'true' }, '▾'));
+  return h('li', null, btn, panel);
 }
 
 // ---------- Επόμενο μάθημα ----------

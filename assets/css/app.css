@@ -628,7 +628,7 @@ a.card:hover { border-color: var(--accent); }
 .section-row {
   display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 14px;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  color: var(--fg); text-decoration: none;
+  color: var(--fg); text-decoration: none; width: 100%; font: inherit; text-align: left; cursor: pointer;
 }
 .section-row:hover { border-color: var(--accent); }
 .section-row__num { flex: none; width: 1.6rem; font-size: 1.3rem; font-weight: 700; color: var(--muted); text-align: center; }
@@ -639,3 +639,8 @@ a.card:hover { border-color: var(--accent); }
 .section-row__fill { display: block; height: 100%; background: var(--ok); }
 
 .lesson-row__stars { display: inline-flex; gap: 2px; margin-left: auto; color: var(--accent); font-size: 1rem; line-height: 1; }
+
+.section-row__chev { flex: none; color: var(--muted); transition: transform .15s; }
+.section-row[aria-expanded="true"] .section-row__chev { transform: rotate(180deg); }
+.section-panel { margin: 8px 0 6px 12px; padding-left: 10px; border-left: 2px solid var(--border); }
+.section-panel[hidden] { display: none; }
