@@ -4,9 +4,40 @@
   "title": "Variables",
   "importance": "essential",
   "summary": "Μια variable είναι ένα όνομα που κρατά μια τιμή, και τα ονόματά τους σου λένε αν ο κώδικας του agent διαβάζεται και αν κρύβει μυστικά ή αριθμούς.",
-  "version": 1,
-  "lastReviewed": "2026-12-02",
-  "updates": [],
+  "version": 2,
+  "lastReviewed": "2026-12-03",
+  "updates": [
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "importance": "minor",
+      "summary": "Σημείωση: στην Python τα κεφαλαία και τα μικρά γράμματα στα ονόματα μετράνε (total ≠ Total).",
+      "changes": [
+        {
+          "type": "p",
+          "text": "Προστέθηκε συμβουλή στο επίπεδο 1: τα κεφαλαία και τα μικρά γράμματα στα ονόματα των variables μετράνε, και τι κάνεις όταν δεις `NameError`."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Python tutorial: Names and identifiers (Lexical analysis)",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html#identifiers"
+        }
+      ],
+      "review": [
+        {
+          "q": "Ορίζεις `total = 10` και μετά γράφεις `print(Total)`. Τι θα γίνει;",
+          "options": [
+            "Θα τυπώσει 10, γιατί είναι το ίδιο όνομα",
+            "Θα βγάλει NameError, γιατί το Total είναι άλλο όνομα από το total",
+            "Θα τυπώσει 0"
+          ],
+          "correct": 1,
+          "explanation": "Η Python ξεχωρίζει κεφαλαία από μικρά, άρα το `Total` δεν έχει οριστεί ποτέ."
+        }
+      ]
+    }
+  ],
   "levels": [
     {
       "level": 1,
@@ -56,6 +87,11 @@
           "lang": "python",
           "code": "customer_name = \"Ελένη Παπά\"\ninvoice_total = 124.0",
           "caption": "Δύο variables: ένα κείμενο και ένας αριθμός"
+        },
+        {
+          "type": "tip",
+          "sinceVersion": 2,
+          "text": "Στην Python τα **κεφαλαία και τα μικρά γράμματα μετράνε**: το `total` και το `Total` είναι δύο διαφορετικά ονόματα. Αν ορίσεις το ένα και γράψεις το άλλο, θα δεις error `NameError`. Όταν το δεις, έλεγξε πρώτα μήπως το όνομα γράφτηκε κάπου με άλλα κεφαλαία ή μικρά. Ο agent συνήθως ακολουθεί σταθερή σύμβαση: `snake_case` (μικρά με κάτω παύλες) για variables και κεφαλαίο στην αρχή για κλάσεις (class, καλούπι)."
         }
       ],
       "whenNeeded": [

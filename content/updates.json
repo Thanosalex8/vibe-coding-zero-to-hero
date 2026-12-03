@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-12-03",
+    "lessonId": "00-reading-code/variables",
+    "version": 2,
+    "importance": "minor",
+    "summary": "Σημείωση: στην Python τα κεφαλαία και τα μικρά γράμματα στα ονόματα μετράνε (total ≠ Total)."
+  },
+  {
+    "date": "2026-12-03",
     "lessonId": "00-reading-code/loops",
     "version": 2,
     "importance": "minor",
