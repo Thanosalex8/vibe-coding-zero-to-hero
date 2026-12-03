@@ -181,9 +181,14 @@
             "accumulator",
             "επαναλήψεις"
           ],
-          "version": 1,
-          "lastReviewed": "2026-12-02",
-          "updates": []
+          "version": 2,
+          "lastReviewed": "2026-12-03",
+          "updates": [
+            {
+              "version": 2,
+              "importance": "minor"
+            }
+          ]
         },
         {
           "id": "00-reading-code/functions",

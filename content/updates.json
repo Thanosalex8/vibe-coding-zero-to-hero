@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "date": "2026-12-03",
+    "lessonId": "00-reading-code/loops",
+    "version": 2,
+    "importance": "minor",
+    "summary": "Διευκρίνιση: το όνομα του στοιχείου μετά το for (π.χ. order) δημιουργείται από την ίδια τη for, δεν ορίζεται πριν."
+  }
+]

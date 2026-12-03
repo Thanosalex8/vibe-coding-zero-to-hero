@@ -4,9 +4,40 @@
   "title": "Loops",
   "importance": "essential",
   "summary": "Πώς διαβάζεις κώδικα που επαναλαμβάνεται: for, while, continue, break, φωλιασμένα loops.",
-  "version": 1,
-  "lastReviewed": "2026-12-02",
-  "updates": [],
+  "version": 2,
+  "lastReviewed": "2026-12-03",
+  "updates": [
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "importance": "minor",
+      "summary": "Διευκρίνιση: το όνομα του στοιχείου μετά το for (π.χ. order) δημιουργείται από την ίδια τη for, δεν ορίζεται πριν.",
+      "changes": [
+        {
+          "type": "p",
+          "text": "Προστέθηκε στο επίπεδο 1 εξήγηση και παράδειγμα για το πού ορίζεται η μεταβλητή του `for`, γιατί μπερδεύει στην αρχή (`orders` λίστα, `order` ένα στοιχείο της)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Python tutorial: for Statements",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#for-statements"
+        }
+      ],
+      "review": [
+        {
+          "q": "Στο `for order in orders:`, πού ορίζεται το όνομα `order`;",
+          "options": [
+            "Πρέπει να το έχεις ορίσει πριν από το loop",
+            "Το ορίζει η ίδια η for, σε κάθε γύρο",
+            "Ορίζεται αυτόματα μαζί με τη λίστα orders"
+          ],
+          "correct": 1,
+          "explanation": "Η `for` κάνει σε κάθε γύρο την ανάθεση `order = <επόμενο στοιχείο>`. Μόνο η λίστα `orders` πρέπει να υπάρχει πριν."
+        }
+      ]
+    }
+  ],
   "levels": [
     {
       "level": 1,
@@ -58,6 +89,33 @@
             "`for` = για κάθε στοιχείο μιας συλλογής",
             "`while` = όσο ισχύει κάτι",
             "Η εσοχή δείχνει τι επαναλαμβάνεται"
+          ]
+        },
+        {
+          "type": "p",
+          "sinceVersion": 2,
+          "text": "Το όνομα μετά το `for` (στο `for amount in invoices:` είναι το `amount`) **δεν χρειάζεται να οριστεί πριν**. Το δημιουργεί η ίδια η `for`: σε κάθε γύρο κάνει μόνη της την ανάθεση `amount = <επόμενο στοιχείο της λίστας>`. Η λίστα (`invoices`) πρέπει να υπάρχει πριν· το όνομα του στοιχείου το διαλέγεις εσύ."
+        },
+        {
+          "type": "code",
+          "sinceVersion": 2,
+          "lang": "python",
+          "runnable": true,
+          "caption": "Τι κάνει η for πίσω από τις γραμμές",
+          "code": "orders = [\n    {\"id\": \"A-1\", \"total\": 80.0},\n    {\"id\": \"A-2\", \"total\": 150.0},\n]\nfor order in orders:\n    print(order)",
+          "lineNotes": [
+            {
+              "line": 1,
+              "note": "`orders` (πληθυντικός): ολόκληρη η λίστα. Ορίζεται εδώ, πριν από το loop."
+            },
+            {
+              "line": 5,
+              "note": "`order` (ενικός): μία παραγγελία κάθε φορά. Δεν ορίστηκε πουθενά πριν· γύρος 1: `order` = η A-1, γύρος 2: `order` = η A-2."
+            },
+            {
+              "line": 6,
+              "note": "Τυπώνει πρώτα την A-1 και μετά την A-2."
+            }
           ]
         }
       ],
