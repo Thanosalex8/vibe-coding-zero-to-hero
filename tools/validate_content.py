@@ -28,7 +28,7 @@ HTML_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9-]*(\s[^<>]*)?/?>")
 BACKTICK_RE = re.compile(r"`[^`]*`")
 
 IMPORTANCE = ("essential", "useful", "advanced")
-STATUS = ("empty", "ready")
+STATUS = ("empty", "partial", "ready")
 UPDATE_IMPORTANCE = ("minor", "major")
 EXERCISE_TYPES = ("architecture", "prompt", "find-bug", "ask-agent", "predict")
 FOUR_POINTS = ("whatIs", "whenNeeded", "tellCode", "check")
@@ -465,7 +465,7 @@ def check_update(u, ctx, lesson_version, ids):
             check_question(q, "%s.review[%d]" % (ctx, i), ids)
 
 
-def check_lesson(data, ctx, catalog_section=None, expected_id=None):
+def check_lesson(data, ctx, catalog_section=None, expected_id=None, catalog_entry=None):
     """Επιστρέφει dict με id/version/updates για σύγκριση με catalog, ή None."""
     if not isinstance(data, dict):
         R.err(ctx, "το μάθημα πρέπει να είναι αντικείμενο JSON")
@@ -544,8 +544,13 @@ def check_lesson(data, ctx, catalog_section=None, expected_id=None):
 
     # levels
     levels = data.get("levels")
-    if not isinstance(levels, list) or len(levels) != 3:
-        R.err(ctx, "χρειάζονται ακριβώς 3 επίπεδα (levels)")
+    expected_levels = 3
+    if isinstance(catalog_entry, dict) and catalog_entry.get("status") == "partial" \
+            and is_int(catalog_entry.get("levelsReady")):
+        expected_levels = catalog_entry["levelsReady"]
+    if not isinstance(levels, list) or len(levels) != expected_levels:
+        R.err(ctx, "χρειάζονται ακριβώς %d επίπεδα (levels)%s" % (
+            expected_levels, " (όσα λέει το levelsReady του catalog)" if expected_levels != 3 else ""))
     else:
         for n, lv in enumerate(levels, start=1):
             check_level(lv, n, "%s.levels[%d]" % (ctx, n - 1), ids, version, kind, catalog_section)
@@ -566,7 +571,13 @@ def catalog_entry_shape(e, ctx, is_intro):
     if not is_str(e.get("title")):
         R.err(ctx, "λείπει ο τίτλος")
     if e.get("status") not in STATUS:
-        R.err(ctx, "το status πρέπει να είναι empty ή ready")
+        R.err(ctx, "το status πρέπει να είναι empty, partial ή ready")
+    lr_ready = e.get("levelsReady")
+    if e.get("status") == "partial":
+        if lr_ready not in (1, 2) or isinstance(lr_ready, bool):
+            R.err(ctx, "το status partial χρειάζεται levelsReady 1 ή 2")
+    elif lr_ready is not None and not (e.get("status") == "ready" and lr_ready == 3):
+        R.err(ctx, "το levelsReady επιτρέπεται μόνο με status partial (ή 3 με ready)")
     v = e.get("version")
     if not is_int(v) or v < 1:
         R.err(ctx, "το version πρέπει να είναι ακέραιος ≥ 1")
@@ -762,7 +773,8 @@ def single_files(paths):
             continue
         lid = data.get("id") if isinstance(data, dict) else None
         sec = sections.get(lid.split("/")[0]) if isinstance(lid, str) else None
-        info = check_lesson(data, ctx, catalog_section=sec)
+        entry_hint = entries.get(lid, (None, False))[0] if isinstance(lid, str) else None
+        info = check_lesson(data, ctx, catalog_section=sec, catalog_entry=entry_hint)
         if info and lid in entries:
             entry, is_intro = entries[lid]
             compare(entry, info, ctx + " ↔ catalog", is_intro)
@@ -791,7 +803,7 @@ def whole_repo():
         if isinstance(s.get("intro"), dict):
             entries.append((s["intro"], True))
         entries += [(t, False) for t in s.get("topics", []) if isinstance(t, dict)]
-        n_ready = n_empty = 0
+        n_ready = n_partial = n_empty = 0
         for entry, is_intro in entries:
             lid = entry.get("id")
             if not isinstance(lid, str) or "/" not in lid:
@@ -803,21 +815,23 @@ def whole_repo():
             status = entry.get("status")
             if status == "ready":
                 n_ready += 1
+            elif status == "partial":
+                n_partial += 1
             else:
                 n_empty += 1
             if path.exists():
-                if status != "ready":
-                    R.err(rel, "το αρχείο υπάρχει αλλά στο catalog έχει status «%s» (πρέπει ready)" % status)
+                if status not in ("ready", "partial"):
+                    R.err(rel, "το αρχείο υπάρχει αλλά στο catalog έχει status «%s» (πρέπει ready ή partial)" % status)
                 data = load_json(path, rel)
                 if data is None:
                     continue
-                info = check_lesson(data, rel, catalog_section=s, expected_id=lid)
+                info = check_lesson(data, rel, catalog_section=s, expected_id=lid, catalog_entry=entry)
                 if info:
                     lessons_index[lid] = info
                     compare(entry, info, rel + " ↔ catalog", is_intro)
-            elif status == "ready":
-                R.err(rel, "στο catalog είναι ready αλλά το αρχείο δεν υπάρχει")
-        totals.append((sid, len(entries), n_ready, n_empty))
+            elif status in ("ready", "partial"):
+                R.err(rel, "στο catalog είναι %s αλλά το αρχείο δεν υπάρχει" % status)
+        totals.append((sid, len(entries), n_ready, n_partial, n_empty))
 
     # ορφανά αρχεία
     for d in sorted(p for p in CONTENT.iterdir() if p.is_dir()):
@@ -848,11 +862,11 @@ def main(argv):
 
     if totals:
         print()
-        print("%-20s %10s %7s %7s" % ("Ενότητα", "Μαθήματα", "ready", "empty"))
-        for sid, n, r, e in totals:
-            print("%-20s %10d %7d %7d" % (sid, n, r, e))
-        print("%-20s %10d %7d %7d" % ("Σύνολο", sum(t[1] for t in totals),
-                                       sum(t[2] for t in totals), sum(t[3] for t in totals)))
+        print("%-20s %10s %7s %8s %7s" % ("Ενότητα", "Μαθήματα", "ready", "partial", "empty"))
+        for sid, n, r, pa, e in totals:
+            print("%-20s %10d %7d %8d %7d" % (sid, n, r, pa, e))
+        print("%-20s %10d %7d %8d %7d" % ("Σύνολο", sum(t[1] for t in totals), sum(t[2] for t in totals),
+                                           sum(t[3] for t in totals), sum(t[4] for t in totals)))
     print()
     print("Σφάλματα: %d · Προειδοποιήσεις: %d" % (len(R.errors), len(R.warnings)))
     if R.errors:

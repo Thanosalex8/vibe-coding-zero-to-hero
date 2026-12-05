@@ -1,6 +1,6 @@
 // views/section.js — σελίδα ενότητας: μία αριθμημένη λίστα μαθημάτων (το εισαγωγικό είναι το 1).
-import { h, IMPORTANCE_LABELS } from '../dom.js?v=563c1dbf';
-import { isDone, levelsDone } from '../state.js?v=563c1dbf';
+import { h, IMPORTANCE_LABELS } from '../dom.js?v=58c2710f';
+import { isDone, levelsDone } from '../state.js?v=58c2710f';
 
 /** Μετατρέπει lesson id "03-rag/chunking-strategies" σε hash route. */
 export function lessonHref(lessonId) {
@@ -43,8 +43,8 @@ export function lessonRow(entry, n, isIntro, importance, isCurrent) {
           h('span', { class: 'lesson-row__tags' },
             stars(entry.id),
             h('span', { class: 'lesson-row__kind' }, isIntro ? 'Εισαγωγικό' : (IMPORTANCE_LABELS[entry.importance] || '')))),
-        h('span', { class: entry.status === 'ready' ? 'lesson-row__desc' : 'lesson-row__desc soon' },
-          entry.status === 'ready' ? (entry.summary || '') : 'Έρχεται σύντομα'),
+        h('span', { class: entry.status !== 'empty' ? 'lesson-row__desc' : 'lesson-row__desc soon' },
+          entry.status !== 'empty' ? (entry.summary || '') : 'Έρχεται σύντομα'),
       ),
     ));
 }

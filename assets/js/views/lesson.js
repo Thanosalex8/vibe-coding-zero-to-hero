@@ -2,10 +2,10 @@
 // Ροή: «Έρχεται σύντομα» (status ≠ ready) · φόρτωση content/<section>/<slug>.json · «Τι νέο σε αυτό το μάθημα» ·
 // τρία επίπεδα σε μία σελίδα. Πρόοδος: μόνο ✓ «διαβάστηκε» (όταν φτάσεις στο τέλος του επιπέδου 1).
 // Η διαδρομή ΔΕΝ είναι «live» στον router, ώστε να μη χάνονται απαντήσεις/πεδία.
-import { h, importanceTag, breadcrumb as crumbs } from '../dom.js?v=563c1dbf';
-import { inline, renderBlocks, renderBlock, safeUrl } from '../render.js?v=563c1dbf';
-import * as S from '../state.js?v=563c1dbf';
-import { lessonHref } from './section.js?v=563c1dbf';
+import { h, importanceTag, breadcrumb as crumbs } from '../dom.js?v=58c2710f';
+import { inline, renderBlocks, renderBlock, safeUrl } from '../render.js?v=58c2710f';
+import * as S from '../state.js?v=58c2710f';
+import { lessonHref } from './section.js?v=58c2710f';
 
 const FIXTURE_URL = 'tools/fixtures/sample-lesson.json';
 
@@ -40,9 +40,9 @@ export async function render({ catalog, params }) {
   const isIntro = params.slug === '_intro';
   const entry = isIntro ? section.intro : (section.topics || []).find((t) => t.id === id);
   if (!entry || entry.id !== id) return null;
-  if (entry.status === 'ready') S.setLastOpened(id);
+  if (entry.status === 'ready' || entry.status === 'partial') S.setLastOpened(id);
 
-  if (entry.status !== 'ready') {
+  if (entry.status !== 'ready' && entry.status !== 'partial') {
     return h('div', { class: 'view-lesson' },
       breadcrumb(section, entry.title),
       h('header', { class: 'lesson-head' },
@@ -341,6 +341,10 @@ function lessonPage({ section, entry, lesson }) {
             el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           },
         }, h('span', null, 'Πάμε πιο βαθιά ↓'), h('span', { class: 'btn__sub' }, `Επίπεδο ${shown + 1}: ${LEVEL_NAMES[shown + 1]}`)));
+      } else if (entry.status === 'partial') {
+        tail.replaceChildren(
+          h('p', { class: 'muted levels__soon' }, 'Το επόμενο επίπεδο έρχεται σύντομα'),
+          nextLessonEl());
       } else {
         tail.replaceChildren(nextLessonEl());
       }

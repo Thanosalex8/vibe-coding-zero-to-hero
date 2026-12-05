@@ -1,9 +1,9 @@
 // views/home.js — αρχική: κάρτες ενοτήτων με μπάρα προόδου («διαβάστηκε»).
-import { h } from '../dom.js?v=563c1dbf';
-import { isDone, sectionEntries, summary } from '../state.js?v=563c1dbf';
-import { lessonRow, OPEN_KEY, takePendingScroll } from './section.js?v=563c1dbf';
-import { lastOpened } from '../state.js?v=563c1dbf';
-import { newsTeaser } from './news.js?v=563c1dbf';
+import { h } from '../dom.js?v=58c2710f';
+import { isDone, sectionEntries, summary } from '../state.js?v=58c2710f';
+import { lessonRow, OPEN_KEY, takePendingScroll } from './section.js?v=58c2710f';
+import { lastOpened } from '../state.js?v=58c2710f';
+import { newsTeaser } from './news.js?v=58c2710f';
 
 export const title = 'Αρχική';
 
@@ -98,7 +98,7 @@ export function pickNext(sections) {
   const rows = sections.flatMap((s) => sectionEntries(s).map((entry) => ({ entry, section: s, isIntro: entry === s.intro })));
   const importanceOf = (r) => (r.isIntro ? 'essential' : r.entry.importance);
   for (const onlyReady of [true, false]) {
-    const pool = rows.filter((r) => !onlyReady || r.entry.status === 'ready');
+    const pool = rows.filter((r) => !onlyReady || r.entry.status === 'ready' || r.entry.status === 'partial');
     for (const imp of IMPORTANCE_ORDER) {
       const next = pool.find((r) => importanceOf(r) === imp && !isDone(r.entry.id));
       if (next) return next;

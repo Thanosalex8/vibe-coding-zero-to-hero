@@ -1,7 +1,7 @@
 // views/search.js — #/search?q=… και η φόρμα αναζήτησης (κοινή με την αρχική).
-import { h, importanceTag, breadcrumb } from '../dom.js?v=563c1dbf';
-import { buildIndex, search } from '../search.js?v=563c1dbf';
-import { lessonHref } from './section.js?v=563c1dbf';
+import { h, importanceTag, breadcrumb } from '../dom.js?v=58c2710f';
+import { buildIndex, search } from '../search.js?v=58c2710f';
+import { lessonHref } from './section.js?v=58c2710f';
 
 let indexCache = null;
 let indexFor = null;
@@ -52,7 +52,7 @@ export function render({ catalog, query }) {
           h('span', { class: 'lesson-row__meta' },
             importanceTag(r.isIntro ? 'intro' : r.entry.importance),
             h('span', null, r.sectionTitle),
-            r.entry.status !== 'ready' ? h('span', { class: 'soon' }, 'Έρχεται σύντομα') : null),
+            r.entry.status === 'empty' ? h('span', { class: 'soon' }, 'Έρχεται σύντομα') : null),
           r.entry.summary ? h('span', { class: 'card__text' }, r.entry.summary) : null))))));
   return view;
 }

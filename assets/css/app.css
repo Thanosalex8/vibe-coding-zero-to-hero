@@ -751,3 +751,6 @@ a.card:hover { border-color: var(--accent); }
 .lesson-list .lesson-row { min-height: 0; padding-top: 10px; padding-bottom: 10px; }
 @media (max-width: 639.98px) { .lesson-list .lesson-row { min-height: 0; } }
 .lesson-list { gap: 6px; }
+
+/* Μάθημα partial: ένδειξη στο τέλος του τελευταίου γραμμένου επιπέδου (§6.7) */
+.levels__soon { text-align: center; margin: 0 0 12px; }
