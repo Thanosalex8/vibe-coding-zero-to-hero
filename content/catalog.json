@@ -5164,10 +5164,11 @@
       "intro": {
         "id": "10-web-security/_intro",
         "title": "Γιατί η κλασική ασφάλεια web μετράει και όταν γράφει ο agent",
-        "status": "empty",
+        "status": "partial",
         "version": 1,
-        "lastReviewed": null,
-        "updates": []
+        "lastReviewed": "2026-12-05",
+        "updates": [],
+        "levelsReady": 1
       },
       "topics": [
         {
@@ -5175,12 +5176,25 @@
           "title": "SQL Injection",
           "importance": "essential",
           "order": 1,
-          "status": "empty",
-          "summary": "",
-          "keywords": [],
+          "status": "partial",
+          "summary": "Πώς ένας επισκέπτης μπορεί να «κλέψει» δεδομένα γράφοντας κόλπα σε μια φόρμα, και πώς ζητάς από τον agent να το αποτρέψει.",
+          "keywords": [
+            "SQL injection",
+            "έγχυση SQL",
+            "sql",
+            "βάση δεδομένων",
+            "database",
+            "parameterized query",
+            "prepared statement",
+            "ασφάλεια",
+            "επίθεση",
+            "φόρμα",
+            "login"
+          ],
           "version": 1,
-          "lastReviewed": null,
-          "updates": []
+          "lastReviewed": "2026-12-05",
+          "updates": [],
+          "levelsReady": 1
         },
         {
           "id": "10-web-security/xss",
