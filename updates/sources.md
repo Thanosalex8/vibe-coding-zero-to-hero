@@ -43,3 +43,15 @@
 | QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023) | https://arxiv.org/abs/2305.14314 | 2026-12-02 | qlora |
 | Distilling the Knowledge in a Neural Network (Hinton et al., 2015) | https://arxiv.org/abs/1503.02531 | 2026-12-02 | distillation |
 | We Have a Package for You! (package hallucinations, 2024) | https://arxiv.org/abs/2406.10279 | 2026-12-02 | hallucinations |
+
+### Έλεγχος 10-web-security (2026-12-12)
+
+Επίπεδο 1 των: password-hashing, https-tls, cookie-flags, password-reset-flows, brute-force-protection, supply-chain-attacks, hallucinated-dependencies, owasp-top-10.
+
+| Τίτλος | URL | Έλεγχος | Μαθήματα |
+|---|---|---|---|
+| OWASP Top 10:2025 (τρέχουσα έκδοση, ονόματα A01–A10) | https://top10.owasp.org/2025 | 2026-12-12 | owasp-top-10, supply-chain-attacks |
+| OWASP Password Storage Cheat Sheet (Argon2id → scrypt → bcrypt για παλιά συστήματα, PBKDF2 για FIPS) | https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html | 2026-12-12 | password-hashing |
+| OWASP Forgot Password Cheat Sheet (ίδιο μήνυμα, CSPRNG token, μίας χρήσης, λήξη, rate limit, ακύρωση sessions) | https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html | 2026-12-12 | password-reset-flows, brute-force-protection |
+| MDN: Set-Cookie (SameSite Lax/Strict/None, None απαιτεί Secure, Secure δεκτό σε localhost) | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie | 2026-12-12 | cookie-flags |
+| We Have a Package for You! (USENIX Security 2025, package hallucinations) | https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen | 2026-12-12 | hallucinated-dependencies, supply-chain-attacks |

@@ -1,0 +1,188 @@
+{
+  "id": "10-web-security/cookie-flags",
+  "kind": "topic",
+  "title": "Cookie Flags (HttpOnly, Secure, SameSite)",
+  "importance": "essential",
+  "summary": "Οι τρεις ρυθμίσεις που προστατεύουν το cookie σύνδεσης ώστε να μην το κλέψει ή το εκμεταλλευτεί κάποιος άλλος.",
+  "keywords": [
+    "cookie",
+    "cookie flags",
+    "HttpOnly",
+    "Secure",
+    "SameSite",
+    "session",
+    "σύνδεση χρήστη",
+    "ασφάλεια",
+    "browser",
+    "login"
+  ],
+  "version": 1,
+  "lastReviewed": "2026-12-12",
+  "updates": [],
+  "levels": [
+    {
+      "level": 1,
+      "analogy": [
+        {
+          "type": "p",
+          "text": "Όταν συνδέεσαι σε ένα site, ο server σου δίνει ένα **βραχιολάκι** (το cookie) και από εκεί και πέρα σε αναγνωρίζει από αυτό. Όποιος αποκτήσει το βραχιολάκι, μπαίνει στη θέση σου. Τα flags είναι οι κανόνες του βραχιολιού: δεν το αγγίζει κανένα script (HttpOnly), ταξιδεύει μόνο μέσα σε σφραγισμένο φάκελο (Secure) και δεν το δείχνεις όταν σε στέλνει κάποιο ξένο site (SameSite)."
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "icon": "🔐",
+              "label": "Ο χρήστης κάνει login",
+              "note": "σωστός κωδικός"
+            },
+            {
+              "icon": "🍪",
+              "label": "Ο server δίνει cookie",
+              "note": "με τα flags"
+            },
+            {
+              "icon": "🌐",
+              "label": "Ο browser το στέλνει σε κάθε αίτημα",
+              "note": "μόνο όπου επιτρέπεται"
+            },
+            {
+              "icon": "🛡️",
+              "label": "Τα flags το προστατεύουν",
+              "note": "από κλοπή και κατάχρηση"
+            }
+          ],
+          "caption": "Το cookie είναι το «κλειδί» της συνεδρίας, άρα πρέπει να φυλάσσεται."
+        }
+      ],
+      "whatIs": [
+        {
+          "type": "term",
+          "term": "cookie (μικρό αρχείο στον browser)",
+          "text": "Ένα μικρό κείμενο που ο server δίνει στον browser και ο browser το στέλνει πίσω σε κάθε επόμενο αίτημα. Έτσι το site θυμάται ότι είσαι συνδεδεμένος."
+        },
+        {
+          "type": "term",
+          "term": "HttpOnly (μόνο για HTTP)",
+          "text": "Flag που κρύβει το cookie από τον κώδικα JavaScript της σελίδας. Έτσι, ακόμα κι αν κάποιος καταφέρει να τρέξει script στη σελίδα (δες XSS), δεν μπορεί να το διαβάσει και να το κλέψει."
+        },
+        {
+          "type": "term",
+          "term": "Secure (ασφαλές)",
+          "text": "Flag που επιτρέπει στον browser να στείλει το cookie μόνο μέσα από HTTPS, ποτέ από ανοιχτή σύνδεση."
+        },
+        {
+          "type": "term",
+          "term": "SameSite (ίδιο site)",
+          "text": "Flag που λέει στον browser να μη στέλνει το cookie όταν το αίτημα προέρχεται από άλλο site. Βοηθά να μη γίνονται ενέργειες στο όνομά σου από ξένες σελίδες (δες CSRF)."
+        },
+        {
+          "type": "p",
+          "text": "Τα τρία flags **προστίθενται μαζί** στο cookie σύνδεσης. Το καθένα κλείνει διαφορετική πόρτα, γι' αυτό δεν αρκεί ένα."
+        }
+      ],
+      "whenNeeded": [
+        {
+          "type": "p",
+          "text": "Σε κάθε cookie που κρατά τη σύνδεση ή οτιδήποτε προσωπικό: login πελατών, πίνακας διαχείρισης, καλάθι. Αν χρησιμοποιείς έτοιμη υπηρεσία login ή framework, συχνά τα βάζει μόνο του, αλλά οι προεπιλογές αλλάζουν και ο agent μπορεί να τα αλλάξει για να «δουλέψει» κάτι τοπικά."
+        },
+        {
+          "type": "tip",
+          "text": "Σε τοπική δοκιμή με `http://localhost` οι περισσότεροι browsers δέχονται ήδη το `Secure`, οπότε συνήθως δεν χρειάζεται να κλείσει ούτε για δοκιμή. Αν ο agent θέλει να το κλείσει, ζήτα να γίνεται μόνο τοπικά και ποτέ στην παραγωγή."
+        }
+      ],
+      "tellCode": [
+        {
+          "type": "prompt",
+          "label": "Ασφαλή cookies σύνδεσης",
+          "text": "Όλα τα cookies που κρατούν σύνδεση ή προσωπικά δεδομένα πρέπει να έχουν τα flags HttpOnly, Secure και SameSite (Lax ή Strict, ανάλογα με τη ροή). Δείξε μου πού ρυθμίζονται και ποιες τιμές διάλεξες. Αν κάποιο flag λείπει για λόγο, εξήγησέ μου τον."
+        },
+        {
+          "type": "prompt",
+          "label": "Έλεγχος υπάρχοντος κώδικα",
+          "text": "Βρες όλα τα σημεία που ορίζονται cookies. Για καθένα πες μου αν έχει HttpOnly, Secure και SameSite και αν το cookie κρατά σύνδεση ή token. Μην αλλάξεις κάτι πριν σου δείξεις τη λίστα."
+        }
+      ],
+      "check": [
+        {
+          "type": "p",
+          "text": "Άνοιξε το site στον browser, πάτα F12 (εργαλεία προγραμματιστή), τμήμα Application ή Storage, ενότητα Cookies. Για το cookie σύνδεσης πρέπει να είναι τσεκαρισμένα τα HttpOnly και Secure και να υπάρχει τιμή στο SameSite. Αν ο agent αποθηκεύει το token σύνδεσης στο `localStorage` αντί για cookie με HttpOnly, ρώτα γιατί."
+        },
+        {
+          "type": "redflag",
+          "text": "Το cookie σύνδεσης φαίνεται και διαβάζεται από JavaScript (δεν έχει HttpOnly), ή το token σύνδεσης είναι στο `localStorage`."
+        },
+        {
+          "type": "redflag",
+          "text": "Στον κώδικα εμφανίζονται `httponly=False`, `secure=False` ή `samesite=None` χωρίς εξήγηση (το `SameSite=None` δουλεύει μόνο μαζί με `Secure`)."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Cookie σύνδεσης σε πίνακα διαχείρισης",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ο agent φτιάχνει login για το πάνελ παραγγελιών. Κάνει δοκιμή τοπικά και, επειδή δεν δούλευε, κλείνει το `secure`. Αν μείνει έτσι στην παραγωγή, το cookie μπορεί να ταξιδέψει σε ανοιχτή σύνδεση."
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "response.set_cookie(\n    \"session\", token,\n    httponly=True,\n    secure=True,\n    samesite=\"Lax\",\n)",
+              "lineNotes": [
+                {
+                  "line": 3,
+                  "note": "Το JavaScript της σελίδας δεν μπορεί να διαβάσει το cookie."
+                },
+                {
+                  "line": 4,
+                  "note": "Στέλνεται μόνο μέσω HTTPS."
+                },
+                {
+                  "line": 5,
+                  "note": "Δεν στέλνεται σε αιτήματα από ξένα sites, εκτός από απλή πλοήγηση με link."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "l1-e1",
+          "type": "ask-agent",
+          "difficulty": 1,
+          "question": "Στο F12 βλέπεις ότι το cookie σύνδεσης δεν έχει τσεκαρισμένο το HttpOnly. Τι ζητάς από τον agent και γιατί;",
+          "hint": "Σκέψου τι μπορεί να κάνει ένα ξένο script με ένα cookie που φαίνεται στη σελίδα.",
+          "solution": [
+            {
+              "type": "p",
+              "text": "Ζητάς: «Βάλε HttpOnly (και Secure, SameSite) στο cookie σύνδεσης και πες μου πού το άλλαξες». Χωρίς HttpOnly, αν κάποιο script τρέξει στη σελίδα (π.χ. από XSS), μπορεί να διαβάσει και να κλέψει το cookie και να μπει στον λογαριασμό του χρήστη."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Τι κάνει το flag HttpOnly;",
+          "options": [
+            "Κρύβει το cookie από τον κώδικα JavaScript της σελίδας",
+            "Κρυπτογραφεί το cookie",
+            "Κάνει το cookie να λήγει γρηγορότερα"
+          ],
+          "correct": 0,
+          "explanation": "Αν το script δεν μπορεί να διαβάσει το cookie, δεν μπορεί και να το κλέψει."
+        },
+        {
+          "q": "Ποιο flag αποτρέπει την αποστολή του cookie από ανοιχτή (μη HTTPS) σύνδεση;",
+          "options": [
+            "HttpOnly",
+            "Secure",
+            "SameSite"
+          ],
+          "correct": 1,
+          "explanation": "Το Secure επιτρέπει την αποστολή του cookie μόνο μέσω HTTPS."
+        }
+      ]
+    }
+  ]
+}
