@@ -7,7 +7,8 @@ import hashlib, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 JS = sorted((ROOT / "assets/js").glob("**/*.js"))
 CSS = sorted((ROOT / "assets/css").glob("*.css"))
-IMPORT = re.compile(r"""((?:from\s+|import\(\s*)['"]\.{1,2}/[^'"?]+\.js)(?:\?v=[0-9a-f]+)?(['"])""")
+# imports, δυναμικά imports και new URL('./x.js', import.meta.url) (π.χ. ο Web Worker του pyrunner)
+IMPORT = re.compile(r"""((?:from\s+|import\(\s*|new URL\(\s*)['"]\.{1,2}/[^'"?]+\.js)(?:\?v=[0-9a-f]+)?(['"])""")
 ASSET = re.compile(r"""((?:href|src)="assets/[^"?]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")""")
 
 def clean(text):

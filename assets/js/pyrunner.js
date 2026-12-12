@@ -65,7 +65,7 @@ function ensureReady(onStatus) {
     }
     let w;
     try {
-      w = new Worker(new URL('./pyrunner.worker.js', import.meta.url), { type: 'module' });
+      w = new Worker(new URL('./pyrunner.worker.js?v=f1401363', import.meta.url), { type: 'module' });
     } catch (_) {
       reject(new Error('Ο browser σου δεν υποστηρίζει την εκτέλεση Python εδώ (Web Worker).'));
       return;

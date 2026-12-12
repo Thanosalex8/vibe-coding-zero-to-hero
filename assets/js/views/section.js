@@ -1,6 +1,6 @@
 // views/section.js — σελίδα ενότητας: μία αριθμημένη λίστα μαθημάτων (το εισαγωγικό είναι το 1).
-import { h, IMPORTANCE_LABELS } from '../dom.js?v=58c2710f';
-import { isDone, levelsDone } from '../state.js?v=58c2710f';
+import { h, IMPORTANCE_LABELS } from '../dom.js?v=f1401363';
+import { isDone, levelsDone } from '../state.js?v=f1401363';
 
 /** Μετατρέπει lesson id "03-rag/chunking-strategies" σε hash route. */
 export function lessonHref(lessonId) {
@@ -11,12 +11,10 @@ export function lessonHref(lessonId) {
 export const OPEN_KEY = 'vczh.openSections';
 let pendingScroll = null;
 
-/** Η ενότητα ανοίγει στην αρχική και η σελίδα κατεβαίνει σε αυτή. */
+/** Η ενότητα ανοίγει στην αρχική (μόνη της, όπως με το πάτημα) και η σελίδα κατεβαίνει σε αυτή. */
 export function requestOpen(sectionId) {
   try {
-    const set = new Set(JSON.parse(sessionStorage.getItem(OPEN_KEY) || '[]'));
-    set.add(sectionId);
-    sessionStorage.setItem(OPEN_KEY, JSON.stringify([...set]));
+    sessionStorage.setItem(OPEN_KEY, JSON.stringify([sectionId]));
   } catch { /* ignore */ }
   pendingScroll = sectionId;
 }

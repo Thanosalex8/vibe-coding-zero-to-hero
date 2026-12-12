@@ -146,7 +146,7 @@ Live URL (μετά την ενεργοποίηση): `https://thanosalex8.github
 - Οι ενημερώσεις μαθημάτων (§10) εμφανίζονται στο «Τι νέο» χωρίς ποινές ή «αδιάβαστες».
 
 ### 6.6 JS modules
-- `assets/js/progress.js`: `createProgressStore({ storage, now })` → `{ isDone(id), markDone(id), doneIds(), subscribe(fn) }` και τα ίδια ως exports πάνω στο πραγματικό `localStorage`. Σβήνει το παλιό κλειδί `vczh.progress.v1`.
+- `assets/js/progress.js`: `createProgressStore({ storage, now })` → `{ isDone(id), markDone(id), levelsDone(id), markLevel(id, n), seenVersion(id), setSeen(id, v), doneIds(), subscribe(fn) }` και τα ίδια ως exports πάνω στο πραγματικό `localStorage`. Το `seen` κρατά την έκδοση κάθε μαθήματος την τελευταία φορά που άνοιξε· το `lesson.js` τη δίνει στο `renderBlocks` για το σήμα «Νέο» (§7.4). Σβήνει το παλιό κλειδί `vczh.progress.v1`.
 - `assets/js/state.js`: `isDone`, `markDone`, `subscribe`, `sectionEntries(section)`, `summary(entries)` → `{ done, total }`.
 - Δοκιμές: `node --test tools/tests/*.test.mjs` (JS) και `python3 -m unittest discover -s tools/tests -p "test_*.py"` (validator, `sync_catalog.py`).
 

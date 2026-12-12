@@ -2,12 +2,10 @@
 // Ροή: «Έρχεται σύντομα» (status ≠ ready) · φόρτωση content/<section>/<slug>.json · «Τι νέο σε αυτό το μάθημα» ·
 // τρία επίπεδα σε μία σελίδα. Πρόοδος: μόνο ✓ «διαβάστηκε» (όταν φτάσεις στο τέλος του επιπέδου 1).
 // Η διαδρομή ΔΕΝ είναι «live» στον router, ώστε να μη χάνονται απαντήσεις/πεδία.
-import { h, importanceTag, breadcrumb as crumbs } from '../dom.js?v=58c2710f';
-import { inline, renderBlocks, renderBlock, safeUrl } from '../render.js?v=58c2710f';
-import * as S from '../state.js?v=58c2710f';
-import { lessonHref } from './section.js?v=58c2710f';
-
-const FIXTURE_URL = 'tools/fixtures/sample-lesson.json';
+import { h, importanceTag, breadcrumb as crumbs } from '../dom.js?v=f1401363';
+import { inline, renderBlocks, renderBlock, safeUrl } from '../render.js?v=f1401363';
+import * as S from '../state.js?v=f1401363';
+import { lessonHref } from './section.js?v=f1401363';
 
 const LEVEL_NAMES = { 1: 'Από το μηδέν', 2: 'Κανονικό', 3: 'Αναλυτικό' };
 const POINTS = [
@@ -64,38 +62,6 @@ export async function render({ catalog, params }) {
   return lessonPage({ catalog, section, entry, lesson });
 }
 
-/**
- * ΠΡΟΣΩΡΙΝΟ (μόνο localhost): #/fixture φορτώνει το tools/fixtures/sample-lesson.json.
- * #/fixture?intro → το ίδιο σαν εισαγωγικό, με δοκιμαστικό χάρτη ενότητας (sectionMap) στη μνήμη.
- */
-export async function renderFixture({ catalog, query }) {
-  let lesson;
-  try {
-    lesson = await fetchJson(FIXTURE_URL);
-  } catch (err) {
-    console.error(err);
-    return h('div', { class: 'error-box', role: 'alert' }, h('p', null, 'Δεν φόρτωσε το fixture.'));
-  }
-  const sectionId = String(lesson.id || '').split('/')[0];
-  const section = catalog.sections.find((s) => s.id === sectionId) || catalog.sections[0];
-  if (query && query.has('intro')) {
-    lesson = { ...lesson, kind: 'intro', levels: lesson.levels.map((lv) => ({ ...lv })) };
-    lesson.levels[0].sectionMap = (section.topics || []).slice(0, 5).map((t, i) => ({
-      id: t.id,
-      role: i === 0 ? 'Από εδώ ξεκινάς: τι είναι ένα πρόγραμμα (δοκιμαστικό κείμενο).' : `Τι ρόλο παίζει το «${t.title}» στην ενότητα (δοκιμαστικό κείμενο).`,
-    }));
-  }
-  const entry = {
-    id: lesson.id,
-    title: lesson.title,
-    importance: lesson.importance,
-    status: 'ready',
-    version: lesson.version,
-    updates: (lesson.updates || []).map((u) => ({ version: u.version, importance: u.importance })),
-  };
-  return lessonPage({ catalog, section, entry, lesson });
-}
-
 // ---------- Βοηθητικά ----------
 
 async function fetchJson(url) {
@@ -133,6 +99,11 @@ function lessonPage({ section, entry, lesson }) {
   const isIntro = lesson.kind === 'intro' || /\/_intro$/.test(id);
   const observers = [];
   let left = false;
+  // «Νέο» (§7.4): blocks με sinceVersion μεγαλύτερο από την έκδοση που είχες δει την προηγούμενη φορά.
+  // Την πρώτη φορά που ανοίγεις το μάθημα (undefined) δεν δείχνει τίποτα ως νέο.
+  const seenCtx = { seenVersion: S.seenVersion(id) };
+  if (Number.isInteger(lesson.version)) S.setSeen(id, lesson.version);
+  const blocks = (b) => renderBlocks(b, seenCtx);
 
   const root = h('div', { class: 'view-lesson' });
 
@@ -155,7 +126,7 @@ function lessonPage({ section, entry, lesson }) {
           u.date ? h('span', null, u.date) : null,
           h('span', { class: u.importance === 'major' ? 'imp-pill imp-pill--major' : 'imp-pill' }, u.importance === 'major' ? 'Σημαντική' : 'Μικρή')),
         u.summary ? h('p', { class: 'update__summary' }, inline(u.summary)) : null,
-        u.changes && u.changes.length ? h('div', { class: 'update__changes' }, renderBlocks(u.changes)) : null,
+        u.changes && u.changes.length ? h('div', { class: 'update__changes' }, blocks(u.changes)) : null,
         sources.length ? h('div', { class: 'update__sources' }, h('h4', null, 'Πηγές'), h('ul', null, sources)) : null,
         reviews.length ? h('div', { class: 'update__review' }, h('h4', null, 'Ερωτήσεις επανάληψης'), reviews) : null);
     });
@@ -203,7 +174,7 @@ function lessonPage({ section, entry, lesson }) {
     const hintBox = h('div', { class: 'ex__hint', hidden: true }, h('strong', null, 'Υπόδειξη: '), inline(ex.hint));
     const solBox = h('div', { class: 'ex__solution', hidden: true },
       h('div', { class: 'ex__sol-title' }, 'Παραδειγματική λύση'),
-      renderBlocks(ex.solution));
+      blocks(ex.solution));
 
     const hintBtn = h('button', { type: 'button', class: 'btn', 'aria-expanded': 'false' }, 'Υπόδειξη');
     hintBtn.addEventListener('click', () => {
@@ -251,13 +222,13 @@ function lessonPage({ section, entry, lesson }) {
 
   function missionCard(m) {
     const sol = h('div', { class: 'ex__solution', hidden: true },
-      h('div', { class: 'ex__sol-title' }, 'Μια καλή λύση'), renderBlocks(m.solution));
+      h('div', { class: 'ex__sol-title' }, 'Μια καλή λύση'), blocks(m.solution));
     const solBtn = h('button', { type: 'button', class: 'btn' }, 'Δείξε λύση');
     solBtn.addEventListener('click', () => { sol.hidden = false; solBtn.remove(); });
     return h('div', { class: 'mission card' },
       h('div', { class: 'mission__eyebrow' }, 'Πραγματικό σενάριο'),
       h('h4', { class: 'mission__title' }, inline(m.title)),
-      renderBlocks(m.scenario),
+      blocks(m.scenario),
       h('div', { class: 'mission__tasks-title' }, 'Τι έχεις να κάνεις'),
       h('ol', { class: 'blk-list mission__tasks' }, (m.tasks || []).map((t) => h('li', null, inline(t)))),
       h('textarea', { class: 'ex__think', rows: '3', 'aria-label': 'Οι σημειώσεις σου (δεν αποθηκεύονται)', placeholder: 'Οι σημειώσεις σου (δεν αποθηκεύονται)…' }),
@@ -283,19 +254,19 @@ function lessonPage({ section, entry, lesson }) {
   function levelEl(lv) {
     const n = lv.level;
     const els = [];
-    const analogyEl = n === 1 && lv.analogy ? part('Με μια εικόνα', renderBlocks(lv.analogy), 'part--analogy') : null;
+    const analogyEl = n === 1 && lv.analogy ? part('Με μια εικόνα', blocks(lv.analogy), 'part--analogy') : null;
     // Στο εισαγωγικό: ξεκινάμε κατευθείαν με «Τι είναι», μετά η εικόνα· ο χάρτης της ενότητας ζει στην αρχική.
     if (analogyEl && !isIntro) els.push(analogyEl);
     for (const [k, t] of POINTS) {
-      els.push(part(t, renderBlocks(lv[k]), `part--${k}`));
+      els.push(part(t, blocks(lv[k]), `part--${k}`));
       if (k === 'whatIs' && analogyEl && isIntro) els.push(analogyEl);
     }
-    if (n === 3) for (const [k, t] of L3_PARTS) els.push(part(t, renderBlocks(lv[k]), `part--${k}`));
+    if (n === 3) for (const [k, t] of L3_PARTS) els.push(part(t, blocks(lv[k]), `part--${k}`));
     const exs = Array.isArray(lv.examples) ? lv.examples : [];
     if (exs.length) {
       els.push(part(exs.length > 1 ? 'Παραδείγματα' : 'Παράδειγμα', exs.map((ex) => h('div', { class: 'example' },
         ex.title ? h('h4', { class: 'example__title' }, inline(ex.title)) : null,
-        renderBlocks(ex.blocks))), 'part--examples'));
+        blocks(ex.blocks))), 'part--examples'));
     }
     const exercises = Array.isArray(lv.exercises) ? lv.exercises : [];
     if (exercises.length) els.push(part(exercises.length > 1 ? 'Ασκήσεις' : 'Άσκηση', exercises.map(exerciseCard), 'part--exercises'));

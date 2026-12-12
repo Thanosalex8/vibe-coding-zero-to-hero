@@ -50,3 +50,14 @@ test('χαλασμένα δεδομένα ή χωρίς storage δεν σπάν�
   assert.equal(s.markDone(ID), true);
   assert.equal(s.isDone(ID), true);
 });
+
+test('seenVersion: undefined πριν ανοίξεις το μάθημα, μετά η έκδοση που είδες', () => {
+  const storage = fakeStorage();
+  const s = createProgressStore({ storage });
+  assert.equal(s.seenVersion('a/b'), undefined);
+  s.setSeen('a/b', 2);
+  assert.equal(s.seenVersion('a/b'), 2);
+  assert.equal(createProgressStore({ storage }).seenVersion('a/b'), 2);
+  s.setSeen('a/b', 'x');
+  assert.equal(s.seenVersion('a/b'), 2);
+});

@@ -1,6 +1,8 @@
 // progress.js — η μόνη «πρόοδος» της εφαρμογής: ποια μαθήματα έχεις διαβάσει (✓).
 // Αποθηκεύεται ΜΟΝΟ στο localStorage της συσκευής (κλειδί vczh.progress.v2). Δεν υπάρχει λογαριασμός ή server.
-// Σχήμα: { done: { "<lessonId>": "<ISO ημερομηνία>" }, last?: "<lessonId>", levels?: { "<lessonId>": [1,2,3] } } — το last είναι το τελευταίο μάθημα που άνοιξες.
+// Σχήμα: { done: { "<lessonId>": "<ISO ημερομηνία>" }, last?: "<lessonId>", levels?: { "<lessonId>": [1,2,3] },
+//          seen?: { "<lessonId>": <έκδοση> } } — το last είναι το τελευταίο μάθημα που άνοιξες, το seen η έκδοση
+//          κάθε μαθήματος την τελευταία φορά που το άνοιξες (για το σήμα «Νέο» στα blocks με sinceVersion, §7.4).
 
 export const STORAGE_KEY = 'vczh.progress.v2';
 const OLD_KEY = 'vczh.progress.v1'; // παλιό σύστημα πόντων: σβήνεται
@@ -18,6 +20,7 @@ export function createProgressStore({ storage = defaultStorage(), now = () => ne
       const out = { done: { ...parsed.done } };
       if (typeof parsed.last === 'string') out.last = parsed.last;
       if (parsed.levels && typeof parsed.levels === 'object') out.levels = { ...parsed.levels };
+      if (parsed.seen && typeof parsed.seen === 'object') out.seen = { ...parsed.seen };
       return out;
       }
     } catch { /* χαλασμένα δεδομένα: ξεκινάμε καθαρά */ }
@@ -61,6 +64,16 @@ export function createProgressStore({ storage = defaultStorage(), now = () => ne
       data.last = id;
       save();
     },
+    /** Η έκδοση του μαθήματος την τελευταία φορά που το άνοιξες, ή undefined αν δεν το έχεις ανοίξει. */
+    seenVersion(id) {
+      const v = data.seen && data.seen[id];
+      return Number.isInteger(v) && v >= 1 ? v : undefined;
+    },
+    setSeen(id, version) {
+      if (!Number.isInteger(version) || (data.seen && data.seen[id] === version)) return;
+      data.seen = { ...(data.seen || {}), [id]: version };
+      save();
+    },
     doneIds: () => Object.keys(data.done),
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };
@@ -78,4 +91,6 @@ export const levelsDone = store.levelsDone;
 export const markLevel = store.markLevel;
 export const last = store.last;
 export const setLast = store.setLast;
+export const seenVersion = store.seenVersion;
+export const setSeen = store.setSeen;
 export const subscribe = store.subscribe;
