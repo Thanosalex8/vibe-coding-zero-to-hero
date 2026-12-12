@@ -67,7 +67,9 @@ def walk(o):
 def in_backticks(s, pos): return s[:pos].count('`') % 2 == 1
 
 def process(path):
-    d = json.load(open(path)); raw = json.dumps(d, ensure_ascii=False).lower()
+    d = json.load(open(path))
+    # τα keywords δεν είναι κείμενο του μαθήματος: δεν μετράνε ως «το εξηγεί ήδη»
+    raw = json.dumps({k: v for k, v in d.items() if k != 'keywords'}, ensure_ascii=False).lower()
     done = set(); changes = []
     for cont, key in walk(d):
         s = cont[key]

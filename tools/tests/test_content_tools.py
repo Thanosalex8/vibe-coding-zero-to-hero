@@ -14,6 +14,7 @@ FIX = TOOLS / "fixtures"
 sys.path.insert(0, str(TOOLS))
 
 import sync_catalog  # noqa: E402
+import validate_content as vc  # noqa: E402
 
 
 def validate(*names):
@@ -49,6 +50,24 @@ class ValidatorFixtures(unittest.TestCase):
     def test_bad_lesson_fails(self):
         code, out = validate("bad-lesson.json")
         self.assertEqual(code, 1, out)
+
+
+class ValidatorCatalogMismatch(unittest.TestCase):
+    def setUp(self):
+        vc.R.errors.clear()
+        vc.R.warnings.clear()
+
+    def test_levels_ready_must_match_file(self):
+        # το catalog λέει 1 επίπεδο, το αρχείο έχει 2
+        vc.check_lesson(load("partial-2-lesson.json"), "t",
+                        catalog_entry={"status": "partial", "levelsReady": 1})
+        self.assertTrue(any("ακριβώς 1 επίπεδα" in e for e in vc.R.errors), vc.R.errors)
+
+    def test_partial_without_levels_ready_fails(self):
+        vc.catalog_entry_shape({"title": "x", "status": "partial", "summary": "", "keywords": [],
+                                "importance": "essential", "version": 1, "lastReviewed": "2026-12-12",
+                                "updates": []}, "t", False)
+        self.assertTrue(any("levelsReady" in e for e in vc.R.errors), vc.R.errors)
 
 
 class SyncCatalog(unittest.TestCase):
