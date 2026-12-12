@@ -29,7 +29,7 @@
 
 - **3.0.3. Υποστήριξη μερικώς γραμμένων μαθημάτων**: ολοκληρώθηκε (κώδικας 2026-12-05, δοκιμές 2026-12-12). Ο validator δέχεται `partial` με `levelsReady` 1 ή 2, ο renderer δείχνει «Το επόμενο επίπεδο έρχεται σύντομα», το `tools/sync_catalog.py` ενημερώνει το catalog από τα αρχεία (`status`, `levelsReady`, `summary`, `keywords`, `version`, `lastReviewed`, `updates`, και στα εισαγωγικά). Δοκιμές: `python3 -m unittest discover -s tools/tests -p "test_*.py"` και `node --test tools/tests/*.test.mjs`.
 - **Τα `summary` και `keywords` γράφονται μόνο στο αρχείο του μαθήματος.** Το catalog δεν το αγγίζει ο subagent· το ενημερώνει το `sync_catalog.py`.
-- **3.0.4. Πιλότος ύφους και μήκους**: γράφτηκαν τα `10-web-security/_intro` και `10-web-security/sql-injection` (επίπεδο 1) και άλλα 6 στο ίδιο ύφος. **Εκκρεμεί η έγκριση του χρήστη** (δες `todo.md`).
+- **3.0.4. Πιλότος ύφους και μήκους**: γράφτηκαν τα `10-web-security/_intro` και `10-web-security/sql-injection` (επίπεδο 1) και άλλα 6 στο ίδιο ύφος. **Ο χρήστης ενέκρινε ύφος και μήκος στις 2026-12-12**· η μαζική γραφή ξεκινά.
 
 ## 4. Η διαδικασία ανά πακέτο (loop)
 
