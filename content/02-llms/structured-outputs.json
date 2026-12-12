@@ -4,6 +4,18 @@
   "title": "Structured Outputs",
   "importance": "essential",
   "summary": "Πώς ζητάς από ένα LLM απάντηση σε σταθερή μορφή (JSON) που ένα πρόγραμμα διαβάζει, και πώς την ελέγχεις πριν την εμπιστευτείς.",
+  "keywords": [
+    "structured outputs",
+    "δομημένη έξοδος",
+    "JSON",
+    "schema",
+    "validation",
+    "επικύρωση",
+    "εξαγωγή δεδομένων",
+    "extraction",
+    "τιμολόγια",
+    "null"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

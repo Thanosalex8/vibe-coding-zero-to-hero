@@ -4,6 +4,17 @@
   "title": "Πώς δίνω καλό brief στον agent",
   "importance": "essential",
   "summary": "Πώς γράφεις αίτημα με στόχο, πλαίσιο, όρια και κριτήριο ελέγχου ώστε ο agent να μη μαντεύει.",
+  "keywords": [
+    "brief",
+    "prompt",
+    "οδηγίες",
+    "αίτημα",
+    "όρια",
+    "κριτήριο αποδοχής",
+    "acceptance criteria",
+    "πλαίσιο",
+    "context"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

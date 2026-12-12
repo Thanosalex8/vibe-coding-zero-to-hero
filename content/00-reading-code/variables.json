@@ -4,6 +4,17 @@
   "title": "Variables",
   "importance": "essential",
   "summary": "Μια variable είναι ένα όνομα που κρατά μια τιμή, και τα ονόματά τους σου λένε αν ο κώδικας του agent διαβάζεται και αν κρύβει μυστικά ή αριθμούς.",
+  "keywords": [
+    "μεταβλητή",
+    "variable",
+    "όνομα",
+    "σταθερά",
+    "constant",
+    "scope",
+    "environment variable",
+    "ρυθμίσεις",
+    "magic number"
+  ],
   "version": 2,
   "lastReviewed": "2026-12-03",
   "updates": [

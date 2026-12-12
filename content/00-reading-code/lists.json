@@ -4,6 +4,17 @@
   "title": "Lists",
   "importance": "essential",
   "summary": "Μια list είναι μια διατεταγμένη συλλογή (παραγγελίες, πελάτες, γραμμές τιμολογίου), και μαθαίνεις να εντοπίζεις κενές λίστες, αντίγραφα και φιλτραρίσματα.",
+  "keywords": [
+    "λίστα",
+    "list",
+    "index",
+    "append",
+    "slice",
+    "set",
+    "tuple",
+    "list comprehension",
+    "IndexError"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

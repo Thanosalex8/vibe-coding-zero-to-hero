@@ -4,6 +4,17 @@
   "title": "Ruff",
   "importance": "useful",
   "summary": "Το Ruff είναι αυτόματος επιθεωρητής κώδικα Python που βρίσκει λάθη και ασυνέπειες στο ύφος, και εσύ ζητάς να τρέχει πάντα πριν δεχτείς δουλειά από τον agent.",
+  "keywords": [
+    "ruff",
+    "linter",
+    "formatter",
+    "lint",
+    "έλεγχος κώδικα",
+    "μορφοποίηση",
+    "noqa",
+    "CI",
+    "pre-commit"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

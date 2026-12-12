@@ -4,6 +4,16 @@
   "title": "Token Estimation",
   "importance": "useful",
   "summary": "Η εκτίμηση tokens σε βοηθά να προβλέψεις κόστος και αν χωράει το κείμενο, ως τάξη μεγέθους με ρητές παραδοχές που ελέγχεις αργότερα με πραγματικά δεδομένα.",
+  "keywords": [
+    "token",
+    "εκτίμηση tokens",
+    "κόστος",
+    "tokenizer",
+    "προϋπολογισμός",
+    "context window",
+    "input tokens",
+    "output tokens"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

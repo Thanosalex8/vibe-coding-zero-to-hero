@@ -4,6 +4,17 @@
   "title": "CSRF",
   "importance": "essential",
   "summary": "Πώς μια κακόβουλη σελίδα μπορεί να κάνει τον browser σου να στείλει ενέργεια σε site όπου είσαι ήδη συνδεδεμένος.",
+  "keywords": [
+    "CSRF",
+    "cross-site request forgery",
+    "token",
+    "cookie",
+    "SameSite",
+    "φόρμα",
+    "ασφάλεια",
+    "επίθεση",
+    "πλαστή αίτηση"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-05",
   "updates": [],

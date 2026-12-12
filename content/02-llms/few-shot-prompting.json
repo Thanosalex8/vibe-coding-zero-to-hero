@@ -4,6 +4,16 @@
   "title": "Few-shot Prompting",
   "importance": "useful",
   "summary": "Δίνεις στο μοντέλο λίγα παραδείγματα μέσα στο prompt ώστε να ακολουθεί σταθερή μορφή, ύφος και κατηγορίες, και ελέγχεις ότι δεν περνούν λάθη ή προσωπικά δεδομένα.",
+  "keywords": [
+    "few-shot",
+    "zero-shot",
+    "παραδείγματα",
+    "prompt",
+    "ταξινόμηση",
+    "edge case",
+    "οριακές περιπτώσεις",
+    "examples"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

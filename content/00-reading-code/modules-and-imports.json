@@ -4,6 +4,18 @@
   "title": "Modules and Imports",
   "importance": "useful",
   "summary": "Πώς διαβάζεις τα import: standard library, εξωτερικές βιβλιοθήκες, δικά σου αρχεία και ρίσκα εξαρτήσεων.",
+  "keywords": [
+    "module",
+    "import",
+    "βιβλιοθήκη",
+    "standard library",
+    "pip",
+    "uv",
+    "εξαρτήσεις",
+    "dependencies",
+    "requirements",
+    "typosquatting"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

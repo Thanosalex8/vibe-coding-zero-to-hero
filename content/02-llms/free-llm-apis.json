@@ -4,6 +4,17 @@
   "title": "Free LLM APIs",
   "importance": "useful",
   "summary": "Τα δωρεάν LLM APIs ταιριάζουν σε πρωτότυπα, αλλά αλλάζουν όρους και όρια, και ίσως χρησιμοποιούν τα δεδομένα σου, γι' αυτό μαθαίνεις να τα αξιολογείς πριν βασιστείς σε αυτά.",
+  "keywords": [
+    "δωρεάν API",
+    "free tier",
+    "rate limit",
+    "429",
+    "όρια χρήσης",
+    "SLA",
+    "όροι χρήσης",
+    "fallback",
+    "vendor risk"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

@@ -4,6 +4,16 @@
   "title": "Prompt Caching",
   "importance": "useful",
   "summary": "Το prompt caching ξαναχρησιμοποιεί την επεξεργασία της σταθερής αρχής ενός μακριού prompt, και αξίζει όταν οργανώνεις το prompt με το σταθερό πρώτα και μετράς το πραγματικό όφελος.",
+  "keywords": [
+    "prompt caching",
+    "cache",
+    "πρόθεμα",
+    "prefix",
+    "κόστος",
+    "cache hit",
+    "σειρά prompt",
+    "καθυστέρηση"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

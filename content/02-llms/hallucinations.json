@@ -4,6 +4,16 @@
   "title": "Hallucinations",
   "importance": "essential",
   "summary": "Γιατί ένα LLM μπορεί να δώσει πειστικές αλλά επινοημένες απαντήσεις, και πώς τις περιορίζεις και τις ελέγχεις σε εφαρμογές που φτιάχνεις με agent.",
+  "keywords": [
+    "hallucinations",
+    "παραισθήσεις",
+    "επινοημένες απαντήσεις",
+    "grounding",
+    "επαλήθευση",
+    "verification",
+    "ψευδείς πληροφορίες",
+    "πηγές"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

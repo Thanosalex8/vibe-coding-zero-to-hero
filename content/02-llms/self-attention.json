@@ -4,6 +4,17 @@
   "title": "Self-Attention",
   "importance": "advanced",
   "summary": "Το self-attention είναι ο μηχανισμός που αποφασίζει πού «κοιτάζει» το μοντέλο, και εξηγεί γιατί τα μακριά prompts κοστίζουν και γιατί οι λεπτομέρειες μπορούν να χαθούν.",
+  "keywords": [
+    "self-attention",
+    "attention",
+    "προσοχή",
+    "softmax",
+    "multi-head",
+    "query key value",
+    "context",
+    "μεγάλο prompt",
+    "κόστος"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

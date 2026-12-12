@@ -4,6 +4,18 @@
   "title": "Dictionaries",
   "importance": "essential",
   "summary": "Ένα dictionary αποθηκεύει δεδομένα με ονόματα πεδίων (κλειδί και τιμή), είναι η μορφή των περισσότερων δεδομένων από API, και η σωστή ανάγνωσή του προστατεύει από κρυφά λάθη.",
+  "keywords": [
+    "λεξικό",
+    "dictionary",
+    "dict",
+    "κλειδί",
+    "key",
+    "value",
+    "get",
+    "KeyError",
+    "JSON",
+    "εμφωλευμένα"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

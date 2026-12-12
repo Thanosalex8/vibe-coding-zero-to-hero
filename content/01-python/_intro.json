@@ -4,6 +4,16 @@
   "title": "Τι πρέπει να ξέρεις για την Python ως αρχιτέκτονας",
   "importance": "essential",
   "summary": "Οι πρακτικές γύρω από την Python (λάθη, logs, tests, Git, εργαλεία) που σε κάνουν να ελέγχεις τον agent, με χάρτη όλης της ενότητας.",
+  "keywords": [
+    "Python",
+    "πρακτικές",
+    "ποιότητα κώδικα",
+    "αρχιτέκτονας",
+    "agent",
+    "best practices",
+    "code quality",
+    "overview"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

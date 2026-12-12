@@ -4,6 +4,16 @@
   "title": "Grounding with IDs",
   "importance": "useful",
   "summary": "Δίνεις σε κάθε πηγή ένα ID και ζητάς παραπομπές, ώστε ο κώδικάς σου να ελέγχει ότι η απάντηση του μοντέλου στηρίζεται σε πραγματικά δεδομένα.",
+  "keywords": [
+    "grounding",
+    "IDs",
+    "παραπομπές",
+    "citations",
+    "αναγνωριστικά",
+    "hallucinations",
+    "επαλήθευση πηγών",
+    "structured output"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

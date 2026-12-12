@@ -4,6 +4,16 @@
   "title": "Async Programming",
   "importance": "useful",
   "summary": "Το async επιτρέπει σε ένα πρόγραμμα να περιμένει πολλές αργές δουλειές (API, βάση) ταυτόχρονα αντί για τη μία μετά την άλλη, και εσύ ελέγχεις αν χρειάζεται και αν χρησιμοποιείται σωστά.",
+  "keywords": [
+    "async",
+    "asyncio",
+    "await",
+    "ασύγχρονος",
+    "ταυτόχρονες κλήσεις",
+    "event loop",
+    "concurrency",
+    "ταχύτητα API"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

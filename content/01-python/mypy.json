@@ -4,6 +4,17 @@
   "title": "mypy",
   "importance": "advanced",
   "summary": "Το mypy διαβάζει τον κώδικα χωρίς να τον τρέξει και πιάνει λάθη τύπων πριν φτάσουν σε πελάτη· εσύ ζητάς να τρέχει και ελέγχεις ότι ο agent δεν το κάνει να σωπάσει.",
+  "keywords": [
+    "mypy",
+    "type checker",
+    "έλεγχος τύπων",
+    "type hints",
+    "static typing",
+    "Any",
+    "type: ignore",
+    "Optional",
+    "strict"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

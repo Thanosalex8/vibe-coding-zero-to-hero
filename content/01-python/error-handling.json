@@ -4,6 +4,17 @@
   "title": "Error Handling",
   "importance": "essential",
   "summary": "Πώς αποφασίζεις τι κάνει το πρόγραμμα όταν κάτι πάει στραβά, και πώς ελέγχεις ότι ο agent δεν κρύβει τα λάθη.",
+  "keywords": [
+    "σφάλματα",
+    "εξαιρέσεις",
+    "try except",
+    "exceptions",
+    "error handling",
+    "retry",
+    "timeout",
+    "raise",
+    "λάθη"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

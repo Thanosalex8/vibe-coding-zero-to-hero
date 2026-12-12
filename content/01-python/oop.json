@@ -4,6 +4,17 @@
   "title": "OOP",
   "importance": "useful",
   "summary": "Το OOP οργανώνει τον κώδικα σε «αντικείμενα» που κρατούν δεδομένα και ενέργειες μαζί (π.χ. Invoice, Customer), και εσύ ελέγχεις αν η δομή βοηθά ή περιπλέκει.",
+  "keywords": [
+    "OOP",
+    "class",
+    "αντικείμενο",
+    "κληρονομιά",
+    "inheritance",
+    "composition",
+    "σύνθεση",
+    "dataclass",
+    "αντικειμενοστραφής"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

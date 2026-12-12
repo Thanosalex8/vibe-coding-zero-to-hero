@@ -4,6 +4,17 @@
   "title": "Σπάω τη δουλειά σε βήματα",
   "importance": "essential",
   "summary": "Πώς χωρίζεις μια μεγάλη δουλειά σε μικρά, ελέγξιμα βήματα, με τα ασφαλή πρώτα και τα μη αναστρέψιμα τελευταία.",
+  "keywords": [
+    "βήματα",
+    "steps",
+    "checkpoint",
+    "commit",
+    "σχέδιο",
+    "plan",
+    "PLAN.md",
+    "μικρές αλλαγές",
+    "incremental"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

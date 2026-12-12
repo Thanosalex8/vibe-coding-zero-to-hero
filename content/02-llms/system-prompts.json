@@ -4,6 +4,16 @@
   "title": "System Prompts",
   "importance": "essential",
   "summary": "Το system prompt είναι οι μόνιμες οδηγίες της εφαρμογής προς το μοντέλο, αλλά οι σοβαροί περιορισμοί ανήκουν και στον κώδικα.",
+  "keywords": [
+    "system prompt",
+    "ρόλος",
+    "κανόνες",
+    "οδηγίες συστήματος",
+    "system message",
+    "βοηθός",
+    "ασφάλεια",
+    "prompt injection"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

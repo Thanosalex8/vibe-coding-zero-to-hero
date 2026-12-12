@@ -4,6 +4,16 @@
   "title": "Clean Code",
   "importance": "useful",
   "summary": "Καθαρός κώδικας σημαίνει κώδικας που διαβάζεται εύκολα και αλλάζει χωρίς φόβο, και εσύ ελέγχεις ονόματα, μέγεθος functions, επαναλήψεις και σχόλια.",
+  "keywords": [
+    "clean code",
+    "καθαρός κώδικας",
+    "refactoring",
+    "DRY",
+    "ονόματα",
+    "magic number",
+    "τεχνικό χρέος",
+    "technical debt"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

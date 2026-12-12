@@ -2,8 +2,10 @@
 """Ενημερώνει το content/catalog.json από τα αρχεία μαθημάτων (CLAUDE.md §6.7).
 
 Για κάθε μάθημα που υπάρχει ως αρχείο: status (1-2 επίπεδα → partial + levelsReady, 3 → ready),
-summary, version, lastReviewed, updates (μόνο έκδοση + σημασία). Τα keywords δεν αγγίζονται
-(ζουν μόνο στο catalog). Τρέχει μετά από κάθε μάθημα/επίπεδο και μετά από κάθε merge.
+summary, keywords, version, lastReviewed, updates (μόνο έκδοση + σημασία), και για τα θέματα και
+για τα εισαγωγικά. Τα summary και keywords γράφονται ΜΟΝΟ στο αρχείο του μαθήματος· το catalog τα
+παίρνει από εδώ (αν το αρχείο δεν έχει keywords, μένουν όσα έχει το catalog).
+Τρέχει μετά από κάθε μάθημα/επίπεδο και μετά από κάθε merge.
 
   python3 tools/sync_catalog.py          # εφαρμογή
   python3 tools/sync_catalog.py --check  # μόνο αναφορά, δεν γράφει (exit 1 αν υπάρχουν διαφορές)
@@ -16,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "content" / "catalog.json"
 
 
-def desired(entry, lesson, is_intro):
+def desired(entry, lesson):
     n = len(lesson.get("levels", []))
     out = {"version": lesson.get("version", 1), "lastReviewed": lesson.get("lastReviewed"),
            "updates": [{"version": u["version"], "importance": u["importance"]}
@@ -28,8 +30,9 @@ def desired(entry, lesson, is_intro):
         out["levelsReady"] = n
     else:
         out["status"] = "empty"
-    if not is_intro:
-        out["summary"] = lesson.get("summary", "")
+    out["summary"] = lesson.get("summary", "")
+    if isinstance(lesson.get("keywords"), list):
+        out["keywords"] = lesson["keywords"]
     return out
 
 
@@ -38,13 +41,12 @@ def main(argv):
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     changed = []
     for s in cat["sections"]:
-        entries = [(s["intro"], True)] + [(t, False) for t in s["topics"]]
-        for entry, is_intro in entries:
+        for entry in [s["intro"]] + s["topics"]:
             path = ROOT / "content" / (entry["id"] + ".json")
             if not path.exists():
                 continue
             lesson = json.loads(path.read_text(encoding="utf-8"))
-            want = desired(entry, lesson, is_intro)
+            want = desired(entry, lesson)
             if want["status"] != "partial":
                 entry.pop("levelsReady", None) if entry.get("levelsReady") is not None else None
             diff = {k: v for k, v in want.items() if entry.get(k) != v}

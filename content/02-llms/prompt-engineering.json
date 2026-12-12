@@ -4,6 +4,15 @@
   "title": "Prompt Engineering",
   "importance": "essential",
   "summary": "Ένα καλό prompt έχει ρόλο, έργο, δεδομένα, μορφή και περιορισμούς, και δοκιμάζεται όπως ο κώδικας.",
+  "keywords": [
+    "prompt",
+    "prompt engineering",
+    "οδηγίες",
+    "δοκιμές",
+    "μορφή απάντησης",
+    "διέξοδος",
+    "golden dataset"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

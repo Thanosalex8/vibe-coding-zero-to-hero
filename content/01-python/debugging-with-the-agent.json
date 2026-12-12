@@ -4,6 +4,18 @@
   "title": "Debug μαζί με τον agent",
   "importance": "essential",
   "summary": "Πώς δίνεις στον agent τα στοιχεία ενός προβλήματος και ελέγχεις ότι η διόρθωση λύνει την αιτία και όχι μόνο το σύμπτωμα.",
+  "keywords": [
+    "debugging",
+    "bug",
+    "λάθος",
+    "error message",
+    "αναπαραγωγή",
+    "reproduce",
+    "logs",
+    "αιτία",
+    "root cause",
+    "test"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

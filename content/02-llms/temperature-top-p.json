@@ -4,6 +4,16 @@
   "title": "Temperature and Top-p",
   "importance": "useful",
   "summary": "Η temperature και το top-p ρυθμίζουν πόσο σταθερή ή ποικίλη είναι η απάντηση του μοντέλου, και η σωστή τιμή εξαρτάται από τη δουλειά.",
+  "keywords": [
+    "temperature",
+    "top-p",
+    "θερμοκρασία",
+    "δειγματοληψία",
+    "sampling",
+    "τυχαιότητα",
+    "ποικιλία απαντήσεων",
+    "σταθερότητα"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

@@ -4,6 +4,17 @@
   "title": "Git and GitHub",
   "importance": "essential",
   "summary": "Πώς κρατάς ιστορικό και δίχτυ ασφαλείας για τη δουλειά του agent, και πώς αποφεύγεις να ανεβαίνουν μυστικά και δεδομένα πελατών.",
+  "keywords": [
+    "git",
+    "github",
+    "commit",
+    "branch",
+    "pull request",
+    "ιστορικό",
+    "version control",
+    "gitignore",
+    "revert"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

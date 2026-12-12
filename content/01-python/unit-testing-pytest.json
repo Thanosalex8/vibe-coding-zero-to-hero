@@ -4,6 +4,17 @@
   "title": "Unit Testing with pytest",
   "importance": "essential",
   "summary": "Πώς ζητάς tests που αποδεικνύουν ότι ο κώδικας κάνει σωστούς υπολογισμούς, και πώς πιάνεις tests που δεν ελέγχουν τίποτα.",
+  "keywords": [
+    "tests",
+    "έλεγχοι",
+    "pytest",
+    "unit test",
+    "assert",
+    "mock",
+    "regression",
+    "parametrize",
+    "δοκιμές"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

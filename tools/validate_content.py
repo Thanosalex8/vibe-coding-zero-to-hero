@@ -55,7 +55,7 @@ LEVEL_KEYS = {
     3: {"level", "whatIs", "whenNeeded", "tellCode", "check", "pitfalls", "agentMistakes", "bestPractices",
         "examples", "exercises", "quiz", "mission"},
 }
-LESSON_KEYS = {"id", "kind", "title", "importance", "summary", "version", "lastReviewed",
+LESSON_KEYS = {"id", "kind", "title", "importance", "summary", "keywords", "version", "lastReviewed",
                "updates", "levels"}
 
 
@@ -519,6 +519,16 @@ def check_lesson(data, ctx, catalog_section=None, expected_id=None, catalog_entr
         elif age < 0:
             R.warn(ctx, "lastReviewed %s είναι στο μέλλον" % data["lastReviewed"])
 
+    # keywords: ζουν στο αρχείο του μαθήματος και τα αντιγράφει στο catalog το tools/sync_catalog.py
+    kw = data.get("keywords")
+    if kw is None:
+        R.warn(ctx, "λείπουν τα keywords (ελληνικά και αγγλικά· τα χρειάζεται η αναζήτηση)")
+    elif not isinstance(kw, list) or not all(is_str(k) for k in kw):
+        R.err(ctx, "το keywords πρέπει να είναι λίστα από κείμενα")
+        kw = None
+    elif not kw:
+        R.warn(ctx, "τα keywords είναι κενά (τα χρειάζεται η αναζήτηση)")
+
     ids = {}
 
     # updates
@@ -548,6 +558,9 @@ def check_lesson(data, ctx, catalog_section=None, expected_id=None, catalog_entr
     if isinstance(catalog_entry, dict) and catalog_entry.get("status") == "partial" \
             and is_int(catalog_entry.get("levelsReady")):
         expected_levels = catalog_entry["levelsReady"]
+    elif catalog_entry is None and isinstance(levels, list) and 1 <= len(levels) <= 3:
+        # αρχείο εκτός catalog (π.χ. fixture): δεκτά 1..3 επίπεδα, με τη σειρά 1, 2, 3
+        expected_levels = len(levels)
     if not isinstance(levels, list) or len(levels) != expected_levels:
         R.err(ctx, "χρειάζονται ακριβώς %d επίπεδα (levels)%s" % (
             expected_levels, " (όσα λέει το levelsReady του catalog)" if expected_levels != 3 else ""))
@@ -559,7 +572,7 @@ def check_lesson(data, ctx, catalog_section=None, expected_id=None, catalog_entr
 
     return {
         "id": lid, "title": data.get("title"), "importance": imp, "kind": kind,
-        "summary": data.get("summary"), "version": version, "lastReviewed": data.get("lastReviewed"),
+        "summary": data.get("summary"), "keywords": kw, "version": version, "lastReviewed": data.get("lastReviewed"),
         "updates": sorted(up_summary),
         "updates_full": {u["version"]: u for u in ups if isinstance(u, dict) and is_int(u.get("version"))},
     }
@@ -686,13 +699,15 @@ def compare(entry, info, ctx, is_intro):
     cu = sorted((u.get("version"), u.get("importance")) for u in entry.get("updates") or [] if isinstance(u, dict))
     if cu != info["updates"]:
         R.err(ctx, "τα updates διαφέρουν: catalog %s ≠ αρχείο %s" % (cu, info["updates"]))
-    if not is_intro:
-        if not entry.get("summary"):
-            R.warn(ctx, "το summary στο catalog είναι κενό (το χρειάζεται η αναζήτηση)")
-        elif entry.get("summary") != info["summary"]:
-            R.warn(ctx, "το summary στο catalog διαφέρει από του αρχείου")
-        if not entry.get("keywords"):
-            R.warn(ctx, "τα keywords στο catalog είναι κενά (τα χρειάζεται η αναζήτηση)")
+    # summary και keywords: και στα εισαγωγικά (η αρχική και η αναζήτηση τα δείχνουν και γι' αυτά)
+    if not entry.get("summary"):
+        R.warn(ctx, "το summary στο catalog είναι κενό (τρέξε tools/sync_catalog.py)")
+    elif entry.get("summary") != info["summary"]:
+        R.warn(ctx, "το summary στο catalog διαφέρει από του αρχείου (τρέξε tools/sync_catalog.py)")
+    if not entry.get("keywords"):
+        R.warn(ctx, "τα keywords στο catalog είναι κενά (τρέξε tools/sync_catalog.py)")
+    elif info.get("keywords") is not None and entry.get("keywords") != info["keywords"]:
+        R.warn(ctx, "τα keywords στο catalog διαφέρουν από του αρχείου (τρέξε tools/sync_catalog.py)")
 
 
 # ---------- updates.json ----------

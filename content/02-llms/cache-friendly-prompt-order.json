@@ -4,6 +4,16 @@
   "title": "Cache-friendly Prompt Order",
   "importance": "advanced",
   "summary": "Βάζοντας πρώτα ό,τι μένει ίδιο και τελευταία ό,τι αλλάζει, ο πάροχος ξαναχρησιμοποιεί το αρχικό κομμάτι του prompt και κόβεις κόστος και χρόνο.",
+  "keywords": [
+    "prompt order",
+    "σειρά prompt",
+    "prefix",
+    "cache",
+    "caching",
+    "σταθερό πρώτα",
+    "system prompt",
+    "κόστος"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

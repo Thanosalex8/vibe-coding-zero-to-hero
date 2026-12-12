@@ -4,6 +4,17 @@
   "title": "Tokenization",
   "importance": "essential",
   "summary": "Τα tokens είναι τα κομμάτια που διαβάζει το μοντέλο και η μονάδα για όριο, κόστος και ταχύτητα.",
+  "keywords": [
+    "token",
+    "tokens",
+    "tokenizer",
+    "tokenization",
+    "κόστος",
+    "όριο",
+    "ελληνικά",
+    "χαρακτήρες",
+    "λέξεις"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

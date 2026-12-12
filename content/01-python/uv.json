@@ -4,6 +4,17 @@
   "title": "uv",
   "importance": "useful",
   "summary": "Το uv είναι εργαλείο που διαχειρίζεται τις βιβλιοθήκες και το περιβάλλον Python ενός project, ώστε να τρέχει ίδια σε κάθε μηχάνημα, και εσύ ελέγχεις ότι ο agent το χρησιμοποιεί σωστά.",
+  "keywords": [
+    "uv",
+    "dependencies",
+    "βιβλιοθήκες",
+    "lock file",
+    "pyproject",
+    "virtual environment",
+    "εικονικό περιβάλλον",
+    "typosquatting",
+    "pip"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

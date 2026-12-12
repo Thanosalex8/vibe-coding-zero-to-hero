@@ -4,6 +4,16 @@
   "title": "Context Windows",
   "importance": "essential",
   "summary": "Το context window είναι ό,τι βλέπει το μοντέλο σε μία κλήση, και η διαχείρισή του είναι δική σου αρχιτεκτονική απόφαση.",
+  "keywords": [
+    "context window",
+    "παράθυρο",
+    "ιστορικό",
+    "μνήμη",
+    "όριο",
+    "συμπίεση",
+    "περίληψη",
+    "tokens"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

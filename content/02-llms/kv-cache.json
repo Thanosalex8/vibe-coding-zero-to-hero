@@ -4,6 +4,16 @@
   "title": "KV Cache",
   "importance": "advanced",
   "summary": "Το KV cache είναι η μνήμη εργασίας που επιταχύνει τη γραφή του μοντέλου, και καθορίζει πόσοι χρήστες και πόσο μακριά κείμενα χωράνε σε δική σου υποδομή.",
+  "keywords": [
+    "KV cache",
+    "key value",
+    "μνήμη GPU",
+    "prefill",
+    "decode",
+    "ταυτόχρονοι χρήστες",
+    "χωρητικότητα",
+    "inference"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

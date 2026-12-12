@@ -4,6 +4,11 @@
   "title": "Δείγμα μαθήματος: Variables",
   "importance": "essential",
   "summary": "Δείγμα μαθήματος με κάθε τύπο block, για δοκιμή του validator και του renderer.",
+  "keywords": [
+    "δείγμα",
+    "sample",
+    "fixture"
+  ],
   "version": 2,
   "lastReviewed": "2026-11-20",
   "updates": [

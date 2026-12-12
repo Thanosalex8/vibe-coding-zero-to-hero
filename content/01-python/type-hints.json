@@ -4,6 +4,17 @@
   "title": "Type Hints",
   "importance": "useful",
   "summary": "Τα type hints γράφουν δίπλα στον κώδικα τι είδους τιμές περιμένει και επιστρέφει κάθε function, ώστε εσύ και τα εργαλεία να πιάνετε λάθη νωρίς.",
+  "keywords": [
+    "type hints",
+    "τύποι",
+    "typing",
+    "Optional",
+    "None",
+    "mypy",
+    "Pydantic",
+    "TypedDict",
+    "Any"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

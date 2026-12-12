@@ -4,6 +4,17 @@
   "title": "CORS",
   "importance": "essential",
   "summary": "Ο κανόνας του browser που ορίζει ποιες ξένες σελίδες επιτρέπεται να διαβάζουν απαντήσεις από το API σου, και γιατί το «άνοιξέ τα όλα» είναι κακή λύση.",
+  "keywords": [
+    "CORS",
+    "cross-origin",
+    "Access-Control-Allow-Origin",
+    "browser",
+    "API",
+    "origin",
+    "έγκριση",
+    "σφάλμα",
+    "ασφάλεια"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-05",
   "updates": [],

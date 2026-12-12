@@ -4,6 +4,16 @@
   "title": "Reasoning Models",
   "importance": "useful",
   "summary": "Τα reasoning models σκέφτονται πριν απαντήσουν: βοηθούν σε δύσκολα πολυβηματικά προβλήματα, αλλά κοστίζουν χρόνο και χρήματα, άρα τα επιλέγεις συνειδητά ανά βήμα.",
+  "keywords": [
+    "reasoning models",
+    "μοντέλα συλλογισμού",
+    "thinking",
+    "σκέψη",
+    "thinking budget",
+    "latency",
+    "timeout",
+    "δρομολόγηση μοντέλων"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

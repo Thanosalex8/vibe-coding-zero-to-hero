@@ -4,6 +4,16 @@
   "title": "QLoRA",
   "importance": "advanced",
   "summary": "Το QLoRA επιτρέπει fine-tuning με λιγότερη μνήμη συνδυάζοντας κβαντοποίηση και LoRA, και απαντά στο «πώς το κάνω με το υλικό που έχω», όχι στο «αν χρειάζεται».",
+  "keywords": [
+    "QLoRA",
+    "fine-tuning",
+    "κβαντοποίηση",
+    "quantization",
+    "LoRA",
+    "μνήμη",
+    "adapter",
+    "περιορισμένο υλικό"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

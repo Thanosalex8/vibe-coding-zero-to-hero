@@ -5168,7 +5168,19 @@
         "version": 1,
         "lastReviewed": "2026-12-05",
         "updates": [],
-        "levelsReady": 1
+        "levelsReady": 1,
+        "summary": "Ο agent γράφει γρήγορα κώδικα που δουλεύει, αλλά όχι πάντα ασφαλή· οι κλασικές επιθέσεις web ισχύουν όπως πάντα και εσύ ελέγχεις ότι δεν τις αφήνει ανοιχτές.",
+        "keywords": [
+          "web security",
+          "ασφάλεια web",
+          "επιθέσεις",
+          "attacks",
+          "ευπάθειες",
+          "vulnerabilities",
+          "OWASP",
+          "agent",
+          "εισαγωγή"
+        ]
       },
       "topics": [
         {

@@ -4,6 +4,16 @@
   "title": "Fine-tuning with LoRA",
   "importance": "advanced",
   "summary": "Το LoRA σού επιτρέπει να προσαρμόσεις ένα μοντέλο εκπαιδεύοντας ένα μικρό πρόσθετο, και αξίζει μόνο για σταθερή συμπεριφορά που δεν λύνεται με prompt ή αναζήτηση.",
+  "keywords": [
+    "LoRA",
+    "fine-tuning",
+    "adapter",
+    "προσαρμογή μοντέλου",
+    "rank",
+    "overfitting",
+    "σύνολο ελέγχου",
+    "εκπαίδευση"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

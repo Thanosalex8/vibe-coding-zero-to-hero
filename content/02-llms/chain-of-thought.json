@@ -4,6 +4,16 @@
   "title": "Chain of Thought",
   "importance": "useful",
   "summary": "Το chain of thought είναι να ζητάς από το LLM να γράψει βήματα πριν απαντήσει, και ως αρχιτέκτονας αποφασίζεις πότε αξίζει το κόστος και τι ελέγχεις με κώδικα.",
+  "keywords": [
+    "chain of thought",
+    "CoT",
+    "αλυσίδα σκέψης",
+    "βήμα-βήμα",
+    "scratchpad",
+    "self-consistency",
+    "σκέψη πριν απάντηση",
+    "reasoning"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

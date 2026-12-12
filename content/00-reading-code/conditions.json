@@ -4,6 +4,18 @@
   "title": "Conditions (if/else)",
   "importance": "essential",
   "summary": "Οι conditions μετατρέπουν τους επιχειρηματικούς κανόνες σε κώδικα (if, elif, else), και μαθαίνεις να ελέγχεις όρια, σειρά ελέγχων και ποιοι κανόνες ανήκουν σε δεδομένα.",
+  "keywords": [
+    "συνθήκη",
+    "condition",
+    "if",
+    "else",
+    "elif",
+    "boolean",
+    "and",
+    "or",
+    "guard clause",
+    "κανόνες"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

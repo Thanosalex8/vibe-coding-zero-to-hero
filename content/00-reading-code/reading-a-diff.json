@@ -4,6 +4,17 @@
   "title": "Πώς διαβάζω ένα diff",
   "importance": "essential",
   "summary": "Πώς διαβάζεις τις αλλαγές του agent: προσθήκες, αφαιρέσεις, hunks και τα σημεία ρίσκου.",
+  "keywords": [
+    "diff",
+    "αλλαγές",
+    "git diff",
+    "pull request",
+    "hunk",
+    "review",
+    "commit",
+    "προσθήκες αφαιρέσεις",
+    "έλεγχος αλλαγών"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

@@ -4,6 +4,17 @@
   "title": "CLAUDE.md και context",
   "importance": "essential",
   "summary": "Πώς δίνεις μόνιμο πλαίσιο στον agent με το CLAUDE.md και πώς προσέχεις το περιορισμένο context.",
+  "keywords": [
+    "CLAUDE.md",
+    "context",
+    "πλαίσιο",
+    "μνήμη",
+    "memory",
+    "context window",
+    "συμπίεση",
+    "compaction",
+    "κανόνες"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

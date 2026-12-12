@@ -25,21 +25,11 @@
   Το δεύτερο δίνει το επόμενο πακέτο (≤ 8 μαθήματα από μία ενότητα, εισαγωγικό πρώτα). `--size`, `--sections 10,12,06` αλλάζουν μέγεθος και προτεραιότητα ενοτήτων. Η πρόοδος βγαίνει μόνο από το `content/catalog.json`.
 - Προεπιλεγμένη σειρά ενοτήτων μέσα σε κάθε πέρασμα: **10, 12, 06, 01, 08, 05, 03, 04, 07, 09, 11** (πρώτα όσα λείπουν και βοηθούν άμεσα έναν χρήστη με eshop/ERP). Ο χρήστης μπορεί να την αλλάξει.
 
-## 3. Πρώτα η προετοιμασία (PLAN 3.0.3 και 3.0.4)
+## 3. Προετοιμασία (PLAN 3.0.3 και 3.0.4): έγινε
 
-Ο κώδικας **δεν** υποστηρίζει ακόμα μαθήματα με λιγότερα από 3 επίπεδα. Πριν γραφτεί οτιδήποτε:
-
-| Τι | Πού | Τι αλλάζει |
-|---|---|---|
-| Validator | `tools/validate_content.py` (γρ. ~552 `len(levels) != 3`, γρ. ~573 `STATUS`, γρ. ~808–823 έλεγχος status ↔ αρχείο) | status `empty`/`partial`/`ready`· `levels` 1..3 με `levelsReady` ίσο με το πλήθος· partial ⇒ `levelsReady` 1 ή 2, ready ⇒ 3· οι έλεγχοι ανά επίπεδο μόνο για όσα υπάρχουν |
-| Builder | `tools/build_catalog_from_claude_md.py` | κρατά `levelsReady` (κρατά ήδη άγνωστα πεδία, απλώς επιβεβαίωσε) |
-| Renderer | `assets/js/views/lesson.js` (γρ. ~43–45 και ~323–330, το `maxAvail`) | ανοίγει `partial`, δείχνει «Το επόμενο επίπεδο έρχεται σύντομα» αντί «Πάμε πιο βαθιά ↓» στο τελευταίο γραμμένο επίπεδο, ✓ στο τέλος του επιπέδου 1 όπως πάντα |
-| Συγχρονισμός catalog | **νέο** `tools/sync_catalog.py` | διαβάζει τα αρχεία `content/**/*.json` και ενημερώνει στο catalog `status`, `levelsReady`, `summary`, `keywords`, `lastReviewed`, `version` (σήμερα δεν υπάρχει τέτοιο εργαλείο, ελέγχθηκε) |
-| Δοκιμές | `tools/tests/`, `tools/fixtures/` | fixture με partial μάθημα (1 και 2 επίπεδα) και bad-fixture (levelsReady που δεν ταιριάζει) |
-
-Μετά το `python3 tools/stamp_assets.py` (κανόνας 13, γιατί αγγίζεις `assets/`), commit, push.
-
-**Πιλότος (3.0.4)**: γράψε **μόνο επίπεδο 1** στα `10-web-security/_intro` και `10-web-security/sql-injection`, έλεγξέ τα σε 360px και **σταμάτα** (⏸) να δει ο χρήστης ύφος και μήκος πριν ξεκινήσει η μαζική γραφή.
+- **3.0.3. Υποστήριξη μερικώς γραμμένων μαθημάτων**: ολοκληρώθηκε (κώδικας 2026-12-05, δοκιμές 2026-12-12). Ο validator δέχεται `partial` με `levelsReady` 1 ή 2, ο renderer δείχνει «Το επόμενο επίπεδο έρχεται σύντομα», το `tools/sync_catalog.py` ενημερώνει το catalog από τα αρχεία (`status`, `levelsReady`, `summary`, `keywords`, `version`, `lastReviewed`, `updates`, και στα εισαγωγικά). Δοκιμές: `python3 -m unittest discover -s tools/tests -p "test_*.py"` και `node --test tools/tests/*.test.mjs`.
+- **Τα `summary` και `keywords` γράφονται μόνο στο αρχείο του μαθήματος.** Το catalog δεν το αγγίζει ο subagent· το ενημερώνει το `sync_catalog.py`.
+- **3.0.4. Πιλότος ύφους και μήκους**: γράφτηκαν τα `10-web-security/_intro` και `10-web-security/sql-injection` (επίπεδο 1) και άλλα 6 στο ίδιο ύφος. **Εκκρεμεί η έγκριση του χρήστη** (δες `todo.md`).
 
 ## 4. Η διαδικασία ανά πακέτο (loop)
 

@@ -4,6 +4,17 @@
   "title": "Integration Testing",
   "importance": "useful",
   "summary": "Τα integration tests ελέγχουν ότι τα κομμάτια του συστήματος (κώδικας, βάση, API) δουλεύουν σωστά μαζί, και εσύ ζητάς και ελέγχεις τις σωστές δοκιμές από τον agent.",
+  "keywords": [
+    "integration test",
+    "ολοκλήρωση",
+    "tests",
+    "mock",
+    "fixture",
+    "βάση δοκιμών",
+    "flaky",
+    "pytest",
+    "δοκιμές"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

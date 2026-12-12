@@ -4,6 +4,16 @@
   "title": "Logging",
   "importance": "essential",
   "summary": "Πώς ζητάς από τον agent ημερολόγιο λειτουργίας, ώστε να καταλαβαίνεις τι έγινε όταν κάτι αποτύχει, χωρίς να γράφονται μυστικά.",
+  "keywords": [
+    "καταγραφή",
+    "logs",
+    "ημερολόγιο",
+    "logging",
+    "επίπεδα",
+    "traceback",
+    "monitoring",
+    "debug"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],

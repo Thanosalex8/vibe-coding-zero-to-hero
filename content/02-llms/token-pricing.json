@@ -4,6 +4,18 @@
   "title": "Token Pricing",
   "importance": "essential",
   "summary": "Πώς υπολογίζεις το κόστος μιας αίτησης προς ένα LLM από τα tokens, και πώς το μετατρέπεις σε μηνιαίο προϋπολογισμό χωρίς εκπλήξεις.",
+  "keywords": [
+    "token pricing",
+    "τιμολόγηση tokens",
+    "κόστος",
+    "cost per request",
+    "κόστος ανά αίτημα",
+    "προϋπολογισμός",
+    "budget",
+    "input tokens",
+    "output tokens",
+    "εκτίμηση κόστους"
+  ],
   "version": 1,
   "lastReviewed": "2026-12-02",
   "updates": [],
